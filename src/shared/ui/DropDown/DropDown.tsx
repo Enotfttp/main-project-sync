@@ -8,7 +8,7 @@ import React, { useState } from "react";
 
 interface IProps {
   children: React.ReactNode;
-  headerChildren: React.ReactNode | string;
+  headerChildren?: React.ReactNode | string;
 }
 
 export const DropDown: React.FC<IProps> = ({ children, headerChildren }) => {
