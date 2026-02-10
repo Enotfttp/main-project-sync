@@ -25,6 +25,8 @@
       "@assets/*": ["src/assets/*"],
       "@entities/*": ["src/entities/*"],
       "@shared/*": ["src/shared/*"],
+      "@layouts/*": ["src/layouts/*"],
+      "@widgets/*": ["src/widgets/*"]
     }
   },
   "include": ["src"],

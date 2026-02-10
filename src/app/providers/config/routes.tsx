@@ -1,4 +1,6 @@
 import { routesPath } from "./routesPath";
+import { RouterErrorBoundary } from "@app/providers/errorBoundary/RouterErrorBoundary";
+import { MainLayout } from "@layouts/index";
 import { ArtemisPage } from "@pages/index";
 import { Loader } from "@shared/ui";
 import React, { JSX, Suspense } from "react";
@@ -20,10 +22,18 @@ export const routes: RouteObject[] = [
   },
 
   {
-    path: routesPath.artemis.root,
-    element: withSuspense(ArtemisPage),
-    // errorElement: <RouterErrorBoundary />,
+    path: routesPath.root,
+    element: <MainLayout />,
+    errorElement: <RouterErrorBoundary />,
+    children: [
+      {
+        path: routesPath.artemis.root,
+        element: withSuspense(ArtemisPage),
+        // errorElement: <RouterErrorBoundary />,
+      },
+    ],
   },
+
   //
   // {
   //   path: "*",

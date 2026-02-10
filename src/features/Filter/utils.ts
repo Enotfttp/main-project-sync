@@ -1,5 +1,5 @@
 import { FilterField, FilterValue } from "./Filter.types";
-import { required } from "@shared/utils";
+import { required } from "@shared/utils/validate";
 
 // Универсальный тип для данных с произвольными ключами
 type DataRecord = Record<string, string | number | boolean | Date | null>;

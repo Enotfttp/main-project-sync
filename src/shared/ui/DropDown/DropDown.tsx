@@ -8,10 +8,15 @@ import React, { useState } from "react";
 
 interface IProps {
   children: React.ReactNode;
-  headerChildren: React.ReactNode | string;
+  headerChildren?: React.ReactNode | string;
+  afterArrowChildren?: React.ReactNode | string;
 }
 
-export const DropDown: React.FC<IProps> = ({ children, headerChildren }) => {
+export const DropDown: React.FC<IProps> = ({
+  children,
+  headerChildren,
+  afterArrowChildren,
+}) => {
   const [isShow, setShow] = useState(false);
 
   return (
@@ -28,6 +33,7 @@ export const DropDown: React.FC<IProps> = ({ children, headerChildren }) => {
           <StyledSSystemSmallArrowUpOutline />
         )}
       </ButtonStyled>
+      {afterArrowChildren && <>{afterArrowChildren}</>}
       {isShow && <DropDownStyled isShow={isShow}>{children}</DropDownStyled>}
     </>
   );

@@ -1,7 +1,3 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createRoot } from "react-dom/client";
-import { StrictMode } from "react";
-import "./index.css";
 import {
   DropdownProvider,
   FontsVTBGroup,
@@ -9,6 +5,10 @@ import {
 } from "@admiral-ds/react-ui";
 import { AppRouter } from "@app/index";
 import { ErrorBoundary } from "@app/providers/errorBoundary/ErrorBoundary";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
 import { ThemeProvider } from "styled-components";
 
 const queryClient = new QueryClient({
