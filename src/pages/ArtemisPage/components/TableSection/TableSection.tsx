@@ -3,25 +3,23 @@ import { StyledBtnAction } from "./TableSection.styled";
 import { SystemDeleteOutline, SystemUpdateOutline } from "@admiral-ds/icons";
 import { RowAction, TooltipHoc } from "@admiral-ds/react-ui";
 import { useGetArtemisTipp } from "@entities/artemisTipp/hooks";
-import { FilterValue } from "@features/Filter/Filter.types";
 import { TableSort } from "@shared/ui";
-import { TPaginationTable } from "@shared/ui/TableSort/components/Pagination.types";
+import { additionalHover } from "@shared/utils/utils";
 import * as React from "react";
-import { FC, useCallback, useMemo, useState } from "react";
+import { FC, useMemo } from "react";
 
 interface IProps {
   tableKey: number;
-  filters?: FilterValue;
+  openRequestModal(id: string | number): void;
 }
 const TooltipedRowAction = TooltipHoc(RowAction);
 
-export const TableSection: FC<IProps> = ({ tableKey, filters }) => {
-  const [pagination, setPagination] = useState<TPaginationTable>();
+export const TableSection: FC<IProps> = ({ tableKey, openRequestModal }) => {
   const { data: dataArtemis } = useGetArtemisTipp();
 
-  const handlePaginationChange = useCallback((pagination: TPaginationTable) => {
-    setPagination(pagination);
-  }, []);
+  const handleRowClick = (rowId: string | number) => {
+    openRequestModal(rowId);
+  };
 
   const rowList = useMemo(() => {
     return dataArtemis?.map((message) => {
@@ -30,16 +28,10 @@ export const TableSection: FC<IProps> = ({ tableKey, filters }) => {
         ...message,
         actionRender: () => (
           <StyledBtnAction>
-            <TooltipedRowAction
-              renderContent={() => `Удалить текущий запрос`}
-              onClick={() => console.log("row action happens")}
-            >
+            <TooltipedRowAction renderContent={() => `Удалить текущий запрос`}>
               <SystemDeleteOutline />
             </TooltipedRowAction>
-            <TooltipedRowAction
-              renderContent={() => `Перезапрос`}
-              onClick={() => console.log("row action happens")}
-            >
+            <TooltipedRowAction renderContent={() => `Перезапрос`}>
               <SystemUpdateOutline />
             </TooltipedRowAction>
           </StyledBtnAction>
@@ -56,7 +48,8 @@ export const TableSection: FC<IProps> = ({ tableKey, filters }) => {
       showLastRowUnderline
       key={tableKey}
       queryKey="artemis-tipp"
-      rowList={rowList || []}
+      rowList={additionalHover(rowList) || []}
+      onRowClick={handleRowClick}
       columnList={columnList}
       showRowsActions
     />

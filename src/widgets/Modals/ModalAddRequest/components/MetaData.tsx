@@ -1,8 +1,26 @@
-import { StyledDataContainer, StyledDropDown, StyledTDropDown } from "./styled";
+import {
+  ButtonAfterArrowDropDown,
+  StyledDataContainer,
+  StyledDropDown,
+  StyledTDropDown,
+} from "./styled";
+import { autoFillForm } from "../utils";
 import { DateFieldUI, DropDown, InputFieldUI } from "@shared/ui";
 import React from "react";
+import { useForm } from "react-final-form";
 
 export const MetaData = () => {
+  const form = useForm();
+
+  const onHandleFill = () => {
+    const values = form.getState().values;
+    const resultMetadata = autoFillForm({ metadata: values }).metadata;
+
+    form.change("metadata", {
+      ...resultMetadata,
+    });
+  };
+
   return (
     <StyledDropDown>
       <DropDown
@@ -10,6 +28,16 @@ export const MetaData = () => {
           <StyledTDropDown required font="Header/H4">
             Metadata
           </StyledTDropDown>
+        }
+        afterArrowChildren={
+          <ButtonAfterArrowDropDown
+            type="button"
+            dimension="s"
+            appearance="secondary"
+            onClick={onHandleFill}
+          >
+            Заполнить все поля
+          </ButtonAfterArrowDropDown>
         }
       >
         <StyledDataContainer>

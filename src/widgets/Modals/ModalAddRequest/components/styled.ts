@@ -1,4 +1,4 @@
-import { LIGHT_THEME, T } from "@admiral-ds/react-ui";
+import { Button, LIGHT_THEME, T } from "@admiral-ds/react-ui";
 import styled from "styled-components";
 
 const colors = LIGHT_THEME.color;
@@ -57,4 +57,8 @@ export const StyledTDropDown = styled(T).attrs<{ required: boolean }>({})<{
     padding-left: 5px;
     color: ${colors["Special/Dark Static Error 60"]};
 }`}
+`;
+
+export const ButtonAfterArrowDropDown = styled(Button)`
+  float: right;
 `;

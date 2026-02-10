@@ -6,13 +6,12 @@ import { useModalManager } from "@features/ModalRouting/useModalManager";
 import * as React from "react";
 
 const ArtemisPage = () => {
-  const { handleResetFilters, handleApplyFilters, filters, tableKey } =
-    useFilter();
+  const { tableKey } = useFilter();
   const { openModal } = useModalManager();
 
-  const addNewRequest = () => {
+  const openRequestModal = (id?: string | number) => {
     openModal("addRequestType", {
-      params: { id: "new" },
+      params: { id: String(id) || "new" },
     });
   };
 
@@ -20,10 +19,9 @@ const ArtemisPage = () => {
     <StyledArtemisPage>
       <T font="Header/H1">Артемис</T>
       <ButtonGroupWrapper dimension="m">
-        <Button onClick={addNewRequest}>Создать новый запрос</Button>
-        <Button>Отправить дефолтный запрос</Button>
+        <Button onClick={() => openRequestModal()}>Создать новый запрос</Button>
       </ButtonGroupWrapper>
-      <TableSection tableKey={tableKey} filters={filters} />
+      <TableSection tableKey={tableKey} openRequestModal={openRequestModal} />
     </StyledArtemisPage>
   );
 };

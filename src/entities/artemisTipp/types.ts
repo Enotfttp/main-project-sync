@@ -153,7 +153,7 @@ export enum EProcessCode {
   DECLINE = "DECLINE",
 }
 
-interface IMessageMetadata {
+export interface IMessageMetadata {
   // Универсальный идентификатор сообщения
   uuid: uuid;
   // Дата и время создания сообщения

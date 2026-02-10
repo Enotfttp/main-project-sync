@@ -35,7 +35,6 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
         "@shared": path.resolve(process.cwd(), "src/shared"),
         "@widgets": path.resolve(process.cwd(), "src/widgets"),
         "@layouts": path.resolve(process.cwd(), "src/layouts"),
-        "@widgets": path.resolve(process.cwd(), "src/widgets"),
       },
       extensions: [".tsx", ".ts", ".js"],
     },

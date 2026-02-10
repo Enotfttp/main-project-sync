@@ -24,7 +24,9 @@ export const PaymentScheduleData = ({ name }: { name: string }) => {
               }
             >
               {scheduleFields.map((scheduleName, scheduleIndex) => (
-                <StyledScheduleContainer>
+                <StyledScheduleContainer
+                  key={`${scheduleName}-${scheduleIndex}`}
+                >
                   <InputFieldUI
                     required
                     dimension="s"

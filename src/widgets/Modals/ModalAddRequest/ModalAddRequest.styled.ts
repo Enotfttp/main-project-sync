@@ -41,8 +41,12 @@ export const StyledMessageContainer = styled.div`
   border-radius: 4px;
 `;
 
-export const StyledBlockBnDelete = styled.div`
+export const StyledBlockBtnContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  & > div {
+    display: flex;
+    gap: 20px;
+  }
 `;

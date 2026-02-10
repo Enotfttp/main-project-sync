@@ -148,8 +148,7 @@ class ArtemisTippService {
 
   // Отправка запросов в Artemis от имени ТиПП и получение ответов
   async getIncomingMessage(id: string): Promise<IArtemisTipp> {
-    // const response = await axiosInstance.get(`${BASE_URL}/${id}`);
-    const response = await axiosInstance.get(BASE_URL);
+    const response = await axiosInstance.get(`${BASE_URL}/${id}`);
     return response?.data.length ? response.data : TEST_DATA;
   }
 

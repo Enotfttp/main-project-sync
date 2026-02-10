@@ -14,31 +14,84 @@ import {
 import {
   StyledActions,
   StyledAddActions,
-  StyledBlockBnDelete,
+  StyledBlockBtnContainer,
   StyledContainer,
   StyledDataContainer,
   StyledMessageContainer,
 } from "./ModalAddRequest.styled";
 import { IParams } from "./ModalAddRequest.types";
-import { EMPTY_COMC_MESSAGE } from "./utils";
+import {
+  autoFillForm,
+  EMPTY_COMC_MESSAGE,
+  generateMock,
+  validate,
+} from "./utils";
 import { Button, T } from "@admiral-ds/react-ui";
-import { useGetSingleArtemisTipp } from "@entities/artemisTipp/hooks";
-import { IArtemisTipp } from "@entities/artemisTipp/types";
+import {
+  useGetSingleArtemisTipp,
+  useSendArtemisTippMessage,
+} from "@entities/artemisTipp/hooks";
+import { IArtemisTipp, IComcMessages } from "@entities/artemisTipp/types";
 import { Notification } from "@shared/ui";
+import type { FormApi } from "final-form";
 import arrayMutators from "final-form-arrays";
 import React, { Fragment } from "react";
 import { Form } from "react-final-form";
-import { FieldArray } from "react-final-form-arrays";
+import { FieldArray, FieldArrayRenderProps } from "react-final-form-arrays";
 
 export const ModalAddRequest = ({ id }: IParams) => {
   const { data: dataMessage } = useGetSingleArtemisTipp(id, {
-    enabled: id !== "new",
+    enabled: id === "new",
   });
 
-  // Используем TEST_DATA или данные из API
+  const { mutateAsync } = useSendArtemisTippMessage();
 
   const onSubmit = (values: IArtemisTipp) => {
-    console.log("Submitted values: ", values);
+    mutateAsync(values);
+  };
+
+  const onFillFieldsComcMessage = (
+    fields: FieldArrayRenderProps<IComcMessages, HTMLElement>["fields"],
+    index: number,
+  ) => {
+    const currentMessage = fields.value[index] || {};
+    const result = autoFillForm({ comcMessages: currentMessage });
+
+    fields.update(index, result.comcMessages);
+  };
+
+  const onFillFields = (form: FormApi<IArtemisTipp>, values: IArtemisTipp) => {
+    const currentMessage = values.comcMessages || {};
+    const currentMetadata = values.metadata || {};
+
+    if (!currentMessage?.length) {
+      const resultComcMessages = generateMock().comcMessages;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      form.change("comcMessages[0]" as any, {
+        ...resultComcMessages,
+      });
+    } else {
+      currentMessage.forEach((value, index) => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        form.change(`comcMessages[${index}]` as any, {
+          ...autoFillForm({ comcMessages: value }).comcMessages,
+        });
+      });
+    }
+
+    const resultMetadata = autoFillForm({ metadata: currentMetadata }).metadata;
+
+    form.change("metadata", {
+      ...resultMetadata,
+    });
+  };
+
+  const onAutoGenFields = (
+    fields: FieldArrayRenderProps<IComcMessages, HTMLElement>["fields"],
+  ) => {
+    const mewMock = generateMock();
+
+    fields.push(mewMock.comcMessages);
   };
 
   return (
@@ -47,13 +100,14 @@ export const ModalAddRequest = ({ id }: IParams) => {
         initialValues={dataMessage}
         onSubmit={onSubmit}
         mutators={{ ...arrayMutators }}
+        validate={validate}
       >
         {({
           handleSubmit,
-          errors,
           form,
           submitError,
           values = {} as IArtemisTipp,
+          errors,
         }) => {
           return (
             <form onSubmit={handleSubmit}>
@@ -84,17 +138,29 @@ export const ModalAddRequest = ({ id }: IParams) => {
                           {fields.map((name, index) => (
                             <Fragment key={`${name}-${index}`}>
                               <StyledMessageContainer>
-                                <StyledBlockBnDelete>
-                                  <T font="Header/H4">Message #{index + 1} </T>
-                                  <Button
-                                    type="button"
-                                    dimension="s"
-                                    appearance="secondary"
-                                    onClick={() => fields.remove(index)}
-                                  >
-                                    Удалить
-                                  </Button>
-                                </StyledBlockBnDelete>
+                                <StyledBlockBtnContainer>
+                                  <T font="Header/H4">Message №{index + 1} </T>
+                                  <div>
+                                    <Button
+                                      type="button"
+                                      dimension="s"
+                                      appearance="secondary"
+                                      onClick={() => fields.remove(index)}
+                                    >
+                                      Удалить
+                                    </Button>
+                                    <Button
+                                      type="button"
+                                      dimension="s"
+                                      appearance="secondary"
+                                      onClick={() => {
+                                        onFillFieldsComcMessage(fields, index);
+                                      }}
+                                    >
+                                      Заполнить все поля
+                                    </Button>
+                                  </div>
+                                </StyledBlockBtnContainer>
 
                                 {/* Базовые поля сообщения */}
                                 <BaseData name={name} />
@@ -132,6 +198,16 @@ export const ModalAddRequest = ({ id }: IParams) => {
                           {/* Кнопка добавления нового сообщения */}
                           <StyledAddActions>
                             <Button
+                              dimension="s"
+                              type="button"
+                              appearance="secondary"
+                              onClick={() => {
+                                onAutoGenFields(fields);
+                              }}
+                            >
+                              Автогенерация сообщения
+                            </Button>
+                            <Button
                               type="button"
                               dimension="s"
                               appearance="primary"
@@ -154,7 +230,21 @@ export const ModalAddRequest = ({ id }: IParams) => {
                   >
                     Сбросить
                   </Button>
-                  <Button dimension="s" type="submit" appearance="primary">
+                  <Button
+                    dimension="s"
+                    onClick={() => onFillFields(form, values)}
+                    appearance="secondary"
+                    type="button"
+                  >
+                    Заполнить все поля
+                  </Button>
+
+                  <Button
+                    dimension="s"
+                    type="submit"
+                    appearance="primary"
+                    disabled={Boolean(errors && Object.keys(errors).length)}
+                  >
                     Создать
                   </Button>
                 </StyledActions>
