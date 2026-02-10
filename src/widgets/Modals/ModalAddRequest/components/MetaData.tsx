@@ -45,21 +45,20 @@ export const MetaData = () => {
             required
             dimension="m"
             name="metadata.uuid"
-            label="UUID"
+            label="Универсальный идентификатор сообщения (uuid)"
           />
           <DateFieldUI
             required
             dimension="m"
             name="metadata.timestamp"
-            label="Timestamp"
-            defaultValue={new Date().toString()}
+            label="Дата и время создания сообщения (timestamp)"
             withTime
           />
           <InputFieldUI
             required
             dimension="m"
             name="metadata.systemCode"
-            label="System Code"
+            label="Код подсистемы (systemCode)"
           />
         </StyledDataContainer>
       </DropDown>

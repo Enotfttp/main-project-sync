@@ -23,19 +23,19 @@ export const PackageData = ({ name }: { name: string }) => {
               required
               dimension="m"
               name={`${name}.packageData.trfid`}
-              label="Package Trfid"
+              label="Сквозной идентификатор пакета услуг из 1745 ОПС Ценовые условия и решения ЮЛ (trfid)"
             />
             <InputFieldUI
               required
               dimension="m"
               name={`${name}.packageData.name`}
-              label="Package Name"
+              label="Наименование ПУ (name)"
             />
             <InputFieldUI
               required
               dimension="m"
               name={`${name}.packageData.trfNumber`}
-              label="TRF Number"
+              label="Номер ПУ (trfNumber)"
             />
           </StyledFieldsBlock>
         </DropDown>

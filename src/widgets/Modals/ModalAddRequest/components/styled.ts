@@ -38,9 +38,21 @@ export const StyledScheduleContainer = styled.div`
   padding: 10px;
   border: 1px dashed ${colors["Neutral/Neutral 50"]};
   display: grid;
+  grid-template-columns: 90% 1fr;
+  gap: 10px;
+`;
+
+export const StyledScheduleContainerFields = styled.div`
+  display: grid;
   grid-template-columns: 1fr 1fr 1fr auto;
   gap: 10px;
   align-items: end;
+`;
+
+export const StyledScheduleContainerBtn = styled.div`
+  display: flex;
+  //align-items: start;
+  justify-content: flex-end;
 `;
 
 export const StyledTDropDown = styled(T).attrs<{ required: boolean }>({})<{

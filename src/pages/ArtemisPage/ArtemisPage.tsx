@@ -10,16 +10,29 @@ const ArtemisPage = () => {
   const { openModal } = useModalManager();
 
   const openRequestModal = (id?: string | number) => {
-    openModal("addRequestType", {
+    openModal("modalRequestType", {
       params: { id: String(id) || "new" },
     });
+  };
+
+  const openRequestDeleteModal = () => {
+    openModal("modalRequestDelete", {});
   };
 
   return (
     <StyledArtemisPage>
       <T font="Header/H1">Артемис</T>
       <ButtonGroupWrapper dimension="m">
-        <Button onClick={() => openRequestModal()}>Создать новый запрос</Button>
+        <Button dimension="m" onClick={() => openRequestModal()}>
+          Создать новый запрос
+        </Button>
+        <Button
+          dimension="m"
+          appearance="danger"
+          onClick={openRequestDeleteModal}
+        >
+          Удалить все запросы
+        </Button>
       </ButtonGroupWrapper>
       <TableSection tableKey={tableKey} openRequestModal={openRequestModal} />
     </StyledArtemisPage>

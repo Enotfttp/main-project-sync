@@ -22,17 +22,17 @@ export const OptionsData = ({ name }: { name: string }) => {
             <InputFieldUI
               dimension="m"
               name={`${name}.optionData.trfid`}
-              label="Option Trfid"
+              label="Сквозной идентификатор пакета услуг из 1745 ОПС Ценовые условия и решения ЮЛ (trfid)"
             />
             <InputFieldUI
               dimension="m"
-              name={`${name}.optionData.kpp`}
-              label="Option Name"
+              name={`${name}.optionData.name`}
+              label="Наименование ДО (name)"
             />
             <InputFieldUI
               dimension="m"
               name={`${name}.optionData.trfNumber`}
-              label="TRF Number"
+              label="Номер ДО в тарифном сборнике (trfNumber)"
             />
           </StyledFieldsBlock>
         </DropDown>

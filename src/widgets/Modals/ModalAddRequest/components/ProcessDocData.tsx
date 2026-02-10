@@ -23,8 +23,8 @@ export const ProcessDocData = ({ name }: { name: string }) => {
             <SelectFieldUI
               required
               name={`${name}.processDoc.processCode`}
-              label="Process Code"
-              placeholder="Choose Process Code..."
+              label="Код управляющего признака (processCode)"
+              placeholder="Выберите код управляющего признака..."
               options={Object.entries(EProcessCode).map(([key, val]) => ({
                 value: key,
                 label: val,
@@ -34,7 +34,7 @@ export const ProcessDocData = ({ name }: { name: string }) => {
               required
               dimension="m"
               name={`${name}.processDoc.processStartDate`}
-              label="processStartDate"
+              label="Дата начала списания комиссии (processStartDate)"
               withTime
             />
 
@@ -42,7 +42,7 @@ export const ProcessDocData = ({ name }: { name: string }) => {
               required
               dimension="m"
               name={`${name}.processDoc.processEndDate`}
-              label="processEndDate"
+              label="Дата окончания списания комиссии (processEndDate)"
               withTime
             />
           </StyledFieldsBlock>

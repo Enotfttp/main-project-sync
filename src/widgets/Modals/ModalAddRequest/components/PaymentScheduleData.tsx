@@ -1,11 +1,13 @@
 import {
   StyledDropDown,
   StyledScheduleContainer,
+  StyledScheduleContainerBtn,
+  StyledScheduleContainerFields,
   StyledSubContainer,
   StyledTDropDown,
 } from "./styled";
 import { Button } from "@admiral-ds/react-ui";
-import { DropDown, InputFieldUI } from "@shared/ui";
+import { DateFieldUI, DropDown, InputFieldUI } from "@shared/ui";
 import { EMPTY_COMC_MESSAGE } from "@widgets/Modals/ModalAddRequest/utils";
 import React from "react";
 import { FieldArray } from "react-final-form-arrays";
@@ -27,34 +29,53 @@ export const PaymentScheduleData = ({ name }: { name: string }) => {
                 <StyledScheduleContainer
                   key={`${scheduleName}-${scheduleIndex}`}
                 >
-                  <InputFieldUI
-                    required
-                    dimension="s"
-                    name={`${scheduleName}.startDate`}
-                    label="Start Date"
-                  />
-                  <InputFieldUI
-                    required
-                    dimension="s"
-                    name={`${scheduleName}.endDate`}
-                    label="End Date"
-                  />
-                  <InputFieldUI
-                    required
-                    dimension="s"
-                    name={`${scheduleName}.amount`}
-                    label="Amount"
-                    type="number"
-                  />
-                  {scheduleFields.length && scheduleFields?.length > 1 && (
-                    <Button
-                      type="button"
+                  <StyledScheduleContainerFields>
+                    <InputFieldUI
+                      required
                       dimension="s"
-                      appearance="secondary"
-                      onClick={() => scheduleFields.remove(scheduleIndex)}
-                    >
-                      ×
-                    </Button>
+                      name={`${scheduleName}.id`}
+                      label="Uuid периода действия (id)"
+                    />
+                    <DateFieldUI
+                      required
+                      dimension="s"
+                      name={`${scheduleName}.startDate`}
+                      label="Дата начала периода действия (startDate)"
+                      withTime
+                    />
+                    <DateFieldUI
+                      required
+                      dimension="s"
+                      name={`${scheduleName}.endDate`}
+                      label="Дата окончания периода действия (endDate)"
+                      withTime
+                    />
+                    <InputFieldUI
+                      required
+                      dimension="s"
+                      name={`${scheduleName}.amount`}
+                      label="Сумма начисления в валюте (amount)"
+                      type="number"
+                    />
+                    <InputFieldUI
+                      required
+                      dimension="s"
+                      name={`${scheduleName}.additionalAmount`}
+                      label="Сумма доначисления в валюте (additionalAmount)"
+                      type="number"
+                    />
+                  </StyledScheduleContainerFields>
+                  {scheduleFields.length && scheduleFields?.length > 1 && (
+                    <StyledScheduleContainerBtn>
+                      <Button
+                        type="button"
+                        dimension="s"
+                        appearance="secondary"
+                        onClick={() => scheduleFields.remove(scheduleIndex)}
+                      >
+                        Удалить
+                      </Button>
+                    </StyledScheduleContainerBtn>
                   )}
                 </StyledScheduleContainer>
               ))}
@@ -63,7 +84,9 @@ export const PaymentScheduleData = ({ name }: { name: string }) => {
                 dimension="s"
                 appearance="primary"
                 onClick={() =>
-                  scheduleFields.push(EMPTY_COMC_MESSAGE.paymentSchedule)
+                  scheduleFields.push(
+                    EMPTY_COMC_MESSAGE.comcMessages.paymentSchedule[0],
+                  )
                 }
               >
                 Добавить период

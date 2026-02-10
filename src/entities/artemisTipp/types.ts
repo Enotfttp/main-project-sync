@@ -29,7 +29,7 @@ interface IOptionData {
   trfid: string;
   // Наименование ДО
   name: string;
-  //  Номер ДО в тарифном сборнике
+  // Номер ДО в тарифном сборнике
   trfNumber: string;
 }
 

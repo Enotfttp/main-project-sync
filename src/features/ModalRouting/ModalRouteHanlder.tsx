@@ -1,17 +1,28 @@
 import { useModalContext } from "./ModalContext";
-import { IModalAddRequestConfig, ModalAddRequest } from "@widgets/Modals";
+import {
+  IModalAddRequestConfig,
+  IModalRequestDeleteConfig,
+  ModalAddRequest,
+  ModalRequestDelete,
+} from "@widgets/Modals";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 interface ModalConfig {
-  addRequestType: IModalAddRequestConfig;
+  modalRequestType: IModalAddRequestConfig;
+  modalRequestDelete: IModalRequestDeleteConfig;
 }
 
 const modalConfig: ModalConfig = {
-  addRequestType: {
+  modalRequestType: {
     component: ({ params }) => <ModalAddRequest {...params} />,
     title: "Новый запрос  ",
     customWidth: "70%",
+  },
+  modalRequestDelete: {
+    component: ({ params }) => <ModalRequestDelete {...params} />,
+    title: "",
+    customWidth: "20%",
   },
 };
 

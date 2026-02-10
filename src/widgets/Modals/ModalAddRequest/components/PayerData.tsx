@@ -25,55 +25,55 @@ export const PayerData = ({ name }: { name: string }) => {
               required
               dimension="m"
               name={`${name}.payer.accountCode`}
-              label="AccountCode"
+              label="Номер счета списания комиссии (ССК) (accountCode)"
             />
             <InputFieldUI
               required
               dimension="m"
               name={`${name}.payer.accountId`}
-              label="AccountId"
+              label="Код филиала счета (accountId)"
             />
             <InputFieldUI
               required
               dimension="m"
               name={`${name}.payer.accountBranchCode`}
-              label="AccountBranchCode"
+              label="Подразделение счета (accountBranchCode)"
             />
             <InputFieldUI
               required
               dimension="m"
               name={`${name}.payer.accountDepartmentCode`}
-              label="AccountDepartmentCode"
+              label="Подразделение счета (accountDepartmentCode)"
             />
             <InputFieldUI
               required
               dimension="m"
               name={`${name}.payer.inn`}
-              label="INN"
+              label="ИНН плательщика (inn)"
             />
             <InputFieldUI
               required
               dimension="m"
               name={`${name}.payer.kpp`}
-              label="KPP"
+              label="КПП плательщика. Для индивидуальных предпринимателей пусто (kpp)"
             />
             <InputFieldUI
               required
               dimension="m"
               name={`${name}.payer.name`}
-              label="Company Name"
+              label="Наименование клиента (name)"
             />
             <InputFieldUI
               required
               dimension="m"
               name={`${name}.payer.mdmCode`}
-              label="mdmCode"
+              label="Mdm code Плательщика (mdmCode)"
             />
             <InputFieldUI
               required
               dimension="m"
               name={`${name}.payer.contractId`}
-              label="contractId"
+              label="Идентификатор договора (contractId)"
             />
           </StyledFieldsBlock>
 
@@ -85,19 +85,19 @@ export const PayerData = ({ name }: { name: string }) => {
                 required
                 dimension="m"
                 name={`${name}.payer.recBank.BIC`}
-                label="BIC"
+                label="БИК банка (BIC)"
               />
               <InputFieldUI
                 required
                 dimension="m"
                 name={`${name}.payer.recBank.corrAccount`}
-                label="CorrAccount"
+                label="Корреспондентский счет (corrAccount)"
               />
               <InputFieldUI
                 required
                 dimension="m"
                 name={`${name}.payer.recBank.name`}
-                label="Bank Name"
+                label="Наименование Банка (name)"
               />
             </StyledFieldsBlock>
           </StyledBankContainer>

@@ -23,13 +23,13 @@ export const MessageData = ({ name }: { name: string }) => {
               required
               dimension="m"
               name={`${name}.message.uuid`}
-              label="Message uuid"
+              label="Универсальный идентификатор сообщения (uuid)"
             />
             <DateFieldUI
               required
               dimension="m"
               name={`${name}.message.timestamp`}
-              label="Timestamp"
+              label="Дата и время создания сообщения (timestamp)"
               withTime
             />
           </StyledFieldsBlock>

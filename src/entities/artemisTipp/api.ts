@@ -165,6 +165,11 @@ class ArtemisTippService {
     const response = await axiosInstance.delete(BASE_URL);
     return response.data;
   }
+  // Очистка очереди ответов для ТиПП от сервиса КОМСОЮЛ Пакеты услуг
+  async deleteIncomingMessage(id: string): Promise<void> {
+    const response = await axiosInstance.delete(`${BASE_URL}/${id}`);
+    return response.data;
+  }
 }
 
 export const artemisTippService = new ArtemisTippService();

@@ -23,19 +23,19 @@ export const VatDocumentData = ({ name }: { name: string }) => {
               type="number"
               dimension="m"
               name={`${name}.vatDocumentType.amountFullNds`}
-              label="AmountFullNds"
+              label="Сумма со ставкой НДС (amountFullNds)"
             />
             <InputFieldUI
               type="number"
               dimension="m"
               name={`${name}.vatDocumentType.vatRate`}
-              label="VatRate"
+              label="Ставка НДС, которая была использована в расчете (vatRate)"
             />
             <InputFieldUI
               type="number"
               dimension="m"
               name={`${name}.vatDocumentType.amountNdsCur`}
-              label="AmountNdsCur"
+              label="Сумма НДС в валюте тарифа (amountNdsCur)"
             />
           </StyledFieldsBlock>
         </DropDown>

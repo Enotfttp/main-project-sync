@@ -19,17 +19,13 @@ import {
   StyledDataContainer,
   StyledMessageContainer,
 } from "./ModalAddRequest.styled";
-import { IParams } from "./ModalAddRequest.types";
-import {
-  autoFillForm,
-  EMPTY_COMC_MESSAGE,
-  generateMock,
-  validate,
-} from "./utils";
+import { IModalAddRequestParams } from "./ModalAddRequest.types";
+import { autoFillForm, EMPTY_COMC_MESSAGE, generateMock } from "./utils";
+import { validate } from "./validate";
 import { Button, T } from "@admiral-ds/react-ui";
 import {
   useGetSingleArtemisTipp,
-  useSendArtemisTippMessage,
+  usePostArtemisTipp,
 } from "@entities/artemisTipp/hooks";
 import { IArtemisTipp, IComcMessages } from "@entities/artemisTipp/types";
 import { Notification } from "@shared/ui";
@@ -39,12 +35,12 @@ import React, { Fragment } from "react";
 import { Form } from "react-final-form";
 import { FieldArray, FieldArrayRenderProps } from "react-final-form-arrays";
 
-export const ModalAddRequest = ({ id }: IParams) => {
+export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
   const { data: dataMessage } = useGetSingleArtemisTipp(id, {
     enabled: id === "new",
   });
 
-  const { mutateAsync } = useSendArtemisTippMessage();
+  const { mutateAsync } = usePostArtemisTipp();
 
   const onSubmit = (values: IArtemisTipp) => {
     mutateAsync(values);
@@ -107,7 +103,10 @@ export const ModalAddRequest = ({ id }: IParams) => {
           form,
           submitError,
           values = {} as IArtemisTipp,
-          errors,
+          pristine,
+          invalid,
+          hasValidationErrors,
+          submitting,
         }) => {
           return (
             <form onSubmit={handleSubmit}>
@@ -211,7 +210,9 @@ export const ModalAddRequest = ({ id }: IParams) => {
                               type="button"
                               dimension="s"
                               appearance="primary"
-                              onClick={() => fields.push(EMPTY_COMC_MESSAGE)}
+                              onClick={() =>
+                                fields.push(EMPTY_COMC_MESSAGE.comcMessages)
+                              }
                             >
                               Добавить новое сообщение
                             </Button>
@@ -224,7 +225,18 @@ export const ModalAddRequest = ({ id }: IParams) => {
                 <StyledActions>
                   <Button
                     dimension="s"
-                    onClick={() => form.reset()}
+                    onClick={() => {
+                      // 1. Сначала очищаем текущие значения через мутаторы
+                      const comcMessagesCount =
+                        values.comcMessages?.length || 0;
+
+                      // Удаляем все существующие сообщения
+                      for (let i = comcMessagesCount - 1; i >= 0; i--) {
+                        form.mutators.remove("comcMessages", i);
+                      }
+
+                      form.reset();
+                    }}
                     appearance="secondary"
                     type="button"
                   >
@@ -238,12 +250,13 @@ export const ModalAddRequest = ({ id }: IParams) => {
                   >
                     Заполнить все поля
                   </Button>
-
                   <Button
                     dimension="s"
                     type="submit"
                     appearance="primary"
-                    disabled={Boolean(errors && Object.keys(errors).length)}
+                    disabled={
+                      pristine || invalid || hasValidationErrors || submitting
+                    }
                   >
                     Создать
                   </Button>

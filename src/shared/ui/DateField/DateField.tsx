@@ -56,9 +56,13 @@ export const DateFieldUI = ({ ...props }: TProps) => {
 
         if (props?.withTime) {
           const currentDate = input.value;
-          // 2025-08-06T12:00:00+03:00
-          const normDate = normalizedDate(input.value, true);
-          const [date, time] = normDate.split(" ");
+          let date;
+          let time;
+
+          if (input.value) {
+            const normDate = normalizedDate(input.value, true);
+            [date, time] = normDate.split(" ");
+          }
 
           const handleChangeTime = ({ currentTarget: { value } }) => {
             const [hours, minutes] = value.split(":");
@@ -80,7 +84,6 @@ export const DateFieldUI = ({ ...props }: TProps) => {
 
             input.onChange(newDate);
           };
-
           return (
             <FieldAdmiral {...props}>
               <DateTimeContainer {...props}>

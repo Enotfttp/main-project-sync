@@ -1,4 +1,3 @@
-import { ButtonGroup } from "@admiral-ds/react-ui";
 import styled from "styled-components";
 
 export const StyledArtemisPage = styled.div`
@@ -6,7 +5,8 @@ export const StyledArtemisPage = styled.div`
   flex-direction: column;
   gap: 30px;
 `;
-export const ButtonGroupWrapper = styled(ButtonGroup)`
+
+export const ButtonGroupWrapper = styled.div`
   display: flex;
   justify-content: flex-end;
   gap: 20px !important;

@@ -67,7 +67,7 @@ export const usePostArtemisTipp = (
 };
 
 // Очистка очереди (DELETE)
-export const useDeleteArtemisTipp = (
+export const useDeleteRequestsArtemisTipp = (
   options?: Omit<
     UseMutationOptions<void, Error, void, QueryKey>,
     "mutationKey" | "mutationFn"
@@ -86,21 +86,20 @@ export const useDeleteArtemisTipp = (
   });
 };
 
-// Оптимизированный хук с возможностью переотправки
-export const useSendArtemisTippMessage = (
-  data?: IArtemisTipp,
+// Удаление элемента из очереди (DELETE)
+export const useDeleteRequestArtemisTipp = (
   options?: Omit<
-    UseMutationOptions<void, Error, IArtemisTipp | undefined, QueryKey>,
+    UseMutationOptions<void, Error, string, QueryKey>,
     "mutationKey" | "mutationFn"
   >,
 ) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationKey: ["artemis-tipp", "send", data],
-    mutationFn: (newMessage?: IArtemisTipp) =>
-      artemisTippService.postIncomingMessages(newMessage || data),
+    mutationKey: ["artemis-tipp", "delete"],
+    mutationFn: (id: string) => artemisTippService.deleteIncomingMessage(id),
     onSuccess: () => {
+      // Инвалидируем кэш GET запроса после успешного удаления
       queryClient.invalidateQueries({ queryKey: ["artemis-tipp"] });
     },
     ...options,
