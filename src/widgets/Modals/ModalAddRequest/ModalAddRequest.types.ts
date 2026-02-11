@@ -7,3 +7,5 @@ export interface IModalAddRequestConfig {
 export interface IModalAddRequestParams {
   id: string | "new";
 }
+
+export type TActionTypes = "message" | "fill" | "fill-comsMessages";

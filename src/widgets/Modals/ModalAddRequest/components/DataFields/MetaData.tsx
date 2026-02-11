@@ -4,7 +4,7 @@ import {
   StyledDropDown,
   StyledTDropDown,
 } from "./styled";
-import { autoFillForm } from "../utils";
+import { autoFillForm } from "../../utils";
 import { DateFieldUI, DropDown, InputFieldUI } from "@shared/ui";
 import React from "react";
 import { useForm } from "react-final-form";
@@ -14,7 +14,9 @@ export const MetaData = () => {
 
   const onHandleFill = () => {
     const values = form.getState().values;
-    const resultMetadata = autoFillForm({ metadata: values }).metadata;
+    const resultMetadata = autoFillForm({
+      metadata: values?.metadata,
+    }).metadata;
 
     form.change("metadata", {
       ...resultMetadata,
