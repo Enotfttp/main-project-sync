@@ -51,7 +51,6 @@ export const StyledScheduleContainerFields = styled.div`
 
 export const StyledScheduleContainerBtn = styled.div`
   display: flex;
-  //align-items: start;
   justify-content: flex-end;
 `;
 

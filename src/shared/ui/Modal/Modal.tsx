@@ -1,4 +1,4 @@
-import type { ModalProps } from "@admiral-ds/react-ui";
+import type { FontName, ModalProps } from "@admiral-ds/react-ui";
 import {
   LIGHT_THEME,
   Modal as ModalTemplate,
@@ -14,6 +14,7 @@ interface IModal extends Omit<ModalProps, "children"> {
   isOpen: boolean;
   setClose: (value: boolean) => void;
   title?: string;
+  titleFont?: FontName;
   children: {
     contentChildren: React.ReactNode;
     btnChildren?: React.ReactNode;
@@ -25,6 +26,7 @@ export const Modal = ({
   setClose,
   children,
   title,
+  titleFont = "Header/H2",
   ...props
 }: IModal) => {
   return (
@@ -37,11 +39,9 @@ export const Modal = ({
           }}
           aria-labelledby="modal-title"
         >
-          {title && (
-            <ModalTitle id="modal-title">
-              <T font="Header/H2">{title}</T>
-            </ModalTitle>
-          )}
+          <ModalTitle style={{ marginBottom: "20px" }} id="modal-title">
+            <T font={titleFont}>{title}</T>
+          </ModalTitle>
           <ModalContent>{children.contentChildren}</ModalContent>
           {children?.btnChildren && (
             <ModalButtonPanel>{children.btnChildren}</ModalButtonPanel>

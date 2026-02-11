@@ -2,6 +2,7 @@ import {
   BaseData,
   MessageData,
   MetaData,
+  ModalDataAutoGen,
   NewPackageData,
   OptionsData,
   PackageData,
@@ -19,25 +20,27 @@ import {
   StyledDataContainer,
   StyledMessageContainer,
 } from "./ModalAddRequest.styled";
-import { IModalAddRequestParams } from "./ModalAddRequest.types";
-import { autoFillForm, EMPTY_COMC_MESSAGE, generateMock } from "./utils";
+import { IModalAddRequestParams, TActionTypes } from "./ModalAddRequest.types";
+import { EMPTY_COMC_MESSAGE } from "./utils";
 import { validate } from "./validate";
 import { Button, T } from "@admiral-ds/react-ui";
 import {
   useGetSingleArtemisTipp,
   usePostArtemisTipp,
 } from "@entities/artemisTipp/hooks";
-import { IArtemisTipp, IComcMessages } from "@entities/artemisTipp/types";
+import { IArtemisTipp } from "@entities/artemisTipp/types";
 import { Notification } from "@shared/ui";
-import type { FormApi } from "final-form";
 import arrayMutators from "final-form-arrays";
-import React, { Fragment } from "react";
+import React, { Fragment, useRef, useState } from "react";
 import { Form } from "react-final-form";
-import { FieldArray, FieldArrayRenderProps } from "react-final-form-arrays";
+import { FieldArray } from "react-final-form-arrays";
 
 export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
+  const [isOpen, setOpen] = useState(false);
+  const typeAction = useRef<TActionTypes>("fill");
+  const indexField = useRef<number>(null);
   const { data: dataMessage } = useGetSingleArtemisTipp(id, {
-    enabled: id === "new",
+    enabled: id !== "new",
   });
 
   const { mutateAsync } = usePostArtemisTipp();
@@ -46,48 +49,20 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
     mutateAsync(values);
   };
 
-  const onFillFieldsComcMessage = (
-    fields: FieldArrayRenderProps<IComcMessages, HTMLElement>["fields"],
-    index: number,
-  ) => {
-    const currentMessage = fields.value[index] || {};
-    const result = autoFillForm({ comcMessages: currentMessage });
-
-    fields.update(index, result.comcMessages);
+  const onFillFieldsComcMessage = (index: number) => {
+    indexField.current = index;
+    typeAction.current = "fill-comsMessages";
+    setOpen(true);
   };
 
-  const onFillFields = (form: FormApi<IArtemisTipp>, values: IArtemisTipp) => {
-    const currentMessage = values.comcMessages || {};
-    const currentMetadata = values.metadata || {};
-
-    if (!currentMessage?.length) {
-      const resultComcMessages = generateMock().comcMessages;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      form.change("comcMessages[0]" as any, {
-        ...resultComcMessages,
-      });
-    } else {
-      currentMessage.forEach((value, index) => {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        form.change(`comcMessages[${index}]` as any, {
-          ...autoFillForm({ comcMessages: value }).comcMessages,
-        });
-      });
-    }
-
-    const resultMetadata = autoFillForm({ metadata: currentMetadata }).metadata;
-
-    form.change("metadata", {
-      ...resultMetadata,
-    });
+  const onFillFields = () => {
+    typeAction.current = "fill";
+    setOpen(true);
   };
 
-  const onAutoGenFields = (
-    fields: FieldArrayRenderProps<IComcMessages, HTMLElement>["fields"],
-  ) => {
-    const mewMock = generateMock();
-
-    fields.push(mewMock.comcMessages);
+  const onAutoGenFields = () => {
+    typeAction.current = "message";
+    setOpen(true);
   };
 
   return (
@@ -110,6 +85,12 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
         }) => {
           return (
             <form onSubmit={handleSubmit}>
+              <ModalDataAutoGen
+                isOpen={isOpen}
+                setOpen={setOpen}
+                typeAction={typeAction.current}
+                indexField={indexField?.current}
+              />
               <StyledContainer>
                 {submitError && (
                   <Notification
@@ -152,9 +133,9 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
                                       type="button"
                                       dimension="s"
                                       appearance="secondary"
-                                      onClick={() => {
-                                        onFillFieldsComcMessage(fields, index);
-                                      }}
+                                      onClick={() =>
+                                        onFillFieldsComcMessage(index)
+                                      }
                                     >
                                       Заполнить все поля
                                     </Button>
@@ -200,9 +181,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
                               dimension="s"
                               type="button"
                               appearance="secondary"
-                              onClick={() => {
-                                onAutoGenFields(fields);
-                              }}
+                              onClick={onAutoGenFields}
                             >
                               Автогенерация сообщения
                             </Button>
@@ -226,11 +205,9 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
                   <Button
                     dimension="s"
                     onClick={() => {
-                      // 1. Сначала очищаем текущие значения через мутаторы
                       const comcMessagesCount =
                         values.comcMessages?.length || 0;
 
-                      // Удаляем все существующие сообщения
                       for (let i = comcMessagesCount - 1; i >= 0; i--) {
                         form.mutators.remove("comcMessages", i);
                       }
@@ -244,7 +221,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
                   </Button>
                   <Button
                     dimension="s"
-                    onClick={() => onFillFields(form, values)}
+                    onClick={onFillFields}
                     appearance="secondary"
                     type="button"
                   >

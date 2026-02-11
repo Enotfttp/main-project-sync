@@ -45,7 +45,7 @@ export const BaseData = ({ name }: { name: string }) => {
             placeholder="Выберите тип события..."
             options={Object.entries(EventType).map(([key, val]) => ({
               value: key,
-              label: val,
+              label: `${val} (${key})`,
             }))}
           />
           <InputFieldUI
