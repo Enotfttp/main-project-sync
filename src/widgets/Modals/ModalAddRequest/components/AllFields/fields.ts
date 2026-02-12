@@ -29,6 +29,7 @@ export const comcMessageFields = (
   return {
     message: {
       title: "Message",
+      required: true,
       includeField: {
         uuid: {
           required: true,
@@ -111,6 +112,7 @@ export const comcMessageFields = (
       withTime: true,
     },
     packageData: {
+      required: true,
       title: "Package Data",
       includeField: {
         trfid: {
@@ -225,6 +227,7 @@ export const comcMessageFields = (
     },
     payer: {
       title: "Payer Information",
+      required: true,
       includeField: {
         accountCode: {
           required: true,
@@ -331,6 +334,7 @@ export const comcMessageFields = (
     },
     utility: {
       title: "Utility Information",
+      required: true,
       includeField: {
         currencyTariff: {
           required: true,
@@ -387,6 +391,7 @@ export const comcMessageFields = (
     },
     processDoc: {
       title: "ProcessDoc Information",
+      required: true,
       includeField: {
         processCode: {
           type: "select",
@@ -422,6 +427,7 @@ export const comcMessageFields = (
     },
     paymentSchedule: {
       title: "Payment Schedule ",
+      required: true,
       includeField: {
         // scheduleName
         id: {

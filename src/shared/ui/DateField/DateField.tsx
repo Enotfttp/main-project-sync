@@ -7,14 +7,14 @@ import {
   DateTimeTimeInput,
   Field as FieldAdmiral,
 } from "@admiral-ds/react-ui";
-import { FilterField } from "@features/Filter/Filter.types";
+import { RenderField } from "@features/Fields/RenderFields.types";
 import { calculateMaxDate, parseDateString } from "@features/Filter/utils";
 import { normalizedDate } from "@shared/utils/utils";
 import React from "react";
 import { Field, FieldProps } from "react-final-form";
 
 type TProps = Omit<
-  FieldProps<string> & DateFieldProps & Partial<FilterField>,
+  FieldProps<string> & DateFieldProps & Partial<RenderField>,
   "children"
 > & {
   label: string;
@@ -25,6 +25,7 @@ type TProps = Omit<
 };
 
 export const DateFieldUI = ({ ...props }: TProps) => {
+  const { type, ...otherProps } = props;
   const validateDateRange = (value: string) => {
     if (props.type === "date-range" && props?.dateDifference && value) {
       const [dateFrom, dateTo] = value.split("-").map((s) => s?.trim());
@@ -47,7 +48,7 @@ export const DateFieldUI = ({ ...props }: TProps) => {
     <Field
       data-testid="form-date-field"
       validate={validateDateRange}
-      {...props}
+      {...otherProps}
     >
       {({ input, meta }) => {
         const handleChange = ({ currentTarget: { value } }) => {
@@ -85,11 +86,11 @@ export const DateFieldUI = ({ ...props }: TProps) => {
             input.onChange(newDate);
           };
           return (
-            <FieldAdmiral {...props}>
-              <DateTimeContainer {...props}>
+            <FieldAdmiral {...otherProps}>
+              <DateTimeContainer {...otherProps}>
                 <DateTimeDateInput
                   {...input}
-                  {...props}
+                  {...otherProps}
                   value={date}
                   onChange={handleChangeDate}
                   required={props?.required}
@@ -100,7 +101,7 @@ export const DateFieldUI = ({ ...props }: TProps) => {
                 <DateTimeSeparator />
                 <DateTimeTimeInput
                   {...input}
-                  {...props}
+                  {...otherProps}
                   value={time}
                   onChange={handleChangeTime}
                   required={props?.required}

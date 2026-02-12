@@ -45,8 +45,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
         initialValues={dataMessage}
         onSubmit={onSubmit}
         mutators={{ ...arrayMutators }}
-        // validate={(values) => validate(values, selectedEventType)}
-        validate={validate}
+        validate={(values) => validate(values, selectedEventType)}
       >
         {({
           handleSubmit,
@@ -68,6 +67,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
                 typeAction={typeAction.current}
                 indexField={indexField?.current}
               />
+
               <StyledContainer>
                 {submitError && (
                   <Notification
@@ -93,6 +93,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
                     typeAction={typeAction}
                     indexField={indexField}
                     selectedEventType={selectedEventType}
+                    setSelectedEventType={setSelectedEventType}
                   />
                 </StyledDataContainer>
                 <StyledActions>

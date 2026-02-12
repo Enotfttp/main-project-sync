@@ -8,7 +8,7 @@ import {
 } from "./AllFields.styled";
 import { requiredFieldsFromEventType } from "./fields";
 import { Button, T } from "@admiral-ds/react-ui";
-import { EventType } from "@entities/artemisTipp/types";
+import { EventType, IComcMessages } from "@entities/artemisTipp/types";
 import { renderField } from "@features/Fields/RenderFields";
 import { RenderField } from "@features/Fields/RenderFields.types";
 import { DropDown } from "@shared/ui";
@@ -16,13 +16,16 @@ import { TActionTypes } from "@widgets/Modals";
 import { PaymentScheduleData } from "@widgets/Modals/ModalAddRequest/components";
 import { EMPTY_COMC_MESSAGE } from "@widgets/Modals/ModalAddRequest/utils";
 import React, { FC } from "react";
-import { FieldArray } from "react-final-form-arrays";
+import { FieldArray, FieldArrayRenderProps } from "react-final-form-arrays";
 
 interface IProps {
   setOpen(isOpen: boolean): void;
   typeAction: React.RefObject<TActionTypes>;
   indexField: React.RefObject<number | null>;
   selectedEventType?: keyof typeof EventType;
+  setSelectedEventType(
+    selectedEventType: keyof typeof EventType | undefined,
+  ): void;
 }
 
 export const AllFields: FC<IProps> = ({
@@ -30,6 +33,7 @@ export const AllFields: FC<IProps> = ({
   typeAction,
   indexField,
   selectedEventType,
+  setSelectedEventType,
 }) => {
   const onFillFieldsComcMessage = (index: number) => {
     indexField.current = index;
@@ -40,6 +44,13 @@ export const AllFields: FC<IProps> = ({
   const onAutoGenFields = () => {
     typeAction.current = "message";
     setOpen(true);
+  };
+
+  const onAddNewMessage = (
+    fields: FieldArrayRenderProps<IComcMessages, HTMLElement>["fields"],
+  ) => {
+    fields.push(EMPTY_COMC_MESSAGE.comcMessages);
+    setSelectedEventType(undefined);
   };
 
   return (
@@ -97,7 +108,10 @@ export const AllFields: FC<IProps> = ({
                   <StyledDropDown key={key}>
                     <DropDown
                       headerChildren={
-                        <StyledTDropDown required font="Header/H6">
+                        <StyledTDropDown
+                          required={val.required}
+                          font="Header/H6"
+                        >
                           {val.title}
                         </StyledTDropDown>
                       }
@@ -131,7 +145,7 @@ export const AllFields: FC<IProps> = ({
               type="button"
               dimension="s"
               appearance="primary"
-              onClick={() => fields.push(EMPTY_COMC_MESSAGE.comcMessages)}
+              onClick={() => onAddNewMessage(fields)}
             >
               Добавить новое сообщение
             </Button>
