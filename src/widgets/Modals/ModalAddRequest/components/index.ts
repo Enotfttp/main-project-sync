@@ -1,12 +1,4 @@
-export { PaymentScheduleData } from "./DataFields/PaymentScheduleData";
-export { OptionsData } from "./DataFields/OptionsData";
-export { MessageData } from "./DataFields/MessageData";
-export { UtilityData } from "./DataFields/UtilityData";
-export { PackageData } from "./DataFields/PackageData";
-export { NewPackageData } from "./DataFields/NewPackageData";
-export { PayerData } from "./DataFields/PayerData";
-export { ProcessDocData } from "./DataFields/ProcessDocData";
+export { PaymentScheduleData } from "./PaymentScheduleData/PaymentScheduleData";
 export { MetaData } from "./DataFields/MetaData";
-export { VatDocumentData } from "./DataFields/VatDocumentData";
-export { BaseData } from "./DataFields/BaseData";
 export { ModalDataAutoGen } from "./ModalDataAutoGen/ModalDataAutoGen";
+export { AllFields } from "./AllFields/AllFields";

@@ -31,7 +31,6 @@ export const validate = (values: Partial<IArtemisTipp>) => {
   } else {
     errors.metadata = "Метаданные обязательны";
   }
-
   // 2. Валидация comcMessages
   if (values.comcMessages && Array.isArray(values.comcMessages)) {
     if (values.comcMessages.length === 0) {

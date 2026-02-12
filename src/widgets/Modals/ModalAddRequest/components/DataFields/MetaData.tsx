@@ -3,7 +3,7 @@ import {
   StyledDataContainer,
   StyledDropDown,
   StyledTDropDown,
-} from "./styled";
+} from "./MetaData.styled";
 import { autoFillForm } from "../ModalDataAutoGen/utils";
 import { DateFieldUI, DropDown, InputFieldUI } from "@shared/ui";
 import React from "react";
