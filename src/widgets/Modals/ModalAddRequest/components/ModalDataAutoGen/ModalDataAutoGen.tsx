@@ -15,6 +15,8 @@ import { useForm } from "react-final-form";
 interface IProps {
   isOpen: boolean;
   setOpen(isOpen: boolean): void;
+  selectedEventType?: keyof typeof EventType;
+  setSelectedEventType(eventType: keyof typeof EventType | undefined): void;
   typeAction: TActionTypes;
   indexField: number | null;
 }
@@ -24,16 +26,15 @@ export const ModalDataAutoGen: FC<IProps> = ({
   setOpen,
   typeAction,
   indexField,
+  setSelectedEventType,
+  selectedEventType,
 }) => {
   const form = useForm<IArtemisTipp>();
   const [isNullableChecked, setNullableChecked] = useState<boolean>(true);
 
-  const [selectValue, setSelectValue] =
-    useState<keyof typeof EventType>("PACKAGE_ACTIVATION");
-
   const autoGenMessageFields = () => {
     form.mutators.push("comcMessages", {
-      ...autoFillForm({}, isNullableChecked, selectValue).comcMessages,
+      ...autoFillForm({}, isNullableChecked, selectedEventType).comcMessages,
     });
   };
 
@@ -46,7 +47,7 @@ export const ModalDataAutoGen: FC<IProps> = ({
       ...autoFillForm(
         { comcMessages: currentMessage },
         isNullableChecked,
-        selectValue,
+        selectedEventType,
       ).comcMessages,
     });
   };
@@ -66,7 +67,7 @@ export const ModalDataAutoGen: FC<IProps> = ({
           ...autoFillForm(
             { comcMessages: value },
             isNullableChecked,
-            selectValue,
+            selectedEventType,
           ).comcMessages,
         });
       });
@@ -102,9 +103,13 @@ export const ModalDataAutoGen: FC<IProps> = ({
           <>
             <StyledModalContent>
               <Select
-                value={`${EventType[selectValue]} (${selectValue})`}
+                value={
+                  selectedEventType
+                    ? `${EventType[selectedEventType]} (${selectedEventType})`
+                    : `${EventType.PACKAGE_ACTIVATION} (PACKAGE_ACTIVATION)`
+                }
                 onSelectedChange={(val) =>
-                  setSelectValue(val as keyof typeof EventType)
+                  setSelectedEventType(val as keyof typeof EventType)
                 }
                 placeholder="Выберите event type"
               >

@@ -6,8 +6,9 @@ import {
   StyledMessageContainer,
   StyledTDropDown,
 } from "./AllFields.styled";
-import { comcMessageFields } from "./fields";
+import { requiredFieldsFromEventType } from "./fields";
 import { Button, T } from "@admiral-ds/react-ui";
+import { EventType } from "@entities/artemisTipp/types";
 import { renderField } from "@features/Fields/RenderFields";
 import { RenderField } from "@features/Fields/RenderFields.types";
 import { DropDown } from "@shared/ui";
@@ -21,9 +22,15 @@ interface IProps {
   setOpen(isOpen: boolean): void;
   typeAction: React.RefObject<TActionTypes>;
   indexField: React.RefObject<number | null>;
+  selectedEventType?: keyof typeof EventType;
 }
 
-export const AllFields: FC<IProps> = ({ setOpen, typeAction, indexField }) => {
+export const AllFields: FC<IProps> = ({
+  setOpen,
+  typeAction,
+  indexField,
+  selectedEventType,
+}) => {
   const onFillFieldsComcMessage = (index: number) => {
     indexField.current = index;
     typeAction.current = "fill-comsMessages";
@@ -73,15 +80,17 @@ export const AllFields: FC<IProps> = ({ setOpen, typeAction, indexField }) => {
                   }
                 >
                   <StyledFieldsBlock>
-                    {Object.values(comcMessageFields(name)).map((val) =>
-                      renderField(val as RenderField),
-                    )}
+                    {Object.values(
+                      requiredFieldsFromEventType(name, selectedEventType),
+                    ).map((val) => renderField(val as RenderField))}
                   </StyledFieldsBlock>
                 </DropDown>
               </StyledDropDown>
 
               {/*Includes Field*/}
-              {Object.entries(comcMessageFields(name)).map(([key, val]) => {
+              {Object.entries(
+                requiredFieldsFromEventType(name, selectedEventType),
+              ).map(([key, val]) => {
                 if (key === "paymentSchedule") return;
                 if (!val?.includeField) return;
                 return (
@@ -104,7 +113,9 @@ export const AllFields: FC<IProps> = ({ setOpen, typeAction, indexField }) => {
               })}
 
               {/*Payment Schedule*/}
-              <PaymentScheduleData name={name} />
+              {requiredFieldsFromEventType(name, selectedEventType)[
+                "paymentSchedule"
+              ] && <PaymentScheduleData name={name} />}
             </StyledMessageContainer>
           ))}
           <StyledAddActions>

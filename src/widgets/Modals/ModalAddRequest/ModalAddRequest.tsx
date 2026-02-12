@@ -11,7 +11,7 @@ import {
   useGetSingleArtemisTipp,
   usePostArtemisTipp,
 } from "@entities/artemisTipp/hooks";
-import { IArtemisTipp } from "@entities/artemisTipp/types";
+import { EventType, IArtemisTipp } from "@entities/artemisTipp/types";
 import { Notification } from "@shared/ui";
 import arrayMutators from "final-form-arrays";
 import React, { useRef, useState } from "react";
@@ -19,6 +19,9 @@ import { Form } from "react-final-form";
 
 export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
   const [isOpen, setOpen] = useState(false);
+  const [selectedEventType, setSelectedEventType] = useState<
+    keyof typeof EventType | undefined
+  >(undefined);
   const typeAction = useRef<TActionTypes>("fill");
   const indexField = useRef<number>(null);
   const { data: dataMessage } = useGetSingleArtemisTipp(id, {
@@ -42,6 +45,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
         initialValues={dataMessage}
         onSubmit={onSubmit}
         mutators={{ ...arrayMutators }}
+        // validate={(values) => validate(values, selectedEventType)}
         validate={validate}
       >
         {({
@@ -59,6 +63,8 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
               <ModalDataAutoGen
                 isOpen={isOpen}
                 setOpen={setOpen}
+                selectedEventType={selectedEventType}
+                setSelectedEventType={setSelectedEventType}
                 typeAction={typeAction.current}
                 indexField={indexField?.current}
               />
@@ -78,13 +84,15 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
                 {/* COMC Messages Section */}
                 <StyledDataContainer>
                   <T font="Header/H4">
-                    COMC Messages ({values.comcMessages?.length || 0})
+                    COMC Messages ({values.comcMessages?.length || 0}) для {""}
+                    {selectedEventType}
                   </T>
                   {/* All Fields Section */}
                   <AllFields
                     setOpen={setOpen}
                     typeAction={typeAction}
                     indexField={indexField}
+                    selectedEventType={selectedEventType}
                   />
                 </StyledDataContainer>
                 <StyledActions>

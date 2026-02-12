@@ -1,9 +1,27 @@
+import { requiredFromEventType } from "./requiredFromEventType";
 import {
   EProcessCode,
   EventType,
   IComcMessages,
 } from "@entities/artemisTipp/types";
 import { RenderField } from "@features/Fields/RenderFields.types";
+
+export const requiredFieldsFromEventType = (
+  name: string,
+  eventType?: keyof typeof EventType,
+): Record<keyof IComcMessages, Partial<RenderField>> => {
+  const allComcMessageFields = comcMessageFields(name);
+  if (!eventType) return allComcMessageFields;
+
+  const res = {};
+  const requiredFields = requiredFromEventType[eventType];
+
+  requiredFields.forEach((field) => {
+    res[field] = allComcMessageFields[field];
+  });
+
+  return res as Record<keyof IComcMessages, Partial<RenderField>>;
+};
 
 export const comcMessageFields = (
   name,

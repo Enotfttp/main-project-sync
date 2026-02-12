@@ -1,6 +1,6 @@
 import { EventType } from "@entities/artemisTipp/types";
 
-export const PACKAGE_ACTIVATION = [
+export const REQUIRED_PACKAGE_ACTIVATION = [
   "message",
   "documentSourceGuid",
   "documentDateTime",
@@ -16,7 +16,7 @@ export const PACKAGE_ACTIVATION = [
   "paymentSchedule",
 ];
 
-export const OPTION_ACTIVATION = [
+export const REQUIRED_OPTION_ACTIVATION = [
   "message",
   "documentSourceGuid",
   "documentDateTime",
@@ -31,7 +31,7 @@ export const OPTION_ACTIVATION = [
   "paymentSchedule",
 ];
 
-export const PACKAGE_PROLONGATION = [
+export const REQUIRED_PACKAGE_PROLONGATION = [
   "message",
   "documentSourceGuid",
   "documentDateTime",
@@ -44,7 +44,7 @@ export const PACKAGE_PROLONGATION = [
   "paymentSchedule",
 ];
 
-export const OPTION_PROLONGATION = [
+export const REQUIRED_OPTION_PROLONGATION = [
   "message",
   "documentSourceGuid",
   "documentDateTime",
@@ -58,7 +58,7 @@ export const OPTION_PROLONGATION = [
   "paymentSchedule",
 ];
 
-export const PACKAGE_CHANGE = [
+export const REQUIRED_PACKAGE_CHANGE = [
   "message",
   "documentSourceGuid",
   "documentDateTime",
@@ -73,7 +73,7 @@ export const PACKAGE_CHANGE = [
   "paymentSchedule",
 ];
 
-export const PACKAGE_MIGRATION = [
+export const REQUIRED_PACKAGE_MIGRATION = [
   "message",
   "documentSourceGuid",
   "documentDateTime",
@@ -89,7 +89,7 @@ export const PACKAGE_MIGRATION = [
   "paymentSchedule",
 ];
 
-export const OPTION_MIGRATION = [
+export const REQUIRED_OPTION_MIGRATION = [
   "message",
   "documentSourceGuid",
   "documentDateTime",
@@ -104,7 +104,7 @@ export const OPTION_MIGRATION = [
   "paymentSchedule",
 ];
 
-export const PRE_OPTION_ACTIVATION = [
+export const REQUIRED_PRE_OPTION_ACTIVATION = [
   "message",
   "documentSourceGuid",
   "documentDateTime",
@@ -118,14 +118,14 @@ export const PRE_OPTION_ACTIVATION = [
   "processDoc",
   "paymentSchedule",
 ];
-export const PRIORITY_CHANGE = [
+export const REQUIRED_PRIORITY_CHANGE = [
   "message",
   "documentSourceGuid",
   "eventType",
   "accountNumber",
   "utility",
 ];
-export const SCHEDULE_UPDATE = [
+export const REQUIRED_SCHEDULE_UPDATE = [
   "message",
   "documentSourceGuid",
   "processingBranchCode",
@@ -134,15 +134,15 @@ export const SCHEDULE_UPDATE = [
   "accountNumber",
 ];
 
-export const requiredFromEventType: keyof typeof EventType = {
-  PACKAGE_ACTIVATION,
-  OPTION_ACTIVATION,
-  PACKAGE_PROLONGATION,
-  OPTION_PROLONGATION,
-  PACKAGE_CHANGE,
-  PACKAGE_MIGRATION,
-  OPTION_MIGRATION,
-  PRE_OPTION_ACTIVATION,
-  PRIORITY_CHANGE,
-  SCHEDULE_UPDATE,
+export const requiredFromEventType: Record<keyof typeof EventType, string[]> = {
+  PACKAGE_ACTIVATION: REQUIRED_PACKAGE_ACTIVATION,
+  OPTION_ACTIVATION: REQUIRED_OPTION_ACTIVATION,
+  PACKAGE_PROLONGATION: REQUIRED_PACKAGE_PROLONGATION,
+  OPTION_PROLONGATION: REQUIRED_OPTION_PROLONGATION,
+  PACKAGE_CHANGE: REQUIRED_PACKAGE_CHANGE,
+  PACKAGE_MIGRATION: REQUIRED_PACKAGE_MIGRATION,
+  OPTION_MIGRATION: REQUIRED_OPTION_MIGRATION,
+  PRE_OPTION_ACTIVATION: REQUIRED_PRE_OPTION_ACTIVATION,
+  PRIORITY_CHANGE: REQUIRED_PRIORITY_CHANGE,
+  SCHEDULE_UPDATE: REQUIRED_SCHEDULE_UPDATE,
 };
