@@ -4,7 +4,7 @@ import {
   StyledDropDown,
   StyledTDropDown,
 } from "./styled";
-import { autoFillForm } from "../../utils";
+import { autoFillForm } from "../ModalDataAutoGen/utils";
 import { DateFieldUI, DropDown, InputFieldUI } from "@shared/ui";
 import React from "react";
 import { useForm } from "react-final-form";
