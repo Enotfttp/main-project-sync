@@ -4,17 +4,19 @@ import {
   StyledActions,
   StyledModalContent,
 } from "./ModalDataAutoGen.styled";
-import { autoFillForm, generateMock } from "./utils";
+import { autoFillForm } from "./utils";
 import { Button, Checkbox, Option, Select, T } from "@admiral-ds/react-ui";
 import { EventType, IArtemisTipp } from "@entities/artemisTipp/types";
 import { Modal } from "@shared/ui";
 import { TActionTypes } from "@widgets/Modals";
-import React, { ChangeEvent, FC, useState } from "react";
+import React, { FC, useState } from "react";
 import { useForm } from "react-final-form";
 
 interface IProps {
   isOpen: boolean;
   setOpen(isOpen: boolean): void;
+  selectedEventType?: keyof typeof EventType;
+  setSelectedEventType(eventType: keyof typeof EventType | undefined): void;
   typeAction: TActionTypes;
   indexField: number | null;
 }
@@ -24,18 +26,15 @@ export const ModalDataAutoGen: FC<IProps> = ({
   setOpen,
   typeAction,
   indexField,
+  setSelectedEventType,
+  selectedEventType,
 }) => {
   const form = useForm<IArtemisTipp>();
   const [isNullableChecked, setNullableChecked] = useState<boolean>(true);
 
-  const [selectValue, setSelectValue] = useState(
-    `${EventType.PACKAGE_ACTIVATION} (PACKAGE_ACTIVATION)`,
-  );
-
   const autoGenMessageFields = () => {
-    const mewMock = generateMock();
     form.mutators.push("comcMessages", {
-      ...mewMock.comcMessages,
+      ...autoFillForm({}, isNullableChecked, selectedEventType).comcMessages,
     });
   };
 
@@ -45,7 +44,11 @@ export const ModalDataAutoGen: FC<IProps> = ({
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     form.change(`comcMessages[${indexField as number}]` as any, {
-      ...autoFillForm({ comcMessages: currentMessage }).comcMessages,
+      ...autoFillForm(
+        { comcMessages: currentMessage },
+        isNullableChecked,
+        selectedEventType,
+      ).comcMessages,
     });
   };
 
@@ -61,7 +64,11 @@ export const ModalDataAutoGen: FC<IProps> = ({
       currentMessage.forEach((value, index) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         form.change(`comcMessages[${index}]` as any, {
-          ...autoFillForm({ comcMessages: value }).comcMessages,
+          ...autoFillForm(
+            { comcMessages: value },
+            isNullableChecked,
+            selectedEventType,
+          ).comcMessages,
         });
       });
     }
@@ -96,17 +103,18 @@ export const ModalDataAutoGen: FC<IProps> = ({
           <>
             <StyledModalContent>
               <Select
-                value={selectValue}
-                onChange={(e: ChangeEvent<HTMLSelectElement>) =>
-                  setSelectValue(e.target.value)
+                value={
+                  selectedEventType
+                    ? `${EventType[selectedEventType]} (${selectedEventType})`
+                    : `${EventType.PACKAGE_ACTIVATION} (PACKAGE_ACTIVATION)`
+                }
+                onSelectedChange={(val) =>
+                  setSelectedEventType(val as keyof typeof EventType)
                 }
                 placeholder="Выберите event type"
               >
                 {Object.entries(EventType).map(([key, val]) => (
-                  <Option
-                    key={key}
-                    value={`${val} (${key})`}
-                  >{`${val} (${key})`}</Option>
+                  <Option key={key} value={key}>{`${val} (${key})`}</Option>
                 ))}
               </Select>
               <StyleCheckboxContainer>

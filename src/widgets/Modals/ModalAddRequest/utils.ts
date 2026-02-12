@@ -1,6 +1,5 @@
 import {
   EProcessCode,
-  EventType,
   IComcMessages,
   IMessageMetadata,
 } from "@entities/artemisTipp/types";
@@ -11,21 +10,21 @@ export const EMPTY_COMC_MESSAGE: {
 } = {
   metadata: {
     uuid: "",
-    timestamp: new Date().toISOString(),
+    timestamp: "",
     systemCode: "",
   },
   comcMessages: {
     message: {
       uuid: "",
-      timestamp: new Date().toISOString(),
+      timestamp: "",
     },
     documentSourceGuid: "",
     documentDateTime: "",
     processingBranchCode: "",
     processingDepartmentCode: "",
-    eventType: EventType.PACKAGE_ACTIVATION,
+    eventType: undefined,
     packageSubscriptionId: 0,
-    packageEventDate: new Date().toISOString(),
+    packageEventDate: "",
     packageData: {
       trfid: "",
       name: "",
@@ -37,7 +36,7 @@ export const EMPTY_COMC_MESSAGE: {
       trfNumber: "",
     },
     optionSubscriptionId: undefined,
-    optionEventDate: new Date().toISOString(),
+    optionEventDate: "",
     optionData: {
       trfid: "",
       name: "",
@@ -72,14 +71,14 @@ export const EMPTY_COMC_MESSAGE: {
     },
     processDoc: {
       processCode: EProcessCode.TOCART,
-      processStartDate: new Date().toISOString(),
-      processEndDate: new Date().toISOString(),
+      processStartDate: "",
+      processEndDate: "",
     },
     paymentSchedule: [
       {
         id: "",
-        startDate: new Date().toISOString(),
-        endDate: new Date().toISOString(),
+        startDate: "",
+        endDate: "",
         amount: 0.0,
         additionalAmount: 0.0,
       },

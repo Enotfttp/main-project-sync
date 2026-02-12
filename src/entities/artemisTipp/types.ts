@@ -114,7 +114,7 @@ export interface IComcMessages {
   // Код подразделения счета ССК
   processingDepartmentCode?: string;
   // Тип события
-  eventType: EventType;
+  eventType?: keyof typeof EventType;
   // Идентификатор подписки на ПУ
   packageSubscriptionId: number;
   // Дата и время подключения подписки на ПУ в СУБО ТиПП

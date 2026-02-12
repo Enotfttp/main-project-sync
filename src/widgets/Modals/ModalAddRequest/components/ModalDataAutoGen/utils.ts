@@ -82,7 +82,9 @@ export const generateMock = (
     processingBranchCode: faker.string.numeric(4),
     processingDepartmentCode:
       faker.string.alpha(3).toUpperCase() + faker.string.numeric(3),
-    eventType: faker.helpers.arrayElement(Object.values(EventType)),
+    eventType: faker.helpers.arrayElement(
+      Object.keys(EventType),
+    ) as keyof typeof EventType,
     packageSubscriptionId: faker.number.int({ min: 100000, max: 999999 }),
     packageEventDate: faker.date.future().toISOString(),
     packageData: {
@@ -174,6 +176,8 @@ export const autoFillForm = (
     metadata?: Partial<IMessageMetadata>;
     comcMessages?: DeepPartial<IComcMessages>;
   } = {},
+  isNullable?: boolean,
+  eventType?: keyof typeof EventType,
 ): { metadata: IMessageMetadata; comcMessages: IComcMessages } => {
   // Генерируем новые данные
   const newData = generateMock();
@@ -187,10 +191,33 @@ export const autoFillForm = (
   };
 
   // 2. Обрабатываем comcMessages с отдельной функцией для paymentSchedule
-  const filledComcMessages = mergeComcMessages(
+  let filledComcMessages = mergeComcMessages(
     existingData.comcMessages || {},
     newData.comcMessages,
   );
+
+  // Автогенерация с нужным eventType
+  if (eventType) {
+    filledComcMessages = {
+      ...filledComcMessages,
+      eventType: eventType,
+    };
+  }
+  // Автогенерация с нулевым или ненулевым контрактом
+  if (isNullable) {
+    filledComcMessages = {
+      ...filledComcMessages,
+      utility: {
+        ...filledComcMessages.utility,
+        amountFullCur: 0,
+      },
+      vatDocumentType: {
+        amountFullNds: 0,
+        amountNdsCur: 0,
+        vatRate: 22,
+      },
+    };
+  }
 
   return {
     metadata: filledMetadata,

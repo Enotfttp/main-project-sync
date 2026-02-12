@@ -3,11 +3,13 @@ import {
   StyledScheduleContainer,
   StyledScheduleContainerBtn,
   StyledScheduleContainerFields,
-  StyledSubContainer,
   StyledTDropDown,
-} from "./styled";
+} from "./PaymentScheduleData.styled";
 import { Button } from "@admiral-ds/react-ui";
-import { DateFieldUI, DropDown, InputFieldUI } from "@shared/ui";
+import { renderField } from "@features/Fields/RenderFields";
+import { RenderField } from "@features/Fields/RenderFields.types";
+import { DropDown } from "@shared/ui";
+import { comcMessageFields } from "@widgets/Modals/ModalAddRequest/components/AllFields/fields";
 import { EMPTY_COMC_MESSAGE } from "@widgets/Modals/ModalAddRequest/utils";
 import React from "react";
 import { FieldArray } from "react-final-form-arrays";
@@ -16,7 +18,7 @@ export const PaymentScheduleData = ({ name }: { name: string }) => {
   return (
     <FieldArray name={`${name}.paymentSchedule`}>
       {({ fields: scheduleFields }) => (
-        <StyledSubContainer>
+        <>
           <StyledDropDown>
             <DropDown
               headerChildren={
@@ -29,42 +31,20 @@ export const PaymentScheduleData = ({ name }: { name: string }) => {
                 <StyledScheduleContainer
                   key={`${scheduleName}-${scheduleIndex}`}
                 >
-                  <StyledScheduleContainerFields>
-                    <InputFieldUI
-                      required
-                      dimension="s"
-                      name={`${scheduleName}.id`}
-                      label="Uuid периода действия (id)"
-                    />
-                    <DateFieldUI
-                      required
-                      dimension="s"
-                      name={`${scheduleName}.startDate`}
-                      label="Дата начала периода действия (startDate)"
-                      withTime
-                    />
-                    <DateFieldUI
-                      required
-                      dimension="s"
-                      name={`${scheduleName}.endDate`}
-                      label="Дата окончания периода действия (endDate)"
-                      withTime
-                    />
-                    <InputFieldUI
-                      required
-                      dimension="s"
-                      name={`${scheduleName}.amount`}
-                      label="Сумма начисления в валюте (amount)"
-                      type="number"
-                    />
-                    <InputFieldUI
-                      required
-                      dimension="s"
-                      name={`${scheduleName}.additionalAmount`}
-                      label="Сумма доначисления в валюте (additionalAmount)"
-                      type="number"
-                    />
-                  </StyledScheduleContainerFields>
+                  {Object.entries(comcMessageFields(scheduleName)).map(
+                    ([key, val]) => {
+                      if (key !== "paymentSchedule") return;
+                      return (
+                        <StyledScheduleContainerFields
+                          key={`${scheduleName}-${scheduleIndex}`}
+                        >
+                          {Object.values(val.includeField!).map((includeVal) =>
+                            renderField(includeVal as RenderField),
+                          )}
+                        </StyledScheduleContainerFields>
+                      );
+                    },
+                  )}
                   {scheduleFields.length && scheduleFields?.length > 1 && (
                     <StyledScheduleContainerBtn>
                       <Button
@@ -93,7 +73,7 @@ export const PaymentScheduleData = ({ name }: { name: string }) => {
               </Button>
             </DropDown>
           </StyledDropDown>
-        </StyledSubContainer>
+        </>
       )}
     </FieldArray>
   );

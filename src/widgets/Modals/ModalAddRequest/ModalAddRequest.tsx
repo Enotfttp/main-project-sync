@@ -1,42 +1,27 @@
-import {
-  BaseData,
-  MessageData,
-  MetaData,
-  ModalDataAutoGen,
-  NewPackageData,
-  OptionsData,
-  PackageData,
-  PayerData,
-  PaymentScheduleData,
-  ProcessDocData,
-  UtilityData,
-  VatDocumentData,
-} from "./components";
+import { AllFields, MetaData, ModalDataAutoGen } from "./components";
 import {
   StyledActions,
-  StyledAddActions,
-  StyledBlockBtnContainer,
   StyledContainer,
   StyledDataContainer,
-  StyledMessageContainer,
 } from "./ModalAddRequest.styled";
 import { IModalAddRequestParams, TActionTypes } from "./ModalAddRequest.types";
-import { EMPTY_COMC_MESSAGE } from "./utils";
 import { validate } from "./validate";
 import { Button, T } from "@admiral-ds/react-ui";
 import {
   useGetSingleArtemisTipp,
   usePostArtemisTipp,
 } from "@entities/artemisTipp/hooks";
-import { IArtemisTipp } from "@entities/artemisTipp/types";
+import { EventType, IArtemisTipp } from "@entities/artemisTipp/types";
 import { Notification } from "@shared/ui";
 import arrayMutators from "final-form-arrays";
-import React, { Fragment, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { Form } from "react-final-form";
-import { FieldArray } from "react-final-form-arrays";
 
 export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
   const [isOpen, setOpen] = useState(false);
+  const [selectedEventType, setSelectedEventType] = useState<
+    keyof typeof EventType | undefined
+  >(undefined);
   const typeAction = useRef<TActionTypes>("fill");
   const indexField = useRef<number>(null);
   const { data: dataMessage } = useGetSingleArtemisTipp(id, {
@@ -49,19 +34,8 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
     mutateAsync(values);
   };
 
-  const onFillFieldsComcMessage = (index: number) => {
-    indexField.current = index;
-    typeAction.current = "fill-comsMessages";
-    setOpen(true);
-  };
-
   const onFillFields = () => {
     typeAction.current = "fill";
-    setOpen(true);
-  };
-
-  const onAutoGenFields = () => {
-    typeAction.current = "message";
     setOpen(true);
   };
 
@@ -71,7 +45,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
         initialValues={dataMessage}
         onSubmit={onSubmit}
         mutators={{ ...arrayMutators }}
-        validate={validate}
+        validate={(values) => validate(values, selectedEventType)}
       >
         {({
           handleSubmit,
@@ -88,9 +62,12 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
               <ModalDataAutoGen
                 isOpen={isOpen}
                 setOpen={setOpen}
+                selectedEventType={selectedEventType}
+                setSelectedEventType={setSelectedEventType}
                 typeAction={typeAction.current}
                 indexField={indexField?.current}
               />
+
               <StyledContainer>
                 {submitError && (
                   <Notification
@@ -107,99 +84,17 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
                 {/* COMC Messages Section */}
                 <StyledDataContainer>
                   <T font="Header/H4">
-                    COMC Messages ({values.comcMessages?.length || 0})
+                    COMC Messages ({values.comcMessages?.length || 0}) для {""}
+                    {selectedEventType}
                   </T>
-
-                  <FieldArray name="comcMessages">
-                    {({ fields }) => {
-                      return (
-                        <>
-                          {/* Отображаем существующие сообщения */}
-                          {fields.map((name, index) => (
-                            <Fragment key={`${name}-${index}`}>
-                              <StyledMessageContainer>
-                                <StyledBlockBtnContainer>
-                                  <T font="Header/H4">Message №{index + 1} </T>
-                                  <div>
-                                    <Button
-                                      type="button"
-                                      dimension="s"
-                                      appearance="secondary"
-                                      onClick={() => fields.remove(index)}
-                                    >
-                                      Удалить
-                                    </Button>
-                                    <Button
-                                      type="button"
-                                      dimension="s"
-                                      appearance="secondary"
-                                      onClick={() =>
-                                        onFillFieldsComcMessage(index)
-                                      }
-                                    >
-                                      Заполнить все поля
-                                    </Button>
-                                  </div>
-                                </StyledBlockBtnContainer>
-
-                                {/* Базовые поля сообщения */}
-                                <BaseData name={name} />
-
-                                {/* Message Data*/}
-                                <MessageData name={name} />
-
-                                {/* Package Data */}
-                                <PackageData name={name} />
-
-                                {/* New Package Data */}
-                                <NewPackageData name={name} />
-
-                                {/* Option Information */}
-                                <OptionsData name={name} />
-
-                                {/* Payer Information */}
-                                <PayerData name={name} />
-
-                                {/* Utility Information */}
-                                <UtilityData name={name} />
-
-                                {/* VatDocument Information */}
-                                <VatDocumentData name={name} />
-
-                                {/* ProcessDoc Information */}
-                                <ProcessDocData name={name} />
-
-                                {/* Payment Schedule */}
-                                <PaymentScheduleData name={name} />
-                              </StyledMessageContainer>
-                            </Fragment>
-                          ))}
-
-                          {/* Кнопка добавления нового сообщения */}
-                          <StyledAddActions>
-                            <Button
-                              dimension="s"
-                              type="button"
-                              appearance="secondary"
-                              onClick={onAutoGenFields}
-                            >
-                              Автогенерация сообщения
-                            </Button>
-                            <Button
-                              type="button"
-                              dimension="s"
-                              appearance="primary"
-                              onClick={() =>
-                                fields.push(EMPTY_COMC_MESSAGE.comcMessages)
-                              }
-                            >
-                              Добавить новое сообщение
-                            </Button>
-                          </StyledAddActions>
-                        </>
-                      );
-                    }}
-                  </FieldArray>
+                  {/* All Fields Section */}
+                  <AllFields
+                    setOpen={setOpen}
+                    typeAction={typeAction}
+                    indexField={indexField}
+                    selectedEventType={selectedEventType}
+                    setSelectedEventType={setSelectedEventType}
+                  />
                 </StyledDataContainer>
                 <StyledActions>
                   <Button
