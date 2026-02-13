@@ -1,3 +1,4 @@
+import { requiredFromEventType } from "../AllFields/requiredFromEventType";
 import {
   EProcessCode,
   EventType,
@@ -7,8 +8,11 @@ import {
 import { faker } from "@faker-js/faker";
 
 export const generateMock = (
-  overrides: Partial<IComcMessages> = {},
-): { metadata: IMessageMetadata; comcMessages: IComcMessages } => {
+  selectedEventType?: keyof typeof EventType,
+): {
+  metadata: IMessageMetadata;
+  comcMessages: Partial<IComcMessages>;
+} => {
   // Функции для генерации русских данных
   const randomRussianWords = (count: number) => {
     const words = [
@@ -97,9 +101,7 @@ export const generateMock = (
       name: `Новый пакет "${randomRussianWords(2)}"`,
       trfNumber: `${faker.number.int({ min: 1, max: 99 })}.${faker.number.int({ min: 1, max: 9 })}.${faker.number.int({ min: 1, max: 99 })}`,
     },
-    optionSubscriptionId: faker.datatype.boolean()
-      ? faker.number.int({ min: 100000, max: 999999 })
-      : undefined,
+    optionSubscriptionId: faker.number.int({ min: 100000, max: 999999 }),
     optionEventDate: faker.date.future().toISOString(),
     optionData: {
       trfid: faker.string.uuid(),
@@ -161,9 +163,22 @@ export const generateMock = (
     ),
   };
 
+  if (selectedEventType) {
+    const selecteddEventTypeBaseMessage = {};
+
+    requiredFromEventType[selectedEventType].forEach((field) => {
+      selecteddEventTypeBaseMessage[field] = baseMessage[field];
+    });
+
+    return {
+      metadata: metaData,
+      comcMessages: { ...selecteddEventTypeBaseMessage },
+    };
+  }
+
   return {
     metadata: metaData,
-    comcMessages: { ...baseMessage, ...overrides },
+    comcMessages: { ...baseMessage },
   };
 };
 // Тип для глубокого Partial
@@ -180,7 +195,7 @@ export const autoFillForm = (
   eventType?: keyof typeof EventType,
 ): { metadata: IMessageMetadata; comcMessages: IComcMessages } => {
   // Генерируем новые данные
-  const newData = generateMock();
+  const newData = generateMock(eventType);
 
   // 1. Обрабатываем metadata (заполняем только пустые поля)
   const filledMetadata: IMessageMetadata = {
@@ -228,7 +243,7 @@ export const autoFillForm = (
 // Основная функция для слияния comcMessages
 const mergeComcMessages = (
   existing: DeepPartial<IComcMessages>,
-  generated: IComcMessages,
+  generated: Partial<IComcMessages>,
 ): IComcMessages => {
   // Функция для глубокого слияния объектов
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -10,7 +10,7 @@ export const requiredFieldsFromEventType = (
   name: string,
   eventType?: keyof typeof EventType,
 ): Record<keyof IComcMessages, Partial<RenderField>> => {
-  const allComcMessageFields = comcMessageFields(name);
+  const allComcMessageFields = comcMessageFields(name, eventType);
   if (!eventType) return allComcMessageFields;
 
   const res = {};
@@ -24,7 +24,8 @@ export const requiredFieldsFromEventType = (
 };
 
 export const comcMessageFields = (
-  name,
+  name: string,
+  selectedEventType?: keyof typeof EventType,
 ): Record<keyof IComcMessages, Partial<RenderField>> => {
   return {
     message: {
@@ -68,6 +69,7 @@ export const comcMessageFields = (
       withTime: true,
     },
     processingBranchCode: {
+      required: !!selectedEventType,
       dimension: "m",
       type: "text",
       name: `${name}.processingBranchCode`,
@@ -75,6 +77,7 @@ export const comcMessageFields = (
       label: "Код филиала обработки документа (processingBranchCode)",
     },
     processingDepartmentCode: {
+      required: !!selectedEventType,
       dimension: "m",
       type: "text",
       name: `${name}.processingDepartmentCode`,
@@ -143,10 +146,11 @@ export const comcMessageFields = (
       },
     },
     newPackageData: {
+      required: !!selectedEventType,
       title: "New Package Data",
       includeField: {
         trfid: {
-          required: true,
+          required: !!selectedEventType,
           dimension: "m",
           type: "text",
           name: `${name}.newPackageData.trfid`,
@@ -155,7 +159,7 @@ export const comcMessageFields = (
             "Сквозной идентификатор пакета услуг из 1745 ОПС Ценовые условия и решения ЮЛ (trfid)",
         },
         name: {
-          required: true,
+          required: !!selectedEventType,
           dimension: "m",
           type: "text",
           name: `${name}.newPackageData.name`,
@@ -163,7 +167,7 @@ export const comcMessageFields = (
           label: "Наименование ПУ (name)",
         },
         trfNumber: {
-          required: true,
+          required: !!selectedEventType,
           dimension: "m",
           type: "text",
           name: `${name}.newPackageData.trfNumber`,
@@ -173,6 +177,7 @@ export const comcMessageFields = (
       },
     },
     optionSubscriptionId: {
+      required: !!selectedEventType,
       dimension: "m",
       type: "number",
       name: `${name}.optionSubscriptionId`,
@@ -180,6 +185,7 @@ export const comcMessageFields = (
       label: "Идентификатор подписки на ДО (optionSubscriptionId)",
     },
     optionEventDate: {
+      required: !!selectedEventType,
       dimension: "m",
       type: "text",
       name: `${name}.optionEventDate`,
@@ -188,10 +194,11 @@ export const comcMessageFields = (
       withTime: true,
     },
     optionData: {
+      required: !!selectedEventType,
       title: "Option Information",
       includeField: {
         trfid: {
-          required: true,
+          required: !!selectedEventType,
           dimension: "m",
           type: "text",
           name: `${name}.optionData.trfid`,
@@ -200,7 +207,7 @@ export const comcMessageFields = (
             "Сквозной идентификатор пакета услуг из 1745 ОПС Ценовые условия и решения ЮЛ (trfid)",
         },
         name: {
-          required: true,
+          required: !!selectedEventType,
           dimension: "m",
           type: "text",
           name: `${name}.optionData.name`,
@@ -208,7 +215,7 @@ export const comcMessageFields = (
           label: "Наименование ДО (name)",
         },
         trfNumber: {
-          required: true,
+          required: !!selectedEventType,
           dimension: "m",
           type: "text",
           name: `${name}.optionData.trfNumber`,
@@ -287,6 +294,7 @@ export const comcMessageFields = (
           label: "Наименование клиента (name)",
         },
         recBank: {
+          required: true,
           includeField: {
             BIC: {
               required: true,
@@ -365,8 +373,10 @@ export const comcMessageFields = (
     },
     vatDocumentType: {
       title: "VatDocument Information",
+      required: !!selectedEventType,
       includeField: {
         amountFullNds: {
+          required: !!selectedEventType,
           type: "number",
           dimension: "m",
           name: `${name}.vatDocumentType.amountFullNds`,
@@ -374,6 +384,7 @@ export const comcMessageFields = (
           label: "Сумма со ставкой НДС (amountFullNds)",
         },
         vatRate: {
+          required: !!selectedEventType,
           type: "number",
           dimension: "m",
           name: `${name}.vatDocumentType.vatRate`,
@@ -381,6 +392,7 @@ export const comcMessageFields = (
           label: "Ставка НДС, которая была использована в расчете (vatRate)",
         },
         amountNdsCur: {
+          required: !!selectedEventType,
           type: "number",
           dimension: "m",
           name: `${name}.vatDocumentType.amountNdsCur`,
