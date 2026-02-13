@@ -84,8 +84,8 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
                 {/* COMC Messages Section */}
                 <StyledDataContainer>
                   <T font="Header/H4">
-                    COMC Messages ({values.comcMessages?.length || 0}) для {""}
-                    {selectedEventType}
+                    COMC Messages ({values.comcMessages?.length || 0}){" "}
+                    {selectedEventType && `для ${selectedEventType}`}
                   </T>
                   {/* All Fields Section */}
                   <AllFields

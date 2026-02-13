@@ -52,7 +52,25 @@ const validateObject = (
     const isRequired = selectedEventType ? true : config.required;
 
     // Если есть includeField - рекурсивно валидируем вложенный объект
-    if (config.includeField) {
+    if (Array.isArray(fieldValue) && config.includeField) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const arrayErrors: any = [];
+
+      fieldValue.forEach((item, index) => {
+        const itemErrors = validateObject(
+          config.includeField,
+          item,
+          selectedEventType,
+        );
+        if (Object.keys(itemErrors).length > 0) {
+          arrayErrors[index] = itemErrors;
+        }
+      });
+
+      if (arrayErrors.length > 0) {
+        errors[key] = arrayErrors;
+      }
+    } else if (config.includeField) {
       const nestedErrors = validateObject(
         config.includeField,
         fieldValue,
