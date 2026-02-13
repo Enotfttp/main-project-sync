@@ -108,9 +108,9 @@ export const ModalDataAutoGen: FC<IProps> = ({
                     ? `${EventType[selectedEventType]} (${selectedEventType})`
                     : `${EventType.PACKAGE_ACTIVATION} (PACKAGE_ACTIVATION)`
                 }
-                onSelectedChange={(val) =>
-                  setSelectedEventType(val as keyof typeof EventType)
-                }
+                onSelectedChange={(val) => {
+                  setSelectedEventType(val as keyof typeof EventType);
+                }}
                 placeholder="Выберите event type"
               >
                 {Object.entries(EventType).map(([key, val]) => (

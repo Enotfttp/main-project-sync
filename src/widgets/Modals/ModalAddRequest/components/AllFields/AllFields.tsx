@@ -38,11 +38,13 @@ export const AllFields: FC<IProps> = ({
   const onFillFieldsComcMessage = (index: number) => {
     indexField.current = index;
     typeAction.current = "fill-comsMessages";
+    setSelectedEventType("PACKAGE_ACTIVATION");
     setOpen(true);
   };
 
   const onAutoGenFields = () => {
     typeAction.current = "message";
+    setSelectedEventType("PACKAGE_ACTIVATION");
     setOpen(true);
   };
 

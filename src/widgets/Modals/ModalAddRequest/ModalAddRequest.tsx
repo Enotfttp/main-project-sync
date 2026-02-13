@@ -21,7 +21,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
   const [isOpen, setOpen] = useState(false);
   const [selectedEventType, setSelectedEventType] = useState<
     keyof typeof EventType | undefined
-  >(undefined);
+  >("PACKAGE_ACTIVATION");
   const typeAction = useRef<TActionTypes>("fill");
   const indexField = useRef<number>(null);
   const { data: dataMessage } = useGetSingleArtemisTipp(id, {
@@ -36,6 +36,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
 
   const onFillFields = () => {
     typeAction.current = "fill";
+    setSelectedEventType("PACKAGE_ACTIVATION");
     setOpen(true);
   };
 
@@ -108,6 +109,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
                       }
 
                       form.reset();
+                      setSelectedEventType(undefined);
                     }}
                     appearance="secondary"
                     type="button"
