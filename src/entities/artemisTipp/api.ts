@@ -19,7 +19,7 @@ class ArtemisTippService {
   // Отправка запроса от имени ТиПП в сервис КОМСОЮЛ Пакеты услуг
   async postIncomingMessages(data?: IArtemisTipp): Promise<void> {
     const response = await axiosInstance.post(BASE_URL, {
-      message: data,
+      ...data,
     });
     return response.data;
   }
