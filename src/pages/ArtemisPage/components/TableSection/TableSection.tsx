@@ -28,6 +28,7 @@ export const TableSection: FC<IProps> = ({ tableKey, openRequestModal }) => {
   };
 
   const rowList = useMemo(() => {
+    if (!dataArtemis) return [];
     return dataArtemis?.map((message) => {
       return {
         id: message.messageId,
