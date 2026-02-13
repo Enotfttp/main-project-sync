@@ -15,7 +15,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
         minify: true,
         inject: {
           data: {
-            title: "Пакеты услуг",
+            title: "Мок Сервис",
             mode: mode,
           },
         },
