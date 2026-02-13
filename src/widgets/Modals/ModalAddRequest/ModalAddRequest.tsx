@@ -4,7 +4,6 @@ import {
   StyledContainer,
   StyledDataContainer,
 } from "./ModalAddRequest.styled";
-import { IModalAddRequestParams, TActionTypes } from "./ModalAddRequest.types";
 import { validate } from "./validate";
 import { Button, T } from "@admiral-ds/react-ui";
 import {
@@ -13,6 +12,7 @@ import {
 } from "@entities/artemisTipp/hooks";
 import { EventType, IArtemisTipp } from "@entities/artemisTipp/types";
 import { Notification } from "@shared/ui";
+import { IModalAddRequestParams, TActionTypes } from "@widgets/Modals";
 import arrayMutators from "final-form-arrays";
 import React, { useRef, useState } from "react";
 import { Form } from "react-final-form";
