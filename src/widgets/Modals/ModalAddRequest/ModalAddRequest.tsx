@@ -11,6 +11,7 @@ import {
   usePostArtemisTipp,
 } from "@entities/artemisTipp/hooks";
 import { EventType, IArtemisTipp } from "@entities/artemisTipp/types";
+import { useModalManager } from "@features/ModalRouting/useModalManager";
 import { Notification } from "@shared/ui";
 import { IModalAddRequestParams, TActionTypes } from "@widgets/Modals";
 import arrayMutators from "final-form-arrays";
@@ -24,6 +25,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
   >("PACKAGE_ACTIVATION");
   const typeAction = useRef<TActionTypes>("fill");
   const indexField = useRef<number>(null);
+  const { closeModal } = useModalManager();
   const { data: dataMessage } = useGetSingleArtemisTipp(id, {
     enabled: id !== "new",
   });
@@ -31,7 +33,9 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
   const { mutateAsync } = usePostArtemisTipp();
 
   const onSubmit = (values: IArtemisTipp) => {
-    mutateAsync(values);
+    mutateAsync(values).finally(() => {
+      closeModal();
+    });
   };
 
   const onFillFields = () => {
