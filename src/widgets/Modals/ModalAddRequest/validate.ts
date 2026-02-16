@@ -9,8 +9,6 @@ export const validate = (
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const errors: any = {};
 
-  const requiredFields = requiredFieldsFromEventType("test", selectedEventType);
-
   if (!values.comcMessages) {
     return errors;
   }
@@ -18,10 +16,17 @@ export const validate = (
   errors.comcMessages = [];
 
   values.comcMessages.forEach((message, index) => {
+    const currentEventType = selectedEventType || message.eventType;
+
+    const requiredFields = requiredFieldsFromEventType(
+      "test",
+      currentEventType,
+    );
+
     const messageErrors = validateObject(
       requiredFields,
       message,
-      selectedEventType,
+      currentEventType,
     );
     if (Object.keys(messageErrors).length > 0) {
       errors.comcMessages[index] = messageErrors;
@@ -52,7 +57,7 @@ const validateObject = (
     const isRequired = selectedEventType ? true : config.required;
 
     // Если есть includeField - рекурсивно валидируем вложенный объект
-    if (Array.isArray(fieldValue) && config.includeField) {
+    if (Array.isArray(fieldValue) && config?.includeField) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const arrayErrors: any = [];
 
@@ -70,7 +75,7 @@ const validateObject = (
       if (arrayErrors.length > 0) {
         errors[key] = arrayErrors;
       }
-    } else if (config.includeField) {
+    } else if (config?.includeField) {
       const nestedErrors = validateObject(
         config.includeField,
         fieldValue,
@@ -85,6 +90,7 @@ const validateObject = (
       errors[key] = required(fieldValue);
     }
   });
+  console.log("errors:", errors);
 
   return errors;
 };

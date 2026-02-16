@@ -9,7 +9,7 @@ import {
 import React from "react";
 
 export const renderField = (field: RenderField) => {
-  switch (field.type) {
+  switch (field?.type) {
     case "number":
     case "text":
       return <InputFieldUI {...field} dimension="m" />;

@@ -22,7 +22,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
   const [isOpen, setOpen] = useState(false);
   const [selectedEventType, setSelectedEventType] = useState<
     keyof typeof EventType | undefined
-  >("PACKAGE_ACTIVATION");
+  >(undefined);
   const typeAction = useRef<TActionTypes>("fill");
   const indexField = useRef<number>(null);
   const { closeModal } = useModalManager();
@@ -40,7 +40,6 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
 
   const onFillFields = () => {
     typeAction.current = "fill";
-    setSelectedEventType("PACKAGE_ACTIVATION");
     setOpen(true);
   };
 
@@ -97,7 +96,6 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
                     setOpen={setOpen}
                     typeAction={typeAction}
                     indexField={indexField}
-                    selectedEventType={selectedEventType}
                     setSelectedEventType={setSelectedEventType}
                   />
                 </StyledDataContainer>
@@ -132,9 +130,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
                     dimension="s"
                     type="submit"
                     appearance="primary"
-                    disabled={
-                      pristine || invalid || hasValidationErrors || submitting
-                    }
+                    disabled={invalid || hasValidationErrors || submitting}
                   >
                     Создать
                   </Button>

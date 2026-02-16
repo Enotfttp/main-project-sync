@@ -11,7 +11,7 @@ const ArtemisPage = () => {
 
   const openRequestModal = (id?: string | number) => {
     openModal("modalRequestType", {
-      params: { id: String(id) || "new" },
+      params: { id: id ? String(id) : "new" },
     });
   };
 
