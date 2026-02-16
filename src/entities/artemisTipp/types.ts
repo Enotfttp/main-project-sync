@@ -140,12 +140,15 @@ export enum EventType {
   OPTION_ACTIVATION = "Подключение ДО",
   PACKAGE_PROLONGATION = "Пролонгация ПУ",
   OPTION_PROLONGATION = "Пролонгация ДО",
-  PACKAGE_CHANGE = "Смена ПУ",
   PACKAGE_MIGRATION = "Миграция бух.учета по авансовой подписке на ПУ из ЦФТ в КОМСОЮЛ",
   OPTION_MIGRATION = "Миграция бух.учета по авансовой подписке на ДО из ЦФТ в КОМСОЮЛ",
+  PACKAGE_CHANGE = "Смена ПУ",
   PRE_OPTION_ACTIVATION = "Авансовое подключение ДО (на текущий момент актуально только для подключения ВТБ-Кассы)",
   PRIORITY_CHANGE = "Смена приоритета у запроса на списание комиссии",
   SCHEDULE_UPDATE = "Изменение платежных данных",
+  DISABLE_PACKAGE = "Отключения подписки на ПУ",
+  DISABLE_OPTION = "Отключения подписки на ДО",
+  CANCEL_FEE = "Aннулирования комиссии",
 }
 
 export enum EProcessCode {

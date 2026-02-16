@@ -22,7 +22,6 @@ interface IProps {
   setOpen(isOpen: boolean): void;
   typeAction: React.RefObject<TActionTypes>;
   indexField: React.RefObject<number | null>;
-  selectedEventType?: keyof typeof EventType;
   setSelectedEventType(
     selectedEventType: keyof typeof EventType | undefined,
   ): void;
@@ -32,19 +31,16 @@ export const AllFields: FC<IProps> = ({
   setOpen,
   typeAction,
   indexField,
-  selectedEventType,
   setSelectedEventType,
 }) => {
   const onFillFieldsComcMessage = (index: number) => {
     indexField.current = index;
     typeAction.current = "fill-comsMessages";
-    setSelectedEventType("PACKAGE_ACTIVATION");
     setOpen(true);
   };
 
   const onAutoGenFields = () => {
     typeAction.current = "message";
-    setSelectedEventType("PACKAGE_ACTIVATION");
     setOpen(true);
   };
 
@@ -55,6 +51,14 @@ export const AllFields: FC<IProps> = ({
     setSelectedEventType(undefined);
   };
 
+  const onRemoveMessage = (
+    fields: FieldArrayRenderProps<IComcMessages, HTMLElement>["fields"],
+    index: number,
+  ) => {
+    fields.remove(index);
+    setSelectedEventType(undefined);
+  };
+
   return (
     <FieldArray name="comcMessages">
       {({ fields }) => (
@@ -62,13 +66,15 @@ export const AllFields: FC<IProps> = ({
           {fields.map((name, index) => (
             <StyledMessageContainer key={`${name}-${index}`}>
               <StyledBlockBtnContainer>
-                <T font="Header/H4">Message №{index + 1} </T>
+                <T font="Header/H4">
+                  Message №{index + 1} для {fields.value[index].eventType}
+                </T>
                 <div>
                   <Button
                     type="button"
                     dimension="s"
                     appearance="secondary"
-                    onClick={() => fields.remove(index)}
+                    onClick={() => onRemoveMessage(fields, index)}
                   >
                     Удалить
                   </Button>
@@ -94,7 +100,10 @@ export const AllFields: FC<IProps> = ({
                 >
                   <StyledFieldsBlock>
                     {Object.values(
-                      requiredFieldsFromEventType(name, selectedEventType),
+                      requiredFieldsFromEventType(
+                        name,
+                        fields.value[index].eventType,
+                      ),
                     ).map((val) => renderField(val as RenderField))}
                   </StyledFieldsBlock>
                 </DropDown>
@@ -102,7 +111,10 @@ export const AllFields: FC<IProps> = ({
 
               {/*Includes Field*/}
               {Object.entries(
-                requiredFieldsFromEventType(name, selectedEventType),
+                requiredFieldsFromEventType(
+                  name,
+                  fields.value[index].eventType,
+                ),
               ).map(([key, val]) => {
                 if (key === "paymentSchedule") return;
                 if (!val?.includeField) return;
@@ -129,7 +141,7 @@ export const AllFields: FC<IProps> = ({
               })}
 
               {/*Payment Schedule*/}
-              {requiredFieldsFromEventType(name, selectedEventType)[
+              {requiredFieldsFromEventType(name, fields.value[index].eventType)[
                 "paymentSchedule"
               ] && <PaymentScheduleData name={name} />}
             </StyledMessageContainer>

@@ -118,6 +118,7 @@ export const REQUIRED_PRE_OPTION_ACTIVATION = [
   "processDoc",
   "paymentSchedule",
 ];
+
 export const REQUIRED_PRIORITY_CHANGE = [
   "message",
   "documentSourceGuid",
@@ -125,6 +126,7 @@ export const REQUIRED_PRIORITY_CHANGE = [
   "accountNumber",
   "utility",
 ];
+
 export const REQUIRED_SCHEDULE_UPDATE = [
   "message",
   "documentSourceGuid",
@@ -132,6 +134,35 @@ export const REQUIRED_SCHEDULE_UPDATE = [
   "eventType",
   "packageSubscriptionId",
   "accountNumber",
+];
+
+export const REQUIRED_DISABLE_PACKAGE = [
+  "message",
+  "documentSourceGuid",
+  "eventType",
+  "eventDate",
+  "packageSubscriptionId",
+  "accountNumber",
+  "paymentSchedules",
+];
+
+export const REQUIRED_DISABLE_OPTION = [
+  "message",
+  "documentSourceGuid",
+  "eventType",
+  "eventDate",
+  "optionSubscriptionId",
+  "accountNumber",
+  "paymentSchedules",
+];
+
+export const REQUIRED_CANCEL_FEE = [
+  "message",
+  "documentSourceGuid",
+  "eventType",
+  "eventDate",
+  "accountNumber",
+  "paymentSchedules",
 ];
 
 export const requiredFromEventType: Record<keyof typeof EventType, string[]> = {
@@ -145,4 +176,7 @@ export const requiredFromEventType: Record<keyof typeof EventType, string[]> = {
   PRE_OPTION_ACTIVATION: REQUIRED_PRE_OPTION_ACTIVATION,
   PRIORITY_CHANGE: REQUIRED_PRIORITY_CHANGE,
   SCHEDULE_UPDATE: REQUIRED_SCHEDULE_UPDATE,
+  DISABLE_PACKAGE: REQUIRED_DISABLE_PACKAGE,
+  DISABLE_OPTION: REQUIRED_DISABLE_OPTION,
+  CANCEL_FEE: REQUIRED_CANCEL_FEE,
 };
