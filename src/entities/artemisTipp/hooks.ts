@@ -10,7 +10,7 @@ import {
 } from "@tanstack/react-query";
 
 // Получение входящих сообщений (GET)
-export const useGetArtemisTipp = (
+export const useGetArtemisTippMessages = (
   options?: Omit<
     UseQueryOptions<
       IResponseArtemisTipp[],
@@ -30,7 +30,7 @@ export const useGetArtemisTipp = (
 };
 
 // Получение входящих сообщений (GET)
-export const useGetSingleArtemisTipp = (
+export const useGetArtemisTippMessage = (
   id: string,
   options?: Omit<
     UseQueryOptions<IArtemisTipp, Error, IArtemisTipp, QueryKey>,

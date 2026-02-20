@@ -170,14 +170,3 @@ export interface IArtemisTipp {
   //  Пачка инструкций для удержания комиссий
   comcMessages: IComcMessages[];
 }
-
-export enum EResponseStatusArtemisTipp {
-  DELIVERED = "Отправлен",
-}
-
-export interface IResponseArtemisTipp {
-  messageId: uuid;
-  status: EResponseStatusArtemisTipp;
-  statusCode: string;
-  statusDescription?: string;
-}

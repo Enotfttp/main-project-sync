@@ -90,7 +90,6 @@ const validateObject = (
       errors[key] = required(fieldValue);
     }
   });
-  console.log("errors:", errors);
 
   return errors;
 };

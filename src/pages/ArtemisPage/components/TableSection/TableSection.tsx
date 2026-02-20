@@ -2,7 +2,7 @@ import { columnList } from "./column";
 import { StyledBtnAction } from "./TableSection.styled";
 import { SystemDeleteOutline } from "@admiral-ds/icons";
 import { RowAction, TooltipHoc } from "@admiral-ds/react-ui";
-import { useGetArtemisTipp } from "@entities/artemisTipp/hooks";
+import { useGetArtemisTippMessages } from "@entities/artemisTipp/hooks";
 import { useModalManager } from "@features/ModalRouting/useModalManager";
 import { TableSort } from "@shared/ui";
 import { additionalHover } from "@shared/utils/utils";
@@ -13,10 +13,10 @@ interface IProps {
   tableKey: number;
   openRequestModal(id: string | number): void;
 }
-const TooltipedRowAction = TooltipHoc(RowAction);
+const TooltipRowAction = TooltipHoc(RowAction);
 
 export const TableSection: FC<IProps> = ({ tableKey, openRequestModal }) => {
-  const { data: dataArtemis } = useGetArtemisTipp();
+  const { data: dataArtemis } = useGetArtemisTippMessages();
   const { openModal } = useModalManager();
 
   const handleRowClick = (rowId: string | number) => {
@@ -35,12 +35,12 @@ export const TableSection: FC<IProps> = ({ tableKey, openRequestModal }) => {
         ...message,
         actionRender: () => (
           <StyledBtnAction>
-            <TooltipedRowAction
+            <TooltipRowAction
               renderContent={() => `Удалить текущий запрос`}
               onClick={() => openRequestDeleteModal(message.messageId)}
             >
               <SystemDeleteOutline />
-            </TooltipedRowAction>
+            </TooltipRowAction>
           </StyledBtnAction>
         ),
       };
