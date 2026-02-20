@@ -1,5 +1,5 @@
 import { Column } from "@admiral-ds/react-ui";
-import { EResponseStatusArtemisTipp } from "@entities/artemisTipp/types";
+import { EResponseTicketStatus } from "@entities/responseTicket/types";
 import React from "react";
 
 export const columnList: Column[] = [
@@ -13,7 +13,7 @@ export const columnList: Column[] = [
     title: "Статус",
     width: "25%",
     renderCell(status): React.ReactNode {
-      return EResponseStatusArtemisTipp[status];
+      return EResponseTicketStatus[status];
     },
   },
   {

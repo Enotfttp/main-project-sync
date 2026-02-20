@@ -7,7 +7,7 @@ import {
 import { validate } from "./validate";
 import { Button, T } from "@admiral-ds/react-ui";
 import {
-  useGetSingleArtemisTipp,
+  useGetArtemisTippMessage,
   usePostArtemisTipp,
 } from "@entities/artemisTipp/hooks";
 import { EventType, IArtemisTipp } from "@entities/artemisTipp/types";
@@ -26,7 +26,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
   const typeAction = useRef<TActionTypes>("fill");
   const indexField = useRef<number>(null);
   const { closeModal } = useModalManager();
-  const { data: dataMessage } = useGetSingleArtemisTipp(id, {
+  const { data: dataMessage } = useGetArtemisTippMessage(id, {
     enabled: id !== "new",
   });
 
@@ -56,7 +56,6 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
           form,
           submitError,
           values = {} as IArtemisTipp,
-          pristine,
           invalid,
           hasValidationErrors,
           submitting,

@@ -1,11 +1,11 @@
-import { IArtemisTipp, IResponseArtemisTipp } from "./types";
+import { IArtemisTipp } from "./types";
 import { axiosInstance } from "@shared/api";
 
 const BASE_URL = "/artemis/tipp-incoming-messages";
 
 class ArtemisTippService {
   // Отправка запросов в Artemis от имени ТиПП и получение ответов
-  async getIncomingMessages(): Promise<IResponseArtemisTipp[]> {
+  async getIncomingMessages(): Promise<IArtemisTipp[]> {
     const response = await axiosInstance.get(BASE_URL);
     return response.data;
   }
