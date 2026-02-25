@@ -1,4 +1,5 @@
 import { routesPath } from "./routesPath";
+import { NotFoundPage } from "@app/providers/errorBoundary/NotFoundPage.tsx";
 import { RouterErrorBoundary } from "@app/providers/errorBoundary/RouterErrorBoundary";
 import { MainLayout } from "@layouts/index";
 import { ArtemisPage } from "@pages/index";
@@ -29,15 +30,12 @@ export const routes: RouteObject[] = [
       {
         path: routesPath.artemis.root,
         element: withSuspense(ArtemisPage),
-        // errorElement: <RouterErrorBoundary />,
       },
     ],
   },
-
-  //
-  // {
-  //   path: "*",
-  //   element: <NotFoundPage />,
-  //   errorElement: <RouterErrorBoundary />,
-  // },
+  {
+    path: "*",
+    element: <NotFoundPage />,
+    errorElement: <RouterErrorBoundary />,
+  },
 ];

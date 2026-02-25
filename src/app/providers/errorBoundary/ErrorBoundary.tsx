@@ -3,6 +3,7 @@ import React, { Component, type ReactNode } from "react";
 
 interface Props {
   children: ReactNode;
+  type?: "modal" | "page";
 }
 
 interface State {
@@ -17,8 +18,8 @@ export class ErrorBoundary extends Component<Props, State> {
     this.state = { hasError: false, error: null, errorInfo: null };
   }
 
-  static getDerivedStateFromError(): State {
-    return { hasError: true };
+  static getDerivedStateFromError(error: Error): State {
+    return { hasError: true, error };
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
@@ -32,7 +33,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
   render() {
     if (this.state.hasError) {
-      return <RouterErrorBoundary />;
+      return <RouterErrorBoundary type={this.props?.type} />;
     }
 
     return this.props.children;
