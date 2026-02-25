@@ -1,6 +1,16 @@
-import { Column } from "@admiral-ds/react-ui";
-import { EResponseTicketStatus } from "@entities/responseTicket/types";
+import { Column, Tag } from "@admiral-ds/react-ui";
 import React from "react";
+
+export const statusConfig = {
+  DELIVERED: {
+    kind: "warning" as const,
+    text: "В процессе",
+  },
+  ERROR: {
+    kind: "danger" as const,
+    text: "Ошибка",
+  },
+};
 
 export const columnList: Column[] = [
   {
@@ -12,8 +22,10 @@ export const columnList: Column[] = [
     name: "status",
     title: "Статус",
     width: "25%",
-    renderCell(status): React.ReactNode {
-      return EResponseTicketStatus[status];
+    renderCell: (status: string) => {
+      const config = statusConfig[status as keyof typeof statusConfig];
+
+      return <Tag kind={config.kind}>{config.text}</Tag>;
     },
   },
   {
