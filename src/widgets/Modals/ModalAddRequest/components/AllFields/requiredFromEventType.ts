@@ -1,4 +1,4 @@
-import { EventType } from "@entities/artemisTipp/types";
+import { ComcMessageDtoEventType } from "@entities/artemis-ticket-response-messages";
 
 export const REQUIRED_PACKAGE_ACTIVATION = [
   "message",
@@ -140,43 +140,44 @@ export const REQUIRED_DISABLE_PACKAGE = [
   "message",
   "documentSourceGuid",
   "eventType",
-  "eventDate",
+  "packageEventDate",
   "packageSubscriptionId",
   "accountNumber",
-  "paymentSchedules",
+  "paymentSchedule",
 ];
 
 export const REQUIRED_DISABLE_OPTION = [
   "message",
   "documentSourceGuid",
   "eventType",
-  "eventDate",
+  "packageEventDate",
   "optionSubscriptionId",
   "accountNumber",
-  "paymentSchedules",
+  "paymentSchedule",
 ];
 
 export const REQUIRED_CANCEL_FEE = [
   "message",
   "documentSourceGuid",
   "eventType",
-  "eventDate",
+  "packageEventDate",
   "accountNumber",
-  "paymentSchedules",
+  "paymentSchedule",
 ];
 
-export const requiredFromEventType: Record<keyof typeof EventType, string[]> = {
-  PACKAGE_ACTIVATION: REQUIRED_PACKAGE_ACTIVATION,
-  OPTION_ACTIVATION: REQUIRED_OPTION_ACTIVATION,
-  PACKAGE_PROLONGATION: REQUIRED_PACKAGE_PROLONGATION,
-  OPTION_PROLONGATION: REQUIRED_OPTION_PROLONGATION,
-  PACKAGE_CHANGE: REQUIRED_PACKAGE_CHANGE,
-  PACKAGE_MIGRATION: REQUIRED_PACKAGE_MIGRATION,
-  OPTION_MIGRATION: REQUIRED_OPTION_MIGRATION,
-  PRE_OPTION_ACTIVATION: REQUIRED_PRE_OPTION_ACTIVATION,
-  PRIORITY_CHANGE: REQUIRED_PRIORITY_CHANGE,
-  SCHEDULE_UPDATE: REQUIRED_SCHEDULE_UPDATE,
-  DISABLE_PACKAGE: REQUIRED_DISABLE_PACKAGE,
-  DISABLE_OPTION: REQUIRED_DISABLE_OPTION,
-  CANCEL_FEE: REQUIRED_CANCEL_FEE,
-};
+export const requiredFromEventType: Record<ComcMessageDtoEventType, string[]> =
+  {
+    PACKAGE_ACTIVATION: REQUIRED_PACKAGE_ACTIVATION,
+    OPTION_ACTIVATION: REQUIRED_OPTION_ACTIVATION,
+    PACKAGE_PROLONGATION: REQUIRED_PACKAGE_PROLONGATION,
+    OPTION_PROLONGATION: REQUIRED_OPTION_PROLONGATION,
+    PACKAGE_CHANGE: REQUIRED_PACKAGE_CHANGE,
+    PACKAGE_MIGRATION: REQUIRED_PACKAGE_MIGRATION,
+    OPTION_MIGRATION: REQUIRED_OPTION_MIGRATION,
+    PRE_OPTION_ACTIVATION: REQUIRED_PRE_OPTION_ACTIVATION,
+    PRIORITY_CHANGE: REQUIRED_PRIORITY_CHANGE,
+    SCHEDULE_UPDATE: REQUIRED_SCHEDULE_UPDATE,
+    DISABLE_PACKAGE: REQUIRED_DISABLE_PACKAGE,
+    DISABLE_OPTION: REQUIRED_DISABLE_OPTION,
+    CANCEL_FEE: REQUIRED_CANCEL_FEE,
+  };

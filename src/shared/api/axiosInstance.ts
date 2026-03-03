@@ -1,8 +1,24 @@
-import axios from "axios";
+import Axios, { AxiosRequestConfig } from "axios";
 
-export const axiosInstance = axios.create({
+const AXIOS_INSTANCE = Axios.create({
   baseURL: import.meta.env.VITE_API_URL,
   headers: {
     "Content-Type": "application/json",
   },
 });
+
+export const axiosInstance = <T>(config: AxiosRequestConfig): Promise<T> => {
+  const source = Axios.CancelToken.source();
+  const promise = AXIOS_INSTANCE({
+    ...config,
+    cancelToken: source.token,
+  }).then(({ data }) => data);
+
+  promise["cancel"] = () => {
+    source.cancel("Query was cancelled");
+  };
+
+  return promise;
+};
+
+export default axiosInstance;

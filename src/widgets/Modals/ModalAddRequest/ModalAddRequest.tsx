@@ -7,10 +7,11 @@ import {
 import { validate } from "./validate";
 import { Button, T } from "@admiral-ds/react-ui";
 import {
-  useGetArtemisTippMessage,
-  usePostArtemisTipp,
-} from "@entities/artemisTipp/hooks";
-import { EventType, IArtemisTipp } from "@entities/artemisTipp/types";
+  ArtemisDto,
+  ComcMessageDtoEventType,
+  useGetReceiveMessageRequest,
+} from "@entities/artemis-ticket-response-messages";
+import { usePostTippRequest } from "@entities/artemis-tipp-incoming-messages";
 import { useModalManager } from "@features/ModalRouting/useModalManager";
 import { Notification } from "@shared/ui";
 import { IModalAddRequestParams, TActionTypes } from "@widgets/Modals";
@@ -21,19 +22,21 @@ import { Form } from "react-final-form";
 export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
   const [isOpen, setOpen] = useState(false);
   const [selectedEventType, setSelectedEventType] = useState<
-    keyof typeof EventType | undefined
+    ComcMessageDtoEventType | undefined
   >(undefined);
   const typeAction = useRef<TActionTypes>("fill");
   const indexField = useRef<number>(null);
   const { closeModal } = useModalManager();
-  const { data: dataMessage } = useGetArtemisTippMessage(id, {
-    enabled: id !== "new",
+  const { data: dataMessage } = useGetReceiveMessageRequest(id, {
+    query: {
+      enabled: id !== "new",
+    },
   });
 
-  const { mutateAsync } = usePostArtemisTipp();
+  const { mutateAsync } = usePostTippRequest();
 
-  const onSubmit = (values: IArtemisTipp) => {
-    mutateAsync(values).finally(() => {
+  const onSubmit = (values: ArtemisDto) => {
+    mutateAsync({ data: values }).finally(() => {
       closeModal();
     });
   };
@@ -45,7 +48,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
 
   return (
     <>
-      <Form<IArtemisTipp>
+      <Form<ArtemisDto>
         initialValues={dataMessage}
         onSubmit={onSubmit}
         mutators={{ ...arrayMutators }}
@@ -55,7 +58,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
           handleSubmit,
           form,
           submitError,
-          values = {} as IArtemisTipp,
+          values = {} as ArtemisDto,
           invalid,
           hasValidationErrors,
           submitting,
