@@ -8,7 +8,10 @@ import {
 } from "./AllFields.styled";
 import { requiredFieldsFromEventType } from "./fields";
 import { Button, T } from "@admiral-ds/react-ui";
-import { EventType, IComcMessages } from "@entities/artemisTipp/types";
+import {
+  ComcMessageDto,
+  ComcMessageDtoEventType,
+} from "@entities/artemis-ticket-response-messages";
 import { renderField } from "@features/Fields/RenderFields";
 import { RenderField } from "@features/Fields/RenderFields.types";
 import { DropDown } from "@shared/ui";
@@ -23,7 +26,7 @@ interface IProps {
   typeAction: React.RefObject<TActionTypes>;
   indexField: React.RefObject<number | null>;
   setSelectedEventType(
-    selectedEventType: keyof typeof EventType | undefined,
+    selectedEventType: ComcMessageDtoEventType | undefined,
   ): void;
 }
 
@@ -45,14 +48,14 @@ export const AllFields: FC<IProps> = ({
   };
 
   const onAddNewMessage = (
-    fields: FieldArrayRenderProps<IComcMessages, HTMLElement>["fields"],
+    fields: FieldArrayRenderProps<ComcMessageDto, HTMLElement>["fields"],
   ) => {
     fields.push(EMPTY_COMC_MESSAGE.comcMessages);
     setSelectedEventType(undefined);
   };
 
   const onRemoveMessage = (
-    fields: FieldArrayRenderProps<IComcMessages, HTMLElement>["fields"],
+    fields: FieldArrayRenderProps<ComcMessageDto, HTMLElement>["fields"],
     index: number,
   ) => {
     fields.remove(index);

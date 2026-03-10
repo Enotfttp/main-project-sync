@@ -2,7 +2,7 @@ import { columnList } from "./column";
 import { StyledBtnAction } from "./TableSection.styled";
 import { SystemDeleteOutline } from "@admiral-ds/icons";
 import { RowAction, TooltipHoc } from "@admiral-ds/react-ui";
-import { useGetArtemisTippMessages } from "@entities/artemisTipp/hooks";
+import { useGetReceiveTippMessagesResponse } from "@entities/artemis-tipp-incoming-messages";
 import { useModalManager } from "@features/ModalRouting/useModalManager";
 import { TableSort } from "@shared/ui";
 import { additionalHover } from "@shared/utils/utils";
@@ -16,22 +16,22 @@ interface IProps {
 const TooltipRowAction = TooltipHoc(RowAction);
 
 export const TableSection: FC<IProps> = ({ tableKey, openRequestModal }) => {
-  const { data: dataArtemis } = useGetArtemisTippMessages();
+  const { data: dataArtemis } = useGetReceiveTippMessagesResponse();
   const { openModal } = useModalManager();
 
   const handleRowClick = (rowId: string | number) => {
     openRequestModal(rowId);
   };
 
-  const openRequestDeleteModal = (id: string) => {
-    openModal("modalRequestDelete", { params: { id: id } });
+  const openRequestDeleteModal = (id?: string) => {
+    openModal("modalRequestDelete", { params: { id: id! } });
   };
 
   const rowList = useMemo(() => {
     if (!dataArtemis) return [];
     return dataArtemis?.map((message) => {
       return {
-        id: message.messageId,
+        id: message.messageId!,
         ...message,
         actionRender: () => (
           <StyledBtnAction>

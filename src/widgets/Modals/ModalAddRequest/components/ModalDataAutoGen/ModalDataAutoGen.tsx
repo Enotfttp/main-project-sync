@@ -6,7 +6,10 @@ import {
 } from "./ModalDataAutoGen.styled";
 import { autoFillForm } from "./utils";
 import { Button, Checkbox, Option, Select, T } from "@admiral-ds/react-ui";
-import { EventType, IArtemisTipp } from "@entities/artemisTipp/types";
+import {
+  ArtemisDto,
+  ComcMessageDtoEventType,
+} from "@entities/artemis-ticket-response-messages";
 import { Modal } from "@shared/ui";
 import { TActionTypes } from "@widgets/Modals";
 import React, { FC, useState } from "react";
@@ -15,8 +18,8 @@ import { useForm } from "react-final-form";
 interface IProps {
   isOpen: boolean;
   setOpen(isOpen: boolean): void;
-  selectedEventType?: keyof typeof EventType;
-  setSelectedEventType(eventType: keyof typeof EventType | undefined): void;
+  selectedEventType?: ComcMessageDtoEventType;
+  setSelectedEventType(eventType: ComcMessageDtoEventType | undefined): void;
   typeAction: TActionTypes;
   indexField: number | null;
 }
@@ -29,7 +32,7 @@ export const ModalDataAutoGen: FC<IProps> = ({
   setSelectedEventType,
   selectedEventType,
 }) => {
-  const form = useForm<IArtemisTipp>();
+  const form = useForm<ArtemisDto>();
   const [isNullableChecked, setNullableChecked] = useState<boolean>(true);
 
   const autoGenMessageFields = () => {
@@ -40,7 +43,7 @@ export const ModalDataAutoGen: FC<IProps> = ({
 
   const fillFieldsComcMessage = () => {
     const { values } = form.getState();
-    const currentMessage = values?.comcMessages[indexField as number] || {};
+    const currentMessage = values?.comcMessages?.[indexField as number] || {};
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     form.change(`comcMessages[${indexField as number}]` as any, {
@@ -105,15 +108,15 @@ export const ModalDataAutoGen: FC<IProps> = ({
               <Select
                 value={
                   selectedEventType
-                    ? `${EventType[selectedEventType]} (${selectedEventType})`
-                    : `${EventType.PACKAGE_ACTIVATION} (PACKAGE_ACTIVATION)`
+                    ? `${ComcMessageDtoEventType[selectedEventType]} (${selectedEventType})`
+                    : `${ComcMessageDtoEventType.PACKAGE_ACTIVATION} (PACKAGE_ACTIVATION)`
                 }
                 onSelectedChange={(val) => {
-                  setSelectedEventType(val as keyof typeof EventType);
+                  setSelectedEventType(val as ComcMessageDtoEventType);
                 }}
                 placeholder="Выберите event type"
               >
-                {Object.entries(EventType).map(([key, val]) => (
+                {Object.entries(ComcMessageDtoEventType).map(([key, val]) => (
                   <Option key={key} value={key}>{`${val} (${key})`}</Option>
                 ))}
               </Select>

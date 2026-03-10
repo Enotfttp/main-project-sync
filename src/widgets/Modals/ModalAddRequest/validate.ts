@@ -1,10 +1,11 @@
 import { requiredFieldsFromEventType } from "./components/AllFields/fields";
-import { EventType, IArtemisTipp } from "@entities/artemisTipp/types";
+import { ComcMessageDtoEventType } from "@entities/artemis-ticket-response-messages";
+import { ArtemisDto } from "@entities/artemis-tipp-incoming-messages";
 import { required } from "@shared/utils/validate";
 
 export const validate = (
-  values: Partial<IArtemisTipp>,
-  selectedEventType: keyof typeof EventType | undefined,
+  values: Partial<ArtemisDto>,
+  selectedEventType: ComcMessageDtoEventType | undefined,
 ) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const errors: any = {};
@@ -45,7 +46,7 @@ const validateObject = (
   fieldConfig: any,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   value: any,
-  selectedEventType?: keyof typeof EventType,
+  selectedEventType?: ComcMessageDtoEventType,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): any => {
   const errors = {};

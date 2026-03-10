@@ -1,12 +1,12 @@
 import {
-  EProcessCode,
-  IComcMessages,
-  IMessageMetadata,
-} from "@entities/artemisTipp/types";
+  ComcMessageDto,
+  MetaDataDto,
+  ProcessDocProcessCode,
+} from "@entities/artemis-ticket-response-messages";
 
 export const EMPTY_COMC_MESSAGE: {
-  metadata: IMessageMetadata;
-  comcMessages: IComcMessages;
+  metadata: MetaDataDto;
+  comcMessages: ComcMessageDto;
 } = {
   metadata: {
     uuid: "",
@@ -70,7 +70,7 @@ export const EMPTY_COMC_MESSAGE: {
       amountNdsCur: 0,
     },
     processDoc: {
-      processCode: EProcessCode.TOCART,
+      processCode: ProcessDocProcessCode.TOCART,
       processStartDate: "",
       processEndDate: "",
     },

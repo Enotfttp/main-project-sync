@@ -1,17 +1,17 @@
 import { requiredFromEventType } from "../AllFields/requiredFromEventType";
 import {
-  EProcessCode,
-  EventType,
-  IComcMessages,
-  IMessageMetadata,
-} from "@entities/artemisTipp/types";
+  ComcMessageDto,
+  ComcMessageDtoEventType,
+  MetaDataDto,
+  ProcessDocProcessCode,
+} from "@entities/artemis-ticket-response-messages";
 import { faker } from "@faker-js/faker";
 
 export const generateMock = (
-  selectedEventType?: keyof typeof EventType,
+  selectedEventType?: ComcMessageDtoEventType,
 ): {
-  metadata: IMessageMetadata;
-  comcMessages: Partial<IComcMessages>;
+  metadata: MetaDataDto;
+  comcMessages: Partial<ComcMessageDto>;
 } => {
   // Функции для генерации русских данных
   const randomRussianWords = (count: number) => {
@@ -70,13 +70,13 @@ export const generateMock = (
     return faker.helpers.arrayElement(banks);
   };
 
-  const metaData: IMessageMetadata = {
+  const metaData: MetaDataDto = {
     uuid: faker.string.uuid(),
     timestamp: new Date().toISOString(),
     systemCode: "TSPB",
   };
 
-  const baseMessage: IComcMessages = {
+  const baseMessage: ComcMessageDto = {
     message: {
       uuid: faker.string.uuid(),
       timestamp: new Date().toISOString(),
@@ -87,8 +87,8 @@ export const generateMock = (
     processingDepartmentCode:
       faker.string.alpha(3).toUpperCase() + faker.string.numeric(3),
     eventType: faker.helpers.arrayElement(
-      Object.keys(EventType),
-    ) as keyof typeof EventType,
+      Object.keys(ComcMessageDtoEventType),
+    ) as ComcMessageDtoEventType,
     packageSubscriptionId: faker.number.int({ min: 100000, max: 999999 }),
     packageEventDate: faker.date.future().toISOString(),
     packageData: {
@@ -101,7 +101,7 @@ export const generateMock = (
       name: `Новый пакет "${randomRussianWords(2)}"`,
       trfNumber: `${faker.number.int({ min: 1, max: 99 })}.${faker.number.int({ min: 1, max: 9 })}.${faker.number.int({ min: 1, max: 99 })}`,
     },
-    optionSubscriptionId: faker.number.int({ min: 100000, max: 999999 }),
+    optionSubscriptionId: `${faker.number.int({ min: 100000, max: 999999 })}`,
     optionEventDate: faker.date.future().toISOString(),
     optionData: {
       trfid: faker.string.uuid(),
@@ -143,7 +143,9 @@ export const generateMock = (
       ),
     },
     processDoc: {
-      processCode: faker.helpers.arrayElement(Object.values(EProcessCode)),
+      processCode: faker.helpers.arrayElement(
+        Object.values(ProcessDocProcessCode),
+      ),
       processStartDate: faker.date.future().toISOString(),
       processEndDate: faker.date.future().toISOString(),
     },
@@ -188,17 +190,17 @@ type DeepPartial<T> = {
 // Функция автозаполнения с сохранением заполненных полей
 export const autoFillForm = (
   existingData: {
-    metadata?: Partial<IMessageMetadata>;
-    comcMessages?: DeepPartial<IComcMessages>;
+    metadata?: Partial<MetaDataDto>;
+    comcMessages?: DeepPartial<ComcMessageDto>;
   } = {},
   isNullable?: boolean,
-  eventType?: keyof typeof EventType,
-): { metadata: IMessageMetadata; comcMessages: IComcMessages } => {
+  eventType?: ComcMessageDtoEventType,
+): { metadata: MetaDataDto; comcMessages: ComcMessageDto } => {
   // Генерируем новые данные
   const newData = generateMock(eventType);
 
   // 1. Обрабатываем metadata (заполняем только пустые поля)
-  const filledMetadata: IMessageMetadata = {
+  const filledMetadata: MetaDataDto = {
     uuid: existingData.metadata?.uuid || newData.metadata.uuid,
     timestamp: existingData.metadata?.timestamp || newData.metadata.timestamp,
     systemCode:
@@ -242,9 +244,9 @@ export const autoFillForm = (
 
 // Основная функция для слияния comcMessages
 const mergeComcMessages = (
-  existing: DeepPartial<IComcMessages>,
-  generated: Partial<IComcMessages>,
-): IComcMessages => {
+  existing: DeepPartial<ComcMessageDto>,
+  generated: Partial<ComcMessageDto>,
+): ComcMessageDto => {
   // Функция для глубокого слияния объектов
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const deepMerge = (target: any, source: any): any => {

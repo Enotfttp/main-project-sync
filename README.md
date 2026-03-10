@@ -13,3 +13,13 @@ npm i & npm run dev
 ```
 21.5.0
 ```
+
+<h2>Для запуска автогенерации react-query нужно использовать команды</h2>
+# Все теги 
+```
+npm run generate-api
+```
+# Только один тег
+```
+ORVAL_TAG="artemis/ticket-response-messages" npm run generate-api:tag
+```

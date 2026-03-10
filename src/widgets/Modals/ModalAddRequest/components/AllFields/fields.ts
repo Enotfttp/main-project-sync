@@ -1,15 +1,15 @@
 import { requiredFromEventType } from "./requiredFromEventType";
+import { ProcessDocProcessCode } from "@entities/artemis-ticket-response-messages";
 import {
-  EProcessCode,
-  EventType,
-  IComcMessages,
-} from "@entities/artemisTipp/types";
+  ComcMessageDto,
+  ComcMessageDtoEventType,
+} from "@entities/artemis-tipp-incoming-messages";
 import { RenderField } from "@features/Fields/RenderFields.types";
 
 export const requiredFieldsFromEventType = (
   name: string,
-  eventType?: keyof typeof EventType,
-): Record<keyof IComcMessages, Partial<RenderField>> => {
+  eventType?: ComcMessageDtoEventType,
+): Record<keyof ComcMessageDto, Partial<RenderField>> => {
   const allComcMessageFields = comcMessageFields(name, eventType);
   if (!eventType) return allComcMessageFields;
 
@@ -20,13 +20,13 @@ export const requiredFieldsFromEventType = (
     res[field] = allComcMessageFields[field];
   });
 
-  return res as Record<keyof IComcMessages, Partial<RenderField>>;
+  return res as Record<keyof ComcMessageDto, Partial<RenderField>>;
 };
 
 export const comcMessageFields = (
   name: string,
-  selectedEventType?: keyof typeof EventType,
-): Record<keyof IComcMessages, Partial<RenderField>> => {
+  selectedEventType?: ComcMessageDtoEventType,
+): Record<keyof ComcMessageDto, Partial<RenderField>> => {
   return {
     message: {
       title: "Message",
@@ -91,7 +91,7 @@ export const comcMessageFields = (
       name: `${name}.eventType`,
       label: "Тип события (eventType)",
       placeholder: "Выберите тип события...",
-      options: Object.entries(EventType).map(([key, val]) => ({
+      options: Object.entries(ComcMessageDtoEventType).map(([key, val]) => ({
         value: key,
         label: `${val} (${key})`,
       })),
@@ -412,7 +412,7 @@ export const comcMessageFields = (
           id: `${name}.processDoc.processCode`,
           label: "Код управляющего признака (processCode)",
           placeholder: "Выберите код управляющего признака...",
-          options: Object.entries(EProcessCode).map(([key, val]) => ({
+          options: Object.entries(ProcessDocProcessCode).map(([key, val]) => ({
             value: key,
             label: val,
           })),

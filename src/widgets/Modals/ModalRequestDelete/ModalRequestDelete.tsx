@@ -2,21 +2,21 @@ import { ButtonGroupWrapper } from "./ModalRequestDelete.styled";
 import { IModalRequestDeleteParams } from "./ModalRequestDelete.types";
 import { Button, T } from "@admiral-ds/react-ui";
 import {
-  useDeleteRequestArtemisTipp,
-  useDeleteRequestsArtemisTipp,
-} from "@entities/artemisTipp/hooks";
+  useDeleteClearTippResponse,
+  useDeleteClearTippResponseQueue,
+} from "@entities/artemis-tipp-incoming-messages";
 import { useModalContext } from "@features/ModalRouting/ModalContext";
 
 export const ModalRequestDelete = ({ id }: IModalRequestDeleteParams) => {
   const { closeModal } = useModalContext();
-  const { mutateAsync: allDeleteAsync } = useDeleteRequestsArtemisTipp();
-  const { mutateAsync: singleDeleteAsync } = useDeleteRequestArtemisTipp();
+  const { mutateAsync: allDeleteAsync } = useDeleteClearTippResponseQueue();
+  const { mutateAsync: singleDeleteAsync } = useDeleteClearTippResponse();
 
   const handleDelete = () => {
     if (!id) {
       allDeleteAsync();
     } else {
-      singleDeleteAsync(id);
+      singleDeleteAsync({ id });
     }
     closeModal();
   };
