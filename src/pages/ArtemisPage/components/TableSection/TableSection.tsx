@@ -16,7 +16,11 @@ interface IProps {
 const TooltipRowAction = TooltipHoc(RowAction);
 
 export const TableSection: FC<IProps> = ({ tableKey, openRequestModal }) => {
-  const { data: dataArtemis } = useGetReceiveTippMessagesResponse();
+  const { data: dataArtemis } = useGetReceiveTippMessagesResponse({
+    query: {
+      refetchInterval: 5000,
+    },
+  });
   const { openModal } = useModalManager();
 
   const handleRowClick = (rowId: string | number) => {

@@ -9,17 +9,21 @@ import { Button, T } from "@admiral-ds/react-ui";
 import {
   ArtemisDto,
   ComcMessageDtoEventType,
+  getGetReceiveMessagesRequestQueryKey,
   useGetReceiveMessageRequest,
 } from "@entities/artemis-ticket-response-messages";
 import { usePostTippRequest } from "@entities/artemis-tipp-incoming-messages";
 import { useModalManager } from "@features/ModalRouting/useModalManager";
 import { Notification } from "@shared/ui";
+import { useQueryClient } from "@tanstack/react-query";
 import { IModalAddRequestParams, TActionTypes } from "@widgets/Modals";
 import arrayMutators from "final-form-arrays";
 import React, { useRef, useState } from "react";
 import { Form } from "react-final-form";
 
 export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
+  const queryClient = useQueryClient();
+
   const [isOpen, setOpen] = useState(false);
   const [selectedEventType, setSelectedEventType] = useState<
     ComcMessageDtoEventType | undefined
@@ -33,7 +37,14 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
     },
   });
 
-  const { mutateAsync } = usePostTippRequest();
+  const { mutateAsync } = usePostTippRequest({
+    mutation: {
+      onSuccess: () =>
+        queryClient.invalidateQueries({
+          queryKey: getGetReceiveMessagesRequestQueryKey(),
+        }),
+    },
+  });
 
   const onSubmit = (values: ArtemisDto) => {
     mutateAsync({ data: values }).finally(() => {
@@ -132,9 +143,14 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
                     dimension="s"
                     type="submit"
                     appearance="primary"
-                    disabled={invalid || hasValidationErrors || submitting}
+                    disabled={
+                      invalid ||
+                      hasValidationErrors ||
+                      submitting ||
+                      !Object.keys(values).length
+                    }
                   >
-                    Создать
+                    Отправить
                   </Button>
                 </StyledActions>
               </StyledContainer>
