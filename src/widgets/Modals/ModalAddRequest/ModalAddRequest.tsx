@@ -7,12 +7,14 @@ import {
 import { validate } from "./validate";
 import { Button, T } from "@admiral-ds/react-ui";
 import {
-  ArtemisDto,
-  ComcMessageDtoEventType,
   getGetReceiveMessagesRequestQueryKey,
   useGetReceiveMessageRequest,
 } from "@entities/artemis-ticket-response-messages";
-import { usePostTippRequest } from "@entities/artemis-tipp-incoming-messages";
+import {
+  ComcRequestContentDtoEventType,
+  IncomingMessageDto,
+  usePostTippRequest,
+} from "@entities/artemis-tipp-incoming-messages";
 import { useModalManager } from "@features/ModalRouting/useModalManager";
 import { Notification } from "@shared/ui";
 import { useQueryClient } from "@tanstack/react-query";
@@ -26,11 +28,11 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
 
   const [isOpen, setOpen] = useState(false);
   const [selectedEventType, setSelectedEventType] = useState<
-    ComcMessageDtoEventType | undefined
+    ComcRequestContentDtoEventType | undefined
   >(undefined);
   const typeAction = useRef<TActionTypes>("fill");
   const indexField = useRef<number>(null);
-  const { closeModal } = useModalManager();
+  const { closeModal, isModalOpen } = useModalManager();
   const { data: dataMessage } = useGetReceiveMessageRequest(id, {
     query: {
       enabled: id !== "new",
@@ -46,7 +48,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
     },
   });
 
-  const onSubmit = (values: ArtemisDto) => {
+  const onSubmit = (values: IncomingMessageDto) => {
     mutateAsync({ data: values }).finally(() => {
       closeModal();
     });
@@ -59,7 +61,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
 
   return (
     <>
-      <Form<ArtemisDto>
+      <Form<IncomingMessageDto>
         initialValues={dataMessage}
         onSubmit={onSubmit}
         mutators={{ ...arrayMutators }}
@@ -69,7 +71,8 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
           handleSubmit,
           form,
           submitError,
-          values = {} as ArtemisDto,
+          errors,
+          values = {} as IncomingMessageDto,
           invalid,
           hasValidationErrors,
           submitting,
@@ -102,7 +105,7 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
                 <StyledDataContainer>
                   <T font="Header/H4">
                     COMC Messages ({values.comcMessages?.length || 0}){" "}
-                    {selectedEventType && `для ${selectedEventType}`}
+                    {!isModalOpen && `для ${selectedEventType}`}
                   </T>
                   {/* All Fields Section */}
                   <AllFields

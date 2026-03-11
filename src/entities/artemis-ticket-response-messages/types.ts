@@ -5,15 +5,32 @@
  * OpenAPI spec version: v0
  */
 
-export interface ArtemisDto {
-  metadata?: MetaDataDto;
-  comcMessages?: ComcMessageDto[];
+export interface BankDetailsDto {
+  /**
+   * Корреспондентский счет
+   * @minLength 0
+   * @maxLength 20
+   */
+  corrAccount: string;
+  /**
+   * Наименование Банка
+   * @minLength 0
+   * @maxLength 160
+   */
+  name?: string;
+  /**
+   * БИК банка
+   * @minLength 0
+   * @maxLength 9
+   */
+  BIC: string;
 }
 
-export type ComcMessageDtoEventType =
-  (typeof ComcMessageDtoEventType)[keyof typeof ComcMessageDtoEventType];
+export type ComcRequestContentDtoEventType =
+  (typeof ComcRequestContentDtoEventType)[keyof typeof ComcRequestContentDtoEventType];
 
-export const ComcMessageDtoEventType = {
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const ComcRequestContentDtoEventType = {
   PACKAGE_ACTIVATION: "PACKAGE_ACTIVATION",
   OPTION_ACTIVATION: "OPTION_ACTIVATION",
   PACKAGE_PROLONGATION: "PACKAGE_PROLONGATION",
@@ -29,108 +46,294 @@ export const ComcMessageDtoEventType = {
   CANCEL_FEE: "CANCEL_FEE",
 } as const;
 
-export interface ComcMessageDto {
-  message?: Message;
-  documentSourceGuid?: string;
-  documentDateTime?: string;
-  processingBranchCode?: string;
+export interface ComcRequestContentDto {
+  message: RequestMetadataDto;
+  /** uuid графика оплат */
+  documentSourceGuid: string;
+  /** Дата и время создания графика оплат */
+  documentDateTime: string;
+  /**
+   * Код филиала обработки документа
+   * @minLength 0
+   * @maxLength 30
+   */
+  processingBranchCode: string;
+  /**
+   * Код подразделения счета ССК
+   * @minLength 0
+   * @maxLength 254
+   */
   processingDepartmentCode?: string;
-  eventType?: ComcMessageDtoEventType;
-  packageSubscriptionId?: number;
-  packageEventDate?: string;
-  packageData?: PackageData;
-  newPackageData?: PackageData;
-  optionSubscriptionId?: string;
+  /** Тип события */
+  eventType: ComcRequestContentDtoEventType;
+  /** Идентификатор подписки на ПУ */
+  packageSubscriptionId: number;
+  /** Дата и время подключения подписки на ПУ в СУБО ТиПП */
+  packageEventDate: string;
+  packageData: PackageDto;
+  newPackageData?: NewPackageDto;
+  /** Идентификатор подписки на ДО */
+  optionSubscriptionId?: number;
+  /** Дата-время подключения ДО */
   optionEventDate?: string;
-  optionData?: OptionData;
-  accountNumber?: string;
-  payer?: Payer;
-  utility?: Utility;
-  vatDocumentType?: VatDocumentType;
-  processDoc?: ProcessDoc;
-  paymentSchedule?: PaymentSchedule[];
+  optionData?: OptionDto;
+  /**
+   * Номер счета, по которому оказана услуга
+   * @minLength 0
+   * @maxLength 20
+   */
+  accountNumber: string;
+  payer: PayerDto;
+  utility: UtilityDto;
+  vatDocumentType?: VatDto;
+  processDoc: ProcessDocDto;
+  paymentSchedule: PaymentScheduleItemDto[];
+  /**
+   * @minItems 1
+   * @maxItems 300
+   */
+  paymentSchedules?: PaymentSchedulesObject[];
 }
 
-export interface Message {
-  uuid?: string;
-  timestamp?: string;
+export interface IncomingMessageDto {
+  metadata: MessageMetadataDto;
+  /**
+   * Пачка инструкций для удержания комиссий
+   * @minItems 1
+   * @maxItems 50
+   */
+  comcMessages: ComcRequestContentDto[];
 }
 
-export interface MetaDataDto {
-  uuid?: string;
-  timestamp?: string;
-  systemCode?: string;
+export interface MessageMetadataDto {
+  /** Универсальный идентификатор сообщения */
+  uuid: string;
+  /** Дата и время создания сообщения */
+  timestamp: string;
+  /** Код подсистемы */
+  systemCode: string;
 }
 
-export interface OptionData {
-  trfid?: string;
-  name?: string;
-  trfNumber?: string;
+export interface NewPackageDto {
+  /**
+   * Сквозной идентификатор пакета услуг из 1745 ОПС Ценовые условия и решения ЮЛ
+   * @minLength 0
+   * @maxLength 50
+   */
+  trfId: string;
+  /**
+   * Наименование ПУ
+   * @minLength 0
+   * @maxLength 255
+   */
+  name: string;
+  /**
+   * Номер ПУ в тарифном сборнике
+   * @minLength 0
+   * @maxLength 50
+   */
+  trfNumber: string;
 }
 
-export interface PackageData {
-  trfid?: string;
-  name?: string;
-  trfNumber?: string;
+export interface OptionDto {
+  /**
+   * Сквозной идентификатор дополнительной опции из 1745  ОПС Ценовые условия и решения ЮЛ
+   * @minLength 0
+   * @maxLength 50
+   */
+  trfId: string;
+  /**
+   * Наименование ДО
+   * @minLength 0
+   * @maxLength 255
+   */
+  name: string;
+  /**
+   * Номер ДО в тарифном сборнике
+   * @minLength 0
+   * @maxLength 50
+   */
+  trfNumber: string;
 }
 
-export interface Payer {
-  accountCode?: string;
-  accountId?: string;
-  accountBranchCode?: string;
+export interface PackageDto {
+  /**
+   * Сквозной идентификатор пакета услуг из 1745 ОПС Ценовые условия и решения ЮЛ
+   * @minLength 0
+   * @maxLength 50
+   */
+  trfId: string;
+  /**
+   * Наименование ПУ
+   * @minLength 0
+   * @maxLength 255
+   */
+  name: string;
+  /**
+   * Номер ПУ
+   * @minLength 0
+   * @maxLength 50
+   */
+  trfNumber: string;
+}
+
+export interface PayerDto {
+  /**
+   * Номер счета списания комиссии (ССК)
+   * @minLength 0
+   * @maxLength 20
+   */
+  accountCode: string;
+  /**
+   * Id счета, присвоенный в ОС 'Генератор счетов' (OCBA)
+   * @minLength 0
+   * @maxLength 50
+   */
+  accountId: string;
+  /**
+   * Код филиала счета
+   * @minLength 0
+   * @maxLength 50
+   */
+  accountBranchCode: string;
+  /**
+   * Подразделение счета
+   * @minLength 0
+   * @maxLength 50
+   */
   accountDepartmentCode?: string;
-  inn?: string;
+  /**
+   * ИНН плательщика
+   * @minLength 0
+   * @maxLength 12
+   */
+  inn: string;
+  /**
+   * КПП плательщика. Для индивидуальных предпринимателей пусто
+   * @minLength 0
+   * @maxLength 15
+   */
   kpp?: string;
-  name?: string;
-  recBank?: RecBank;
-  mdmCode?: string;
-  contractId?: string;
+  /**
+   * Наименование клиента
+   * @minLength 0
+   * @maxLength 160
+   */
+  name: string;
+  recBank: BankDetailsDto;
+  /**
+   * mdm code Плательщика
+   * @minLength 0
+   * @maxLength 50
+   */
+  mdmCode: string;
+  /**
+   * Идентификатор договора
+   * @minLength 0
+   * @maxLength 100
+   */
+  contractId: string;
 }
 
-export interface PaymentSchedule {
-  id?: string;
-  startDate?: string;
-  endDate?: string;
-  amount?: number;
-  additionalAmount?: number;
+export interface PaymentScheduleItemDto {
+  /** ИД периода действия */
+  id: string;
+  /** Дата начала периода действия */
+  startDate: string;
+  /** Дата окончания периода действия */
+  endDate: string;
+  /**
+   * Сумма начисления в валюте
+   * @minimum 0
+   */
+  amount: number;
+  /**
+   * Сумма доначисления в валюте
+   * @minimum 0
+   */
+  additionalAmount: number;
 }
 
-export type ProcessDocProcessCode =
-  (typeof ProcessDocProcessCode)[keyof typeof ProcessDocProcessCode];
+export type PaymentSchedulesObjectProcessCode =
+  (typeof PaymentSchedulesObjectProcessCode)[keyof typeof PaymentSchedulesObjectProcessCode];
 
-export const ProcessDocProcessCode = {
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const PaymentSchedulesObjectProcessCode = {
+  CANCEL: "CANCEL",
+} as const;
+
+export interface PaymentSchedulesObject {
+  /** id графика */
+  id: string;
+  /** Код поведения при бух. учёте */
+  processCode: PaymentSchedulesObjectProcessCode;
+}
+
+export type ProcessDocDtoProcessCode =
+  (typeof ProcessDocDtoProcessCode)[keyof typeof ProcessDocDtoProcessCode];
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const ProcessDocDtoProcessCode = {
   TOCART: "TOCART",
   DECLINE: "DECLINE",
 } as const;
 
-export interface ProcessDoc {
-  processCode?: ProcessDocProcessCode;
-  processStartDate?: string;
-  processEndDate?: string;
+export interface ProcessDocDto {
+  /** Код управляющего признака */
+  processCode: ProcessDocDtoProcessCode;
+  /** Дата начала списания комиссии */
+  processStartDate: string;
+  /** Дата окончания списания комиссии */
+  processEndDate: string;
+  /** Дата и время получения SUCCESS от ЦФТ */
+  cftEventTime?: string;
 }
 
-export interface RecBank {
-  bic?: string;
-  BIC?: string;
-  corrAccount?: string;
-  name?: string;
+export interface RequestMetadataDto {
+  /** Универсальный идентификатор сообщения */
+  uuId?: string;
+  /** Дата и время создания сообщения */
+  timestamp: string;
 }
 
-export interface Utility {
-  currencyTariff?: string;
-  amountFullCur?: number;
-  priority?: number;
+export interface UtilityDto {
+  /**
+   * Валюта Тарифа
+   * @minLength 0
+   * @maxLength 3
+   */
+  currencyTariff: string;
+  /**
+   * Общая сумма комиссии с учетом скидок, не включая НДС
+   * @minimum 0
+   */
+  amountFullCur: number;
+  /**
+   * Приоритет оплаты
+   * @minimum 1
+   * @maximum 99999
+   */
+  priority: number;
 }
 
-export interface VatDocumentType {
-  amountFullNds?: number;
-  vatRate?: number;
-  amountNdsCur?: number;
+export interface VatDto {
+  /** @minimum 0 */
+  amountFullNds: number;
+  /**
+   * Ставка НДС, которая была использована в расчете
+   * @minimum 0
+   */
+  vatRate: number;
+  /**
+   * Сумма НДС в валюте тарифа
+   * @minimum 0
+   */
+  amountNdsCur: number;
 }
 
-export type {
+export type { 
   GetReceiveMessagesRequestQueryResult,
   GetReceiveMessagesRequestQueryError,
   GetReceiveMessageRequestQueryResult,
   GetReceiveMessageRequestQueryError,
-} from "./api";
+ } from "./api";

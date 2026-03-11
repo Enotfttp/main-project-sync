@@ -1,17 +1,18 @@
 import { requiredFromEventType } from "../AllFields/requiredFromEventType";
 import {
-  ComcMessageDto,
-  ComcMessageDtoEventType,
-  MetaDataDto,
-  ProcessDocProcessCode,
-} from "@entities/artemis-ticket-response-messages";
+  ComcRequestContentDto,
+  ComcRequestContentDtoEventType,
+  MessageMetadataDto,
+  PaymentSchedulesObjectProcessCode,
+  ProcessDocDtoProcessCode,
+} from "@entities/artemis-tipp-incoming-messages";
 import { faker } from "@faker-js/faker";
 
 export const generateMock = (
-  selectedEventType?: ComcMessageDtoEventType,
+  selectedEventType?: ComcRequestContentDtoEventType,
 ): {
-  metadata: MetaDataDto;
-  comcMessages: Partial<ComcMessageDto>;
+  metadata: MessageMetadataDto;
+  comcMessages: Partial<ComcRequestContentDto>;
 } => {
   // Функции для генерации русских данных
   const randomRussianWords = (count: number) => {
@@ -70,15 +71,15 @@ export const generateMock = (
     return faker.helpers.arrayElement(banks);
   };
 
-  const metaData: MetaDataDto = {
+  const metaData: MessageMetadataDto = {
     uuid: faker.string.uuid(),
     timestamp: new Date().toISOString(),
     systemCode: "TSPB",
   };
 
-  const baseMessage: ComcMessageDto = {
+  const baseMessage: ComcRequestContentDto = {
     message: {
-      uuid: faker.string.uuid(),
+      uuId: faker.string.uuid(),
       timestamp: new Date().toISOString(),
     },
     documentSourceGuid: faker.string.uuid(),
@@ -87,24 +88,24 @@ export const generateMock = (
     processingDepartmentCode:
       faker.string.alpha(3).toUpperCase() + faker.string.numeric(3),
     eventType: faker.helpers.arrayElement(
-      Object.keys(ComcMessageDtoEventType),
-    ) as ComcMessageDtoEventType,
+      Object.keys(ComcRequestContentDtoEventType),
+    ) as ComcRequestContentDtoEventType,
     packageSubscriptionId: faker.number.int({ min: 100000, max: 999999 }),
     packageEventDate: faker.date.future().toISOString(),
     packageData: {
-      trfid: faker.string.uuid(),
+      trfId: faker.string.uuid(),
       name: `Пакет "${randomRussianWords(3)}"`,
       trfNumber: `${faker.number.int({ min: 1, max: 99 })}.${faker.number.int({ min: 1, max: 9 })}.${faker.number.int({ min: 1, max: 99 })}`,
     },
     newPackageData: {
-      trfid: faker.string.uuid(),
+      trfId: faker.string.uuid(),
       name: `Новый пакет "${randomRussianWords(2)}"`,
       trfNumber: `${faker.number.int({ min: 1, max: 99 })}.${faker.number.int({ min: 1, max: 9 })}.${faker.number.int({ min: 1, max: 99 })}`,
     },
-    optionSubscriptionId: `${faker.number.int({ min: 100000, max: 999999 })}`,
+    optionSubscriptionId: faker.number.int({ min: 100000, max: 999999 }),
     optionEventDate: faker.date.future().toISOString(),
     optionData: {
-      trfid: faker.string.uuid(),
+      trfId: faker.string.uuid(),
       name: `Опция "${randomRussianWords(2)}"`,
       trfNumber: `${faker.number.int({ min: 1, max: 99 })}.${faker.number.int({ min: 1, max: 9 })}.${faker.number.int({ min: 1, max: 99 })}`,
     },
@@ -144,7 +145,7 @@ export const generateMock = (
     },
     processDoc: {
       processCode: faker.helpers.arrayElement(
-        Object.values(ProcessDocProcessCode),
+        Object.values(ProcessDocDtoProcessCode),
       ),
       processStartDate: faker.date.future().toISOString(),
       processEndDate: faker.date.future().toISOString(),
@@ -160,6 +161,15 @@ export const generateMock = (
         ),
         additionalAmount: parseFloat(
           faker.finance.amount({ min: 0, max: 50000, dec: 2 }),
+        ),
+      }),
+    ),
+    paymentSchedules: Array.from(
+      { length: faker.number.int({ min: 1, max: 3 }) },
+      (_) => ({
+        id: faker.string.uuid(),
+        processCode: faker.helpers.arrayElement(
+          Object.values(PaymentSchedulesObjectProcessCode),
         ),
       }),
     ),
@@ -190,17 +200,17 @@ type DeepPartial<T> = {
 // Функция автозаполнения с сохранением заполненных полей
 export const autoFillForm = (
   existingData: {
-    metadata?: Partial<MetaDataDto>;
-    comcMessages?: DeepPartial<ComcMessageDto>;
+    metadata?: Partial<MessageMetadataDto>;
+    comcMessages?: DeepPartial<ComcRequestContentDto>;
   } = {},
   isNullable?: boolean,
-  eventType?: ComcMessageDtoEventType,
-): { metadata: MetaDataDto; comcMessages: ComcMessageDto } => {
+  eventType?: ComcRequestContentDtoEventType,
+): { metadata: MessageMetadataDto; comcMessages: ComcRequestContentDto } => {
   // Генерируем новые данные
   const newData = generateMock(eventType);
 
   // 1. Обрабатываем metadata (заполняем только пустые поля)
-  const filledMetadata: MetaDataDto = {
+  const filledMetadata: MessageMetadataDto = {
     uuid: existingData.metadata?.uuid || newData.metadata.uuid,
     timestamp: existingData.metadata?.timestamp || newData.metadata.timestamp,
     systemCode:
@@ -244,9 +254,9 @@ export const autoFillForm = (
 
 // Основная функция для слияния comcMessages
 const mergeComcMessages = (
-  existing: DeepPartial<ComcMessageDto>,
-  generated: Partial<ComcMessageDto>,
-): ComcMessageDto => {
+  existing: DeepPartial<ComcRequestContentDto>,
+  generated: Partial<ComcRequestContentDto>,
+): ComcRequestContentDto => {
   // Функция для глубокого слияния объектов
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const deepMerge = (target: any, source: any): any => {

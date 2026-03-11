@@ -1,12 +1,12 @@
 import {
-  ComcMessageDto,
-  MetaDataDto,
-  ProcessDocProcessCode,
-} from "@entities/artemis-ticket-response-messages";
+  ComcRequestContentDto,
+  MessageMetadataDto,
+  ProcessDocDtoProcessCode,
+} from "@entities/artemis-tipp-incoming-messages";
 
 export const EMPTY_COMC_MESSAGE: {
-  metadata: MetaDataDto;
-  comcMessages: ComcMessageDto;
+  metadata: MessageMetadataDto;
+  comcMessages: ComcRequestContentDto;
 } = {
   metadata: {
     uuid: "",
@@ -15,30 +15,30 @@ export const EMPTY_COMC_MESSAGE: {
   },
   comcMessages: {
     message: {
-      uuid: "",
+      uuId: "",
       timestamp: "",
     },
     documentSourceGuid: "",
     documentDateTime: "",
     processingBranchCode: "",
     processingDepartmentCode: "",
-    eventType: undefined,
+    eventType: undefined as never,
     packageSubscriptionId: 0,
     packageEventDate: "",
     packageData: {
-      trfid: "",
+      trfId: "",
       name: "",
       trfNumber: "",
     },
     newPackageData: {
-      trfid: "",
+      trfId: "",
       name: "",
       trfNumber: "",
     },
     optionSubscriptionId: undefined,
     optionEventDate: "",
     optionData: {
-      trfid: "",
+      trfId: "",
       name: "",
       trfNumber: "",
     },
@@ -70,7 +70,7 @@ export const EMPTY_COMC_MESSAGE: {
       amountNdsCur: 0,
     },
     processDoc: {
-      processCode: ProcessDocProcessCode.TOCART,
+      processCode: ProcessDocDtoProcessCode.TOCART,
       processStartDate: "",
       processEndDate: "",
     },
@@ -81,6 +81,12 @@ export const EMPTY_COMC_MESSAGE: {
         endDate: "",
         amount: 0.0,
         additionalAmount: 0.0,
+      },
+    ],
+    paymentSchedules: [
+      {
+        id: "",
+        processCode: "CANCEL",
       },
     ],
   },

@@ -5,16 +5,18 @@
  * OpenAPI spec version: v0
  */
 
-import type { ArtemisDto, TicketResponseDto } from "./types";
-import { axiosInstance } from "../../shared/api/axiosInstance";
-import type {
+import type { 
   DataTag,
   MutationFunction,
   QueryFunction,
   QueryKey,
   UseMutationOptions,
   UseQueryOptions,
-} from "@tanstack/react-query";
+ } from "@tanstack/react-query";
+
+import type { IncomingMessageDto, TicketResponseDto } from "./types";
+
+import { axiosInstance } from "../../shared/api/axiosInstance";
 
 /**
  * @summary Вычитка ответа для ТиПП от сервиса КОМСОЮЛ Пакеты услуг
@@ -63,14 +65,14 @@ export const getGetReceiveTippMessagesResponseQueryOptions = <
  * @summary Отправка запроса от имени ТиПП в сервис КОМСОЮЛ Пакеты услуг
  */
 export const PostTippRequest = (
-  artemisDto: ArtemisDto,
+  incomingMessageDto: IncomingMessageDto,
   signal?: AbortSignal,
 ) => {
   return axiosInstance<void>({
     url: `/artemis/tipp-incoming-messages`,
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    data: artemisDto,
+    data: incomingMessageDto,
     signal,
   });
 };
@@ -82,13 +84,13 @@ export const getPostTippRequestMutationOptions = <
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof PostTippRequest>>,
     TError,
-    { data: ArtemisDto },
+    { data: IncomingMessageDto },
     TContext
   >;
 }): UseMutationOptions<
   Awaited<ReturnType<typeof PostTippRequest>>,
   TError,
-  { data: ArtemisDto },
+  { data: IncomingMessageDto },
   TContext
 > => {
   const mutationKey = ["postTippRequest"];
@@ -102,7 +104,7 @@ export const getPostTippRequestMutationOptions = <
 
   const mutationFn: MutationFunction<
     Awaited<ReturnType<typeof PostTippRequest>>,
-    { data: ArtemisDto }
+    { data: IncomingMessageDto }
   > = (props) => {
     const { data } = props ?? {};
 
@@ -268,7 +270,7 @@ export type PostTippRequestMutationResult = NonNullable<
   Awaited<ReturnType<typeof PostTippRequest>>
 >;
 
-export type PostTippRequestMutationBody = ArtemisDto;
+export type PostTippRequestMutationBody = IncomingMessageDto;
 
 export type PostTippRequestMutationError = unknown;
 

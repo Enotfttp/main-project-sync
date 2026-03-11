@@ -1,15 +1,16 @@
 import { requiredFromEventType } from "./requiredFromEventType";
-import { ProcessDocProcessCode } from "@entities/artemis-ticket-response-messages";
 import {
-  ComcMessageDto,
-  ComcMessageDtoEventType,
+  ComcRequestContentDto,
+  ComcRequestContentDtoEventType,
+  PaymentSchedulesObjectProcessCode,
+  ProcessDocDtoProcessCode,
 } from "@entities/artemis-tipp-incoming-messages";
 import { RenderField } from "@features/Fields/RenderFields.types";
 
 export const requiredFieldsFromEventType = (
   name: string,
-  eventType?: ComcMessageDtoEventType,
-): Record<keyof ComcMessageDto, Partial<RenderField>> => {
+  eventType?: ComcRequestContentDtoEventType,
+): Record<keyof ComcRequestContentDto, Partial<RenderField>> => {
   const allComcMessageFields = comcMessageFields(name, eventType);
   if (!eventType) return allComcMessageFields;
 
@@ -20,25 +21,25 @@ export const requiredFieldsFromEventType = (
     res[field] = allComcMessageFields[field];
   });
 
-  return res as Record<keyof ComcMessageDto, Partial<RenderField>>;
+  return res as Record<keyof ComcRequestContentDto, Partial<RenderField>>;
 };
 
 export const comcMessageFields = (
   name: string,
-  selectedEventType?: ComcMessageDtoEventType,
-): Record<keyof ComcMessageDto, Partial<RenderField>> => {
+  selectedEventType?: ComcRequestContentDtoEventType,
+): Record<keyof ComcRequestContentDto, Partial<RenderField>> => {
   return {
     message: {
       title: "Message",
       required: true,
       includeField: {
-        uuid: {
+        uuId: {
           required: true,
           dimension: "m",
           type: "text",
-          name: `${name}.message.uuid`,
-          id: `${name}.message.uuid`,
-          label: "Универсальный идентификатор сообщения (uuid)",
+          name: `${name}.message.uuId`,
+          id: `${name}.message.uuId`,
+          label: "Универсальный идентификатор сообщения (uuId)",
         },
         timestamp: {
           required: true,
@@ -57,7 +58,7 @@ export const comcMessageFields = (
       type: "text",
       name: `${name}.documentSourceGuid`,
       id: `${name}.documentSourceGuid`,
-      label: "Uuid графика оплат (documentSourceGuid)",
+      label: "uuId графика оплат (documentSourceGuid)",
     },
     documentDateTime: {
       required: true,
@@ -91,10 +92,12 @@ export const comcMessageFields = (
       name: `${name}.eventType`,
       label: "Тип события (eventType)",
       placeholder: "Выберите тип события...",
-      options: Object.entries(ComcMessageDtoEventType).map(([key, val]) => ({
-        value: key,
-        label: `${val} (${key})`,
-      })),
+      options: Object.entries(ComcRequestContentDtoEventType).map(
+        ([key, val]) => ({
+          value: key,
+          label: val,
+        }),
+      ),
     },
     packageSubscriptionId: {
       required: true,
@@ -118,14 +121,14 @@ export const comcMessageFields = (
       required: true,
       title: "Package Data",
       includeField: {
-        trfid: {
+        trfId: {
           required: true,
           dimension: "m",
           type: "text",
-          name: `${name}.packageData.trfid`,
-          id: `${name}.packageData.trfid`,
+          name: `${name}.packageData.trfId`,
+          id: `${name}.packageData.trfId`,
           label:
-            "Сквозной идентификатор пакета услуг из 1745 ОПС Ценовые условия и решения ЮЛ (trfid)",
+            "Сквозной идентификатор пакета услуг из 1745 ОПС Ценовые условия и решения ЮЛ (trfId)",
         },
         name: {
           required: true,
@@ -149,14 +152,14 @@ export const comcMessageFields = (
       required: !!selectedEventType,
       title: "New Package Data",
       includeField: {
-        trfid: {
+        trfId: {
           required: !!selectedEventType,
           dimension: "m",
           type: "text",
-          name: `${name}.newPackageData.trfid`,
-          id: `${name}.newPackageData.trfid`,
+          name: `${name}.newPackageData.trfId`,
+          id: `${name}.newPackageData.trfId`,
           label:
-            "Сквозной идентификатор пакета услуг из 1745 ОПС Ценовые условия и решения ЮЛ (trfid)",
+            "Сквозной идентификатор пакета услуг из 1745 ОПС Ценовые условия и решения ЮЛ (trfId)",
         },
         name: {
           required: !!selectedEventType,
@@ -197,14 +200,14 @@ export const comcMessageFields = (
       required: !!selectedEventType,
       title: "Option Information",
       includeField: {
-        trfid: {
+        trfId: {
           required: !!selectedEventType,
           dimension: "m",
           type: "text",
-          name: `${name}.optionData.trfid`,
-          id: `${name}.optionData.trfid`,
+          name: `${name}.optionData.trfId`,
+          id: `${name}.optionData.trfId`,
           label:
-            "Сквозной идентификатор пакета услуг из 1745 ОПС Ценовые условия и решения ЮЛ (trfid)",
+            "Сквозной идентификатор пакета услуг из 1745 ОПС Ценовые условия и решения ЮЛ (trfId)",
         },
         name: {
           required: !!selectedEventType,
@@ -412,10 +415,12 @@ export const comcMessageFields = (
           id: `${name}.processDoc.processCode`,
           label: "Код управляющего признака (processCode)",
           placeholder: "Выберите код управляющего признака...",
-          options: Object.entries(ProcessDocProcessCode).map(([key, val]) => ({
-            value: key,
-            label: val,
-          })),
+          options: Object.entries(ProcessDocDtoProcessCode).map(
+            ([key, val]) => ({
+              value: key,
+              label: val,
+            }),
+          ),
         },
         processStartDate: {
           type: "date",
@@ -438,7 +443,7 @@ export const comcMessageFields = (
       },
     },
     paymentSchedule: {
-      title: "Payment Schedule ",
+      title: "Payment Schedule",
       required: true,
       includeField: {
         // scheduleName
@@ -448,7 +453,7 @@ export const comcMessageFields = (
           name: `${name}.id`,
           id: `${name}.id`,
           type: "text",
-          label: "Uuid периода действия (id)",
+          label: "uuId периода действия (id)",
         },
         startDate: {
           required: true,
@@ -483,6 +488,36 @@ export const comcMessageFields = (
           id: `${name}.additionalAmount`,
           label: "Сумма доначисления в валюте (additionalAmount)",
           type: "number",
+        },
+      },
+    },
+    paymentSchedules: {
+      title: "Payment Schedules",
+      required: true,
+      includeField: {
+        // scheduleName
+        id: {
+          required: true,
+          dimension: "s",
+          name: `${name}.id`,
+          id: `${name}.id`,
+          type: "text",
+          label: "uuId периода действия (id)",
+        },
+        processCode: {
+          required: true,
+          dimension: "s",
+          name: `${name}.processCode`,
+          id: `${name}.processCode`,
+          label: "Код поведения при бух. учёте (processCode)",
+          type: "select",
+          placeholder: "Выберите код поведения при бух. учёте (processCode)...",
+          options: Object.entries(PaymentSchedulesObjectProcessCode).map(
+            ([key, val]) => ({
+              value: key,
+              label: val,
+            }),
+          ),
         },
       },
     },

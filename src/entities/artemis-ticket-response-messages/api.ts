@@ -5,20 +5,22 @@
  * OpenAPI spec version: v0
  */
 
-import type { ArtemisDto } from "./types";
-import { axiosInstance } from "../../shared/api/axiosInstance";
-import type {
+import type { 
   DataTag,
   QueryFunction,
   QueryKey,
   UseQueryOptions,
-} from "@tanstack/react-query";
+ } from "@tanstack/react-query";
+
+import type { IncomingMessageDto } from "./types";
+
+import { axiosInstance } from "../../shared/api/axiosInstance";
 
 /**
  * @summary Получение всех запросов, отправленных раннее
  */
 export const GetReceiveMessagesRequest = (signal?: AbortSignal) => {
-  return axiosInstance<ArtemisDto[]>({
+  return axiosInstance<IncomingMessageDto[]>({
     url: `/artemis/ticket-response-messages`,
     method: "GET",
     signal,
@@ -61,7 +63,7 @@ export const getGetReceiveMessagesRequestQueryOptions = <
  * @summary Получение полного запроса, отправленного раннее
  */
 export const GetReceiveMessageRequest = (id: string, signal?: AbortSignal) => {
-  return axiosInstance<ArtemisDto>({
+  return axiosInstance<IncomingMessageDto>({
     url: `/artemis/ticket-response-messages/${id}`,
     method: "GET",
     signal,

@@ -3,8 +3,10 @@ import fs from "fs";
 import { defineConfig } from "orval";
 
 // ─── Настройки ───────────────────────────────────────────────────────────────
-const API_TARGET =
-  "https://ms-comc-service-package-mock.comc-dev1.innodev.local/v3/api-docs?pretty=true"; // URL или локальный путь
+// const API_TARGET =
+//   "https://ms-comc-service-package-mock.comc-dev1.innodev.local/v3/api-docs?pretty=true"; // URL или локальный путь
+
+const API_TARGET = "./scripts/openapi.json"; // URL или локальный путь
 const ORVAL_TAG = process.env.ORVAL_TAG?.trim();
 
 // ─── Утилиты ───────────────────────────────────────────────────────────────

@@ -9,14 +9,17 @@ import {
 import { requiredFieldsFromEventType } from "./fields";
 import { Button, T } from "@admiral-ds/react-ui";
 import {
-  ComcMessageDto,
-  ComcMessageDtoEventType,
-} from "@entities/artemis-ticket-response-messages";
+  ComcRequestContentDto,
+  ComcRequestContentDtoEventType,
+} from "@entities/artemis-tipp-incoming-messages";
 import { renderField } from "@features/Fields/RenderFields";
 import { RenderField } from "@features/Fields/RenderFields.types";
 import { DropDown } from "@shared/ui";
 import { TActionTypes } from "@widgets/Modals";
-import { PaymentScheduleData } from "@widgets/Modals/ModalAddRequest/components";
+import {
+  PaymentScheduleData,
+  PaymentSchedulesData,
+} from "@widgets/Modals/ModalAddRequest/components";
 import { EMPTY_COMC_MESSAGE } from "@widgets/Modals/ModalAddRequest/utils";
 import React, { FC } from "react";
 import { FieldArray, FieldArrayRenderProps } from "react-final-form-arrays";
@@ -26,7 +29,7 @@ interface IProps {
   typeAction: React.RefObject<TActionTypes>;
   indexField: React.RefObject<number | null>;
   setSelectedEventType(
-    selectedEventType: ComcMessageDtoEventType | undefined,
+    selectedEventType: ComcRequestContentDtoEventType | undefined,
   ): void;
 }
 
@@ -48,14 +51,14 @@ export const AllFields: FC<IProps> = ({
   };
 
   const onAddNewMessage = (
-    fields: FieldArrayRenderProps<ComcMessageDto, HTMLElement>["fields"],
+    fields: FieldArrayRenderProps<ComcRequestContentDto, HTMLElement>["fields"],
   ) => {
     fields.push(EMPTY_COMC_MESSAGE.comcMessages);
     setSelectedEventType(undefined);
   };
 
   const onRemoveMessage = (
-    fields: FieldArrayRenderProps<ComcMessageDto, HTMLElement>["fields"],
+    fields: FieldArrayRenderProps<ComcRequestContentDto, HTMLElement>["fields"],
     index: number,
   ) => {
     fields.remove(index);
@@ -147,6 +150,11 @@ export const AllFields: FC<IProps> = ({
               {requiredFieldsFromEventType(name, fields.value[index].eventType)[
                 "paymentSchedule"
               ] && <PaymentScheduleData name={name} />}
+
+              {/*Payment Schedules*/}
+              {requiredFieldsFromEventType(name, fields.value[index].eventType)[
+                "paymentSchedules"
+              ] && <PaymentSchedulesData name={name} />}
             </StyledMessageContainer>
           ))}
           <StyledAddActions>

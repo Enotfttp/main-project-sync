@@ -5,21 +5,9 @@
  * OpenAPI spec version: v0
  */
 
-import {
-  GetReceiveTippMessagesResponse,
-  getGetReceiveTippMessagesResponseQueryOptions,
-  PostTippRequest,
-  getPostTippRequestMutationOptions,
-  DeleteClearTippResponseQueue,
-  getDeleteClearTippResponseQueueMutationOptions,
-  GetReceiveTippMessageResponse,
-  getGetReceiveTippMessageResponseQueryOptions,
-  DeleteClearTippResponse,
-  getDeleteClearTippResponseMutationOptions,
-} from "./api";
-import type { ArtemisDto } from "./types";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import type {
+
+import type { 
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
@@ -30,7 +18,22 @@ import type {
   UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
-} from "@tanstack/react-query";
+ } from "@tanstack/react-query";
+
+import type { IncomingMessageDto } from "./types";
+
+import { 
+  GetReceiveTippMessagesResponse,
+  getGetReceiveTippMessagesResponseQueryOptions,
+  PostTippRequest,
+  getPostTippRequestMutationOptions,
+  DeleteClearTippResponseQueue,
+  getDeleteClearTippResponseQueueMutationOptions,
+  GetReceiveTippMessageResponse,
+  getGetReceiveTippMessageResponseQueryOptions,
+  DeleteClearTippResponse,
+  getDeleteClearTippResponseMutationOptions,
+ } from "./api";
 
 export function useGetReceiveTippMessagesResponse<
   TData = Awaited<ReturnType<typeof GetReceiveTippMessagesResponse>>,
@@ -139,7 +142,7 @@ export const usePostTippRequest = <TError = unknown, TContext = unknown>(
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof PostTippRequest>>,
       TError,
-      { data: ArtemisDto },
+      { data: IncomingMessageDto },
       TContext
     >;
   },
@@ -147,7 +150,7 @@ export const usePostTippRequest = <TError = unknown, TContext = unknown>(
 ): UseMutationResult<
   Awaited<ReturnType<typeof PostTippRequest>>,
   TError,
-  { data: ArtemisDto },
+  { data: IncomingMessageDto },
   TContext
 > => {
   const mutationOptions = getPostTippRequestMutationOptions(options);
