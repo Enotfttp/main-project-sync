@@ -7,9 +7,9 @@ import {
 import { autoFillForm } from "./utils";
 import { Button, Checkbox, Option, Select, T } from "@admiral-ds/react-ui";
 import {
-  ArtemisDto,
-  ComcMessageDtoEventType,
-} from "@entities/artemis-ticket-response-messages";
+  ComcRequestContentDtoEventType,
+  IncomingMessageDto,
+} from "@entities/artemis-tipp-incoming-messages";
 import { Modal } from "@shared/ui";
 import { TActionTypes } from "@widgets/Modals";
 import React, { FC, useState } from "react";
@@ -18,8 +18,10 @@ import { useForm } from "react-final-form";
 interface IProps {
   isOpen: boolean;
   setOpen(isOpen: boolean): void;
-  selectedEventType?: ComcMessageDtoEventType;
-  setSelectedEventType(eventType: ComcMessageDtoEventType | undefined): void;
+  selectedEventType?: ComcRequestContentDtoEventType;
+  setSelectedEventType(
+    eventType: ComcRequestContentDtoEventType | undefined,
+  ): void;
   typeAction: TActionTypes;
   indexField: number | null;
 }
@@ -32,7 +34,7 @@ export const ModalDataAutoGen: FC<IProps> = ({
   setSelectedEventType,
   selectedEventType,
 }) => {
-  const form = useForm<ArtemisDto>();
+  const form = useForm<IncomingMessageDto>();
   const [isNullableChecked, setNullableChecked] = useState<boolean>(true);
 
   const autoGenMessageFields = () => {
@@ -106,19 +108,19 @@ export const ModalDataAutoGen: FC<IProps> = ({
           <>
             <StyledModalContent>
               <Select
-                value={
-                  selectedEventType
-                    ? `${ComcMessageDtoEventType[selectedEventType]} (${selectedEventType})`
-                    : `${ComcMessageDtoEventType.PACKAGE_ACTIVATION} (PACKAGE_ACTIVATION)`
-                }
+                value={selectedEventType ?? ""}
                 onSelectedChange={(val) => {
-                  setSelectedEventType(val as ComcMessageDtoEventType);
+                  setSelectedEventType(val as ComcRequestContentDtoEventType);
                 }}
                 placeholder="Выберите event type"
               >
-                {Object.entries(ComcMessageDtoEventType).map(([key, val]) => (
-                  <Option key={key} value={key}>{`${val} (${key})`}</Option>
-                ))}
+                {Object.entries(ComcRequestContentDtoEventType).map(
+                  ([key, val]) => (
+                    <Option key={key} value={key}>
+                      {val}
+                    </Option>
+                  ),
+                )}
               </Select>
               <StyleCheckboxContainer>
                 <Row>
@@ -152,7 +154,11 @@ export const ModalDataAutoGen: FC<IProps> = ({
             >
               Отмена
             </Button>
-            <Button dimension="m" onClick={handleClick}>
+            <Button
+              disabled={!selectedEventType}
+              dimension="m"
+              onClick={handleClick}
+            >
               {typeAction === "message"
                 ? "Сгенерировать сообщение"
                 : "Заполнить все поля"}

@@ -20,6 +20,7 @@ export const chooseServerUrl = () => {
   }
 
   return "https://ms-comc-service-package-mock.comc-dev1.innodev.local";
+  // return "http://localhost:8090";
 };
 
 const AXIOS_INSTANCE = Axios.create({
