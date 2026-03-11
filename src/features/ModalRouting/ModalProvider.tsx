@@ -73,6 +73,8 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({
         isOpen={modalState.isOpen}
         style={{
           width: modalState.customWidth || "100%",
+          maxWidth: "95vw",
+          minWidth: "min(320px, 100%)",
         }}
         setClose={closeModal}
         title={modalState.title}

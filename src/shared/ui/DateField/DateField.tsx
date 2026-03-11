@@ -57,33 +57,59 @@ export const DateFieldUI = ({ ...props }: TProps) => {
 
         if (props?.withTime) {
           const currentDate = input.value;
-          let date;
-          let time;
+          let date = "";
+          let time = "";
 
           if (input.value) {
-            const normDate = normalizedDate(input.value, true);
-            [date, time] = normDate.split(" ");
+            const parsed = new Date(input.value);
+            if (!Number.isNaN(parsed.getTime())) {
+              const normDate = normalizedDate(input.value, true);
+              [date, time] = normDate.split(" ");
+            }
           }
 
-          const handleChangeTime = ({ currentTarget: { value } }) => {
+          const handleChangeTime = ({
+            currentTarget: { value },
+          }: React.ChangeEvent<HTMLInputElement>) => {
+            if (!value) {
+              input.onChange("");
+              return;
+            }
+            if (!currentDate) {
+              input.onChange("");
+              return;
+            }
             const [hours, minutes] = value.split(":");
             const newDate = new Date(currentDate);
-
-            newDate.setHours(hours);
-            newDate.setMinutes(minutes);
-
-            input.onChange(newDate);
+            if (Number.isNaN(newDate.getTime())) {
+              input.onChange("");
+              return;
+            }
+            newDate.setHours(Number(hours) || 0, Number(minutes) || 0);
+            input.onChange(newDate.toISOString());
           };
 
-          const handleChangeDate = ({ currentTarget: { value } }) => {
-            const newDate = new Date(currentDate);
-            const [day, month, year] = value.split(".");
-
-            newDate.setDate(day);
-            newDate.setMonth(month);
-            newDate.setFullYear(year);
-
-            input.onChange(newDate);
+          const handleChangeDate = ({
+            currentTarget: { value },
+          }: React.ChangeEvent<HTMLInputElement>) => {
+            if (!value) {
+              input.onChange("");
+              return;
+            }
+            const [day, month, year] = value.split(".").map(Number);
+            if (!day || !month || !year) {
+              input.onChange("");
+              return;
+            }
+            const newDate = currentDate
+              ? new Date(currentDate)
+              : new Date(year, month - 1, day);
+            if (Number.isNaN(newDate.getTime())) {
+              input.onChange("");
+              return;
+            }
+            newDate.setFullYear(year, month - 1, day);
+            input.onChange(newDate.toISOString());
           };
           return (
             <FieldAdmiral {...otherProps}>
