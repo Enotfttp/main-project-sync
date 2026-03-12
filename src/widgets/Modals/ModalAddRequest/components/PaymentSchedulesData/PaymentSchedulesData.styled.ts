@@ -15,6 +15,11 @@ export const StyledScheduleContainer = styled.div`
   display: grid;
   grid-template-columns: 90% 1fr;
   gap: 10px;
+  min-width: 0;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
 export const StyledScheduleContainerFields = styled.div`

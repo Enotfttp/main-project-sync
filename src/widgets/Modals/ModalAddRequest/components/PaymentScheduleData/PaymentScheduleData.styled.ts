@@ -15,6 +15,11 @@ export const StyledScheduleContainer = styled.div`
   display: grid;
   grid-template-columns: 90% 1fr;
   gap: 10px;
+  min-width: 0;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
 export const StyledScheduleContainerFields = styled.div`
@@ -22,6 +27,14 @@ export const StyledScheduleContainerFields = styled.div`
   grid-template-columns: 1fr 1fr 1fr auto;
   gap: 10px;
   align-items: end;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 540px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
 export const StyledScheduleContainerBtn = styled.div`
