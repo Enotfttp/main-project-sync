@@ -1,7 +1,7 @@
 
 #!/bin/bash
 
-SRC_PATH=/opt/app-root/src
+SRC_PATH=/opt/app/src
 for file_template in $(grep -rl '${[A-Z]*__' $SRC_PATH/* | sort -u)
 do
   for env_variable in $(env | grep '^[A-Z]*__')

@@ -5,18 +5,16 @@
  * OpenAPI spec version: v0
  */
 
-import type { 
+import type { IncomingMessageDto, TicketResponseDto } from "./types";
+import { axiosInstance } from "../../shared/api/axiosInstance";
+import type {
   DataTag,
   MutationFunction,
   QueryFunction,
   QueryKey,
   UseMutationOptions,
   UseQueryOptions,
- } from "@tanstack/react-query";
-
-import type { IncomingMessageDto, TicketResponseDto } from "./types";
-
-import { axiosInstance } from "../../shared/api/axiosInstance";
+} from "@tanstack/react-query";
 
 /**
  * @summary Вычитка ответа для ТиПП от сервиса КОМСОЮЛ Пакеты услуг

@@ -71,7 +71,6 @@ export const ModalAddRequest = ({ id }: IModalAddRequestParams) => {
           handleSubmit,
           form,
           submitError,
-          errors,
           values = {} as IncomingMessageDto,
           invalid,
           hasValidationErrors,

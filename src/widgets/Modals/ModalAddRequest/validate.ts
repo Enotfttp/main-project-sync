@@ -12,7 +12,6 @@ export const validate = (
   values: Partial<IncomingMessageDto>,
   selectedEventType: ComcRequestContentDtoEventType | undefined,
 ) => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const errors: Record<string, unknown> = {};
 
   // Валидация metadata
@@ -67,7 +66,6 @@ export const validate = (
   return errors;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const validateObject = (
   fieldConfig: Record<string, any>,
   value: Record<string, unknown> | undefined,
