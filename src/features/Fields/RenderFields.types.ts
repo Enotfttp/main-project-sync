@@ -43,6 +43,8 @@ export interface RenderField {
     | { min: number; max: number }
     | string[];
   includeField?: Record<string, Partial<RenderField>>;
+  /** Поле на всю ширину (например, дата/время) */
+  fullWidth?: boolean;
 }
 
 export type TValue =

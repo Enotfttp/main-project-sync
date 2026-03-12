@@ -12,6 +12,11 @@ export const StyledFieldsBlock = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+  align-items: start;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
 export const StyledTDropDown = styled(T).attrs<{ required: boolean }>({})<{
@@ -44,14 +49,24 @@ export const StyledMessageContainer = styled.div`
   padding: 15px;
   border: 1px solid ${colors["Neutral/Neutral 30"]};
   border-radius: 4px;
+  min-width: 0;
 `;
 
 export const StyledBlockBtnContainer = styled.div`
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+
   & > div {
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: flex-start;
   }
 `;

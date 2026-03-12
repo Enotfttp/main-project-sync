@@ -15,6 +15,7 @@ export const StyledContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 25px;
+  min-width: 0;
 `;
 
 export const StyledDataContainer = styled.div`
@@ -23,4 +24,5 @@ export const StyledDataContainer = styled.div`
   gap: 10px;
   background-color: ${colors["Neutral/Neutral 10"]};
   padding: 10px;
+  min-width: 0;
 `;
