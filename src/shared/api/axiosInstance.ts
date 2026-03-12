@@ -2,20 +2,20 @@ import Axios, { AxiosRequestConfig } from "axios";
 
 export const chooseServerUrl = () => {
   const currentPath = window.location.origin;
-
-  if (currentPath.includes(".dev1")) {
+  console.log("currentPath: ", currentPath);
+  if (currentPath.includes("dev1")) {
     return "https://ms-comc-service-package-mock.comc-dev1.innodev.local";
   }
-  if (currentPath.includes(".dev2")) {
+  if (currentPath.includes("dev2")) {
     return "https://ms-comc-service-package-mock.comc-dev2.innodev.local";
   }
-  if (currentPath.includes(".st1")) {
-    return "https://ms-comc-service-package-mock.comc-st1.innodev.local";
+  if (currentPath.includes("st01")) {
+    return "https://ms-comc-service-package-mock.comc-st01.innodev.local";
   }
-  if (currentPath.includes(".st2")) {
-    return "https://ms-comc-service-package-mock.comc-st2.innodev.local";
+  if (currentPath.includes("st02")) {
+    return "https://ms-comc-service-package-mock.comc-st02.innodev.local";
   }
-  if (currentPath.includes(".ift")) {
+  if (currentPath.includes("ift")) {
     return "https://ms-comc-service-package-mock.comc-ift.innodev.local";
   }
 
