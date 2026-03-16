@@ -29,6 +29,7 @@ export interface BankDetailsDto {
 export type ComcRequestContentDtoEventType =
   (typeof ComcRequestContentDtoEventType)[keyof typeof ComcRequestContentDtoEventType];
 
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const ComcRequestContentDtoEventType = {
   PACKAGE_ACTIVATION: "PACKAGE_ACTIVATION",
   OPTION_ACTIVATION: "OPTION_ACTIVATION",
@@ -256,6 +257,7 @@ export interface PaymentScheduleItemDto {
 export type PaymentSchedulesObjectProcessCode =
   (typeof PaymentSchedulesObjectProcessCode)[keyof typeof PaymentSchedulesObjectProcessCode];
 
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const PaymentSchedulesObjectProcessCode = {
   CANCEL: "CANCEL",
 } as const;
@@ -270,6 +272,7 @@ export interface PaymentSchedulesObject {
 export type ProcessDocDtoProcessCode =
   (typeof ProcessDocDtoProcessCode)[keyof typeof ProcessDocDtoProcessCode];
 
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const ProcessDocDtoProcessCode = {
   TOCART: "TOCART",
   DECLINE: "DECLINE",
@@ -288,7 +291,7 @@ export interface ProcessDocDto {
 
 export interface RequestMetadataDto {
   /** Универсальный идентификатор сообщения */
-  uuId?: string;
+  uuid: string;
   /** Дата и время создания сообщения */
   timestamp: string;
 }
@@ -328,9 +331,9 @@ export interface VatDto {
   amountNdsCur: number;
 }
 
-export type {
+export type { 
   GetReceiveMessagesRequestQueryResult,
   GetReceiveMessagesRequestQueryError,
   GetReceiveMessageRequestQueryResult,
   GetReceiveMessageRequestQueryError,
-} from "./api";
+ } from "./api";

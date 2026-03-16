@@ -1,12 +1,10 @@
 import { ButtonGroupWrapper, StyledArtemisPage } from "./ArtemisPage.styled";
 import { TableSection } from "./components";
 import { Button, T } from "@admiral-ds/react-ui";
-import { useFilter } from "@features/Filter/useFilter";
 import { useModalManager } from "@features/ModalRouting/useModalManager";
 import * as React from "react";
 
 const ArtemisPage = () => {
-  const { tableKey } = useFilter();
   const { openModal } = useModalManager();
 
   const openRequestModal = (id?: string | number) => {
@@ -46,7 +44,7 @@ const ArtemisPage = () => {
         {/*  Загрузить json*/}
         {/*</Button>*/}
       </ButtonGroupWrapper>
-      <TableSection tableKey={tableKey} openRequestModal={openRequestModal} />
+      <TableSection openRequestModal={openRequestModal} />
     </StyledArtemisPage>
   );
 };

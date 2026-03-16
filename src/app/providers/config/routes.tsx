@@ -2,7 +2,7 @@ import { routesPath } from "./routesPath";
 import { NotFoundPage } from "@app/providers/errorBoundary/NotFoundPage";
 import { RouterErrorBoundary } from "@app/providers/errorBoundary/RouterErrorBoundary";
 import { MainLayout } from "@layouts/index";
-import { ArtemisPage } from "@pages/index";
+import { ArtemisPage, DocumentsPage } from "@pages/index";
 import { Loader } from "@shared/ui";
 import React, { JSX, Suspense } from "react";
 import { Navigate, RouteObject } from "react-router-dom";
@@ -30,6 +30,10 @@ export const routes: RouteObject[] = [
       {
         path: routesPath.artemis.root,
         element: withSuspense(ArtemisPage),
+      },
+      {
+        path: routesPath.documents.root,
+        element: withSuspense(DocumentsPage),
       },
     ],
   },

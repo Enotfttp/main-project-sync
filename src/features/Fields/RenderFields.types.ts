@@ -35,6 +35,7 @@ export interface RenderField {
   max?: number;
   step?: number;
   required?: boolean;
+  readOnly?: boolean;
   defaultValue?:
     | string
     | number

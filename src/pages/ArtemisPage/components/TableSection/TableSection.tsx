@@ -2,6 +2,7 @@ import { columnList } from "./column";
 import { StyledBtnAction } from "./TableSection.styled";
 import { SystemDeleteOutline } from "@admiral-ds/icons";
 import { RowAction, TooltipHoc } from "@admiral-ds/react-ui";
+import { getGetReceiveMessagesRequestQueryKey } from "@entities/artemis-ticket-response-messages";
 import { useGetReceiveTippMessagesResponse } from "@entities/artemis-tipp-incoming-messages";
 import { useModalManager } from "@features/ModalRouting/useModalManager";
 import { TableSort } from "@shared/ui";
@@ -10,12 +11,11 @@ import * as React from "react";
 import { FC, useMemo } from "react";
 
 interface IProps {
-  tableKey: number;
   openRequestModal(id: string | number): void;
 }
 const TooltipRowAction = TooltipHoc(RowAction);
 
-export const TableSection: FC<IProps> = ({ tableKey, openRequestModal }) => {
+export const TableSection: FC<IProps> = ({ openRequestModal }) => {
   const { data: dataArtemis } = useGetReceiveTippMessagesResponse({
     query: {
       refetchInterval: 5000,
@@ -57,8 +57,7 @@ export const TableSection: FC<IProps> = ({ tableKey, openRequestModal }) => {
       showDividerForLastColumn
       showBorders
       showLastRowUnderline
-      key={tableKey}
-      queryKey="artemis-tipp"
+      queryKey={getGetReceiveMessagesRequestQueryKey()[0]}
       rowList={additionalHover(rowList) || []}
       onRowClick={handleRowClick}
       columnList={columnList}

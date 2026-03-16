@@ -1,9 +1,11 @@
 import { useModalContext } from "./ModalContext";
 import {
   IModalAddRequestConfig,
+  IModalDocumentConfig,
   IModalFileUploaderConfig,
   IModalRequestDeleteConfig,
   ModalAddRequest,
+  ModalDocument,
   ModalFileUploader,
   ModalRequestDelete,
 } from "@widgets/Modals";
@@ -14,6 +16,7 @@ interface ModalConfig {
   modalRequestType: IModalAddRequestConfig;
   modalRequestDelete: IModalRequestDeleteConfig;
   modalFileUploader: IModalFileUploaderConfig;
+  modalDocument: IModalDocumentConfig;
 }
 
 const modalConfig: ModalConfig = {
@@ -29,6 +32,11 @@ const modalConfig: ModalConfig = {
   },
   modalFileUploader: {
     component: ({ params }) => <ModalFileUploader {...params} />,
+    title: "",
+    customWidth: "50%",
+  },
+  modalDocument: {
+    component: ({ params }) => <ModalDocument {...params} />,
     title: "",
     customWidth: "50%",
   },
