@@ -1,5 +1,5 @@
-import type { InputHTMLAttributes } from "react";
 import type { FileInputDimension } from "@admiral-ds/react-ui";
+import type { InputHTMLAttributes } from "react";
 
 export interface FileInputUIProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value"> {

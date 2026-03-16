@@ -1,9 +1,6 @@
+import { createFileAttributes, filesAreEqual } from "./FileInputField.utils";
 import type { FileAttributeProps } from "@admiral-ds/react-ui";
 import { useCallback, useEffect, useState } from "react";
-import {
-  createFileAttributes,
-  filesAreEqual,
-} from "./FileInputField.utils";
 
 type UseFileListParams = {
   controlledFiles?: File[];
@@ -55,7 +52,9 @@ export const useFileList = ({
     setAttributesMap((prev) => {
       const next = new Map<File, FileAttributeProps>();
       controlledList.forEach((file) => {
-        const existing = [...prev.entries()].find(([f]) => filesAreEqual(f, file));
+        const existing = [...prev.entries()].find(([f]) =>
+          filesAreEqual(f, file),
+        );
         next.set(file, existing ? existing[1] : createFileAttributes(file));
       });
       prev.forEach((attrs, file) => {
@@ -92,7 +91,8 @@ export const useFileList = ({
         (f) => selected.findIndex((s) => filesAreEqual(s, f)) === -1,
       );
       fileList.forEach((f) => {
-        if (selected.some((s) => filesAreEqual(s, f))) revokeAndRemove(f, nextMap);
+        if (selected.some((s) => filesAreEqual(s, f)))
+          revokeAndRemove(f, nextMap);
       });
 
       let newList = [...kept, ...selected];

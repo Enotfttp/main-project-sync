@@ -288,7 +288,7 @@ export interface ProcessDocDto {
 
 export interface RequestMetadataDto {
   /** Универсальный идентификатор сообщения */
-  uuId?: string;
+  uuid: string;
   /** Дата и время создания сообщения */
   timestamp: string;
 }

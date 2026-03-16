@@ -8,7 +8,6 @@ export const StyledModalFileUploader = styled.div`
   gap: 20px;
 `;
 
-
 export const ButtonGroupWrapper = styled.div`
   display: flex;
   justify-content: flex-end;

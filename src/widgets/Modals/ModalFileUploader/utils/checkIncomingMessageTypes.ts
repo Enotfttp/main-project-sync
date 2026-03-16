@@ -14,11 +14,7 @@ const PAYMENT_SCHEDULES_PROCESS_CODES = new Set(
   Object.values(PaymentSchedulesObjectProcessCode) as string[],
 );
 
-function add(
-  errors: string[],
-  path: string,
-  message: string,
-) {
+function add(errors: string[], path: string, message: string) {
   errors.push(`${path}: ${message}`);
 }
 
@@ -52,11 +48,7 @@ function checkEnum(
   }
 }
 
-function checkMetadata(
-  obj: unknown,
-  path: string,
-  errors: string[],
-): void {
+function checkMetadata(obj: unknown, path: string, errors: string[]): void {
   if (obj === null || obj === undefined) return;
   if (typeof obj !== "object" || Array.isArray(obj)) {
     add(errors, path, "ожидается объект");
@@ -68,11 +60,7 @@ function checkMetadata(
   checkString(m.systemCode, `${path}.systemCode`, errors);
 }
 
-function checkBankDetails(
-  obj: unknown,
-  path: string,
-  errors: string[],
-): void {
+function checkBankDetails(obj: unknown, path: string, errors: string[]): void {
   if (obj === null || obj === undefined) return;
   if (typeof obj !== "object" || Array.isArray(obj)) {
     add(errors, path, "ожидается объект");
@@ -182,18 +170,29 @@ function checkComcMessage(
   checkString(msg.documentSourceGuid, `${path}.documentSourceGuid`, errors);
   checkString(msg.documentDateTime, `${path}.documentDateTime`, errors);
   checkEnum(msg.eventType, `${path}.eventType`, EVENT_TYPES, errors);
-  checkNumber(msg.packageSubscriptionId, `${path}.packageSubscriptionId`, errors);
+  checkNumber(
+    msg.packageSubscriptionId,
+    `${path}.packageSubscriptionId`,
+    errors,
+  );
   checkString(msg.packageEventDate, `${path}.packageEventDate`, errors);
   checkString(msg.accountNumber, `${path}.accountNumber`, errors);
 
-  if (msg.optionSubscriptionId !== undefined && msg.optionSubscriptionId !== null) {
-    checkNumber(msg.optionSubscriptionId, `${path}.optionSubscriptionId`, errors);
+  if (
+    msg.optionSubscriptionId !== undefined &&
+    msg.optionSubscriptionId !== null
+  ) {
+    checkNumber(
+      msg.optionSubscriptionId,
+      `${path}.optionSubscriptionId`,
+      errors,
+    );
   }
 
   if (msg.message !== undefined) {
     const m = msg.message as Record<string, unknown>;
     checkString(m.timestamp, `${path}.message.timestamp`, errors);
-    checkString(m.uuId, `${path}.message.uuId`, errors);
+    checkString(m.uuid, `${path}.message.uuid`, errors);
   }
 
   checkPayer(msg.payer, `${path}.payer`, errors);
@@ -208,7 +207,11 @@ function checkComcMessage(
 
   if (Array.isArray(msg.paymentSchedules)) {
     msg.paymentSchedules.forEach((item, i) =>
-      checkPaymentSchedulesObject(item, `${path}.paymentSchedules[${i}]`, errors),
+      checkPaymentSchedulesObject(
+        item,
+        `${path}.paymentSchedules[${i}]`,
+        errors,
+      ),
     );
   }
 
@@ -235,9 +238,17 @@ function checkComcMessage(
 
   if (msg.vatDocumentType !== undefined) {
     const vat = msg.vatDocumentType as Record<string, unknown>;
-    checkNumber(vat.amountFullNds, `${path}.vatDocumentType.amountFullNds`, errors);
+    checkNumber(
+      vat.amountFullNds,
+      `${path}.vatDocumentType.amountFullNds`,
+      errors,
+    );
     checkNumber(vat.vatRate, `${path}.vatDocumentType.vatRate`, errors);
-    checkNumber(vat.amountNdsCur, `${path}.vatDocumentType.amountNdsCur`, errors);
+    checkNumber(
+      vat.amountNdsCur,
+      `${path}.vatDocumentType.amountNdsCur`,
+      errors,
+    );
   }
 }
 
@@ -245,9 +256,7 @@ function checkComcMessage(
  * Проверяет типы полей объекта в соответствии с IncomingMessageDto.
  * Возвращает список строк "путь: сообщение" для полей с неверным типом.
  */
-export function checkIncomingMessageTypes(
-  value: unknown,
-): string[] {
+export function checkIncomingMessageTypes(value: unknown): string[] {
   const errors: string[] = [];
 
   if (value === null || value === undefined) {

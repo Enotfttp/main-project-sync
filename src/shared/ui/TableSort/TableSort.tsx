@@ -42,6 +42,12 @@ export const TableSort = ({ queryKey, ...props }: TableSortProps) => {
   const [cols, setCols] = React.useState([...props.columnList]);
   const [sortLevel, setSortLevel] = React.useState<number>(0);
 
+  const handleExpansionChange = (ids: Record<string, boolean>): void => {
+    const updRows = rows.map((row) => ({ ...row, expanded: ids[row.id] }));
+
+    setRows(updRows);
+  };
+
   const calcSortOrder = (columns: Array<Column>): Array<Column> => {
     const newCols = [...columns];
 
@@ -210,6 +216,7 @@ export const TableSort = ({ queryKey, ...props }: TableSortProps) => {
       <Table
         {...props}
         columnList={cols}
+        onRowExpansionChange={handleExpansionChange}
         rowList={rows}
         dimension="m"
         onSortChange={handleSort}

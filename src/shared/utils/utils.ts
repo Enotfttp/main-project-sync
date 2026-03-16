@@ -1,3 +1,5 @@
+import { TableRow } from "@admiral-ds/react-ui";
+
 export function uid(): string {
   return (performance.now().toString(36) + Math.random().toString(36)).replace(
     /\./g,
@@ -5,8 +7,13 @@ export function uid(): string {
   );
 }
 
-export function additionalHover<T>(arr?: T[]): T[] | [] {
-  return arr?.length ? arr.map((item) => ({ ...item, hover: true })) : [];
+export function additionalHover<T extends TableRow>(arr?: T[]): T[] | [] {
+  return arr?.length
+    ? arr.map((item) => ({
+        ...item,
+        hover: typeof item?.hover === "boolean" ? item.hover : true,
+      }))
+    : [];
 }
 
 export function addIdTableRowData<T, K extends keyof T>(

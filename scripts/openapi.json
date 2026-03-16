@@ -7,6 +7,7 @@
       "name": "artemis/ticket-response-messages",
       "description": "Получение ответа от нашего сервиса через Артемис"
     },
+    { "name": "document", "description": "Работа с сущностью document" },
     {
       "name": "artemis/tipp-incoming-messages",
       "description": "Отправка запросов в Artemis от имени ТиПП и получение ответов"
@@ -51,6 +52,61 @@
         "summary": "Очистка очереди ответов для ТиПП от сервиса КОМСОЮЛ Пакеты услуг",
         "operationId": "clearTippResponseQueue",
         "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/document/dates": {
+      "patch": {
+        "tags": ["document"],
+        "operationId": "resetDocumentDates",
+        "parameters": [
+          {
+            "name": "documentDates",
+            "in": "query",
+            "required": true,
+            "schema": { "$ref": "#/components/schemas/DocumentDatesDto" }
+          }
+        ],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/document": {
+      "get": {
+        "tags": ["document"],
+        "operationId": "getDocuments",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/DocumentListDto" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/document/{documentId}": {
+      "get": {
+        "tags": ["document"],
+        "operationId": "getDocument",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/DocumentFullInfoDto" }
+              }
+            }
+          }
+        }
       }
     },
     "/artemis/tipp-incoming-messages/{id}": {
@@ -599,7 +655,7 @@
       "RequestMetadataDto": {
         "type": "object",
         "properties": {
-          "uuId": {
+          "uuid": {
             "type": "string",
             "format": "uuid",
             "default": "##default",
@@ -612,7 +668,7 @@
             "description": "Дата и время создания сообщения"
           }
         },
-        "required": ["timestamp"]
+        "required": ["timestamp", "uuid"]
       },
       "UtilityDto": {
         "type": "object",
@@ -663,6 +719,239 @@
           }
         },
         "required": ["amountFullNds", "amountNdsCur", "vatRate"]
+      },
+      "DocumentDatesDto": {
+        "type": "object",
+        "properties": {
+          "documentId": { "type": "string", "format": "uuid" },
+          "documentDate": { "type": "string", "format": "date" },
+          "availableAt": { "type": "string", "format": "date-time" },
+          "paramsPkgQueueCompleteDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "DocumentItemDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "documentSourceGuid": { "type": "string", "format": "uuid" },
+          "payerAccountCode": { "type": "string" },
+          "priority": { "type": "integer", "format": "int32" },
+          "eventType": {
+            "type": "string",
+            "enum": [
+              "PACKAGE_ACTIVATION",
+              "OPTION_ACTIVATION",
+              "PACKAGE_PROLONGATION",
+              "OPTION_PROLONGATION",
+              "PACKAGE_CHANGE",
+              "PACKAGE_MIGRATION",
+              "OPTION_MIGRATION",
+              "PRE_OPTION_ACTIVATION",
+              "PRIORITY_CHANGE",
+              "SCHEDULE_UPDATE",
+              "DISABLE_PACKAGE",
+              "DISABLE_OPTION",
+              "CANCEL_FEE"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "CREATED",
+              "SENT",
+              "DELIVERED",
+              "VALIDATION_ERROR",
+              "ACCEPTED",
+              "REJECTED",
+              "COMPLETED",
+              "OUTDATED",
+              "ERROR"
+            ]
+          },
+          "orderStatus": {
+            "type": "string",
+            "enum": [
+              "CREATED",
+              "FORMED",
+              "FRM_ERR",
+              "SENT",
+              "ACCEPTED",
+              "REJECTED",
+              "KART",
+              "PROV",
+              "QUEUE",
+              "DELETED",
+              "OVRDUE_DEBT",
+              "INVOICE_CREATED",
+              "INVOICE_PAYED",
+              "INVOICE_DELETED"
+            ]
+          },
+          "docType": {
+            "type": "string",
+            "enum": [
+              "PT_COM",
+              "PT_COMNDS",
+              "UNIVERSALDOC",
+              "CREDITDOC",
+              "NULL_PAYMENT_DOC"
+            ]
+          },
+          "vkus": { "type": "string" },
+          "vkusPattern": { "type": "string" },
+          "nameTs": { "type": "string" },
+          "amountFullCur": { "type": "number" },
+          "amountCur": { "type": "number" },
+          "vatDocumentVatRate": { "type": "number" },
+          "vatDocumentAmountNdsCur": { "type": "number" },
+          "documentDate": { "type": "string", "format": "date" },
+          "processEndDate": { "type": "string", "format": "date" },
+          "processAccDate": { "type": "string", "format": "date" },
+          "executionDateTime": { "type": "string", "format": "date-time" },
+          "availableAt": { "type": "string", "format": "date-time" },
+          "paramsPkgQueueCompleteDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "DocumentListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/DocumentItemDto" }
+          }
+        }
+      },
+      "DocumentFullInfoDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "status": {
+            "type": "string",
+            "enum": [
+              "CREATED",
+              "SENT",
+              "DELIVERED",
+              "VALIDATION_ERROR",
+              "ACCEPTED",
+              "REJECTED",
+              "COMPLETED",
+              "OUTDATED",
+              "ERROR"
+            ]
+          },
+          "orderStatus": {
+            "type": "string",
+            "enum": [
+              "CREATED",
+              "FORMED",
+              "FRM_ERR",
+              "SENT",
+              "ACCEPTED",
+              "REJECTED",
+              "KART",
+              "PROV",
+              "QUEUE",
+              "DELETED",
+              "OVRDUE_DEBT",
+              "INVOICE_CREATED",
+              "INVOICE_PAYED",
+              "INVOICE_DELETED"
+            ]
+          },
+          "docType": {
+            "type": "string",
+            "enum": [
+              "PT_COM",
+              "PT_COMNDS",
+              "UNIVERSALDOC",
+              "CREDITDOC",
+              "NULL_PAYMENT_DOC"
+            ]
+          },
+          "eventType": {
+            "type": "string",
+            "enum": [
+              "PACKAGE_ACTIVATION",
+              "OPTION_ACTIVATION",
+              "PACKAGE_PROLONGATION",
+              "OPTION_PROLONGATION",
+              "PACKAGE_CHANGE",
+              "PACKAGE_MIGRATION",
+              "OPTION_MIGRATION",
+              "PRE_OPTION_ACTIVATION",
+              "PRIORITY_CHANGE",
+              "SCHEDULE_UPDATE",
+              "DISABLE_PACKAGE",
+              "DISABLE_OPTION",
+              "CANCEL_FEE"
+            ]
+          },
+          "vkus": { "type": "string" },
+          "payerInn": { "type": "string" },
+          "payerKpp": { "type": "string" },
+          "payerName": { "type": "string" },
+          "payerMdmCode": { "type": "string" },
+          "payerRecBankBic": { "type": "string" },
+          "payerRecBankName": { "type": "string" },
+          "payerRecBankCorrAccount": { "type": "string" },
+          "payerAccountId": { "type": "string" },
+          "payerAccountCode": { "type": "string" },
+          "payerAccountBranchCode": { "type": "string" },
+          "payerAccountDepartmentCode": { "type": "string" },
+          "codeTs": { "type": "string" },
+          "nameTs": { "type": "string" },
+          "purpose": { "type": "string" },
+          "vkusPattern": { "type": "string" },
+          "amountFullCur": { "type": "number" },
+          "amountCur": { "type": "number" },
+          "currencyTariff": { "type": "string" },
+          "vatDocumentVatRate": { "type": "number" },
+          "vatDocumentAmountNdsCur": { "type": "number" },
+          "processDocProcessCode": {
+            "type": "string",
+            "enum": [
+              "PKG_PAY_ADVANCE",
+              "PKG_INCOME",
+              "PKG_SETTLEMENT",
+              "PKG_REFUND_ADVANCE",
+              "PKG_PAY_CHANGE",
+              "PKG_INCOME_NDS",
+              "ACCRUE",
+              "PKG_SETTLE"
+            ]
+          },
+          "paramsIterimAccountCode": { "type": "string" },
+          "paramsIterimAccountId": { "type": "string" },
+          "paramsPkgQueueCompleteDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paramsProductInstanceId": { "type": "string" },
+          "bankInn": { "type": "string" },
+          "bankKpp": { "type": "string" },
+          "bankPayerName": { "type": "string" },
+          "bankMdmCode": { "type": "string" },
+          "bankBic": { "type": "string" },
+          "bankName": { "type": "string" },
+          "bankCorrAccount": { "type": "string" },
+          "bankBranchCode": { "type": "string" },
+          "documentDate": { "type": "string", "format": "date" },
+          "documentLabel": { "type": "string" },
+          "priority": { "type": "integer", "format": "int32" },
+          "processEndDate": { "type": "string", "format": "date" },
+          "processAccDate": { "type": "string", "format": "date" },
+          "executionDateTime": { "type": "string", "format": "date-time" },
+          "attemptsCount": { "type": "integer", "format": "int32" },
+          "availableAt": { "type": "string", "format": "date-time" },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
       },
       "TicketResponseDto": {
         "type": "object",
