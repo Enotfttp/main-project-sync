@@ -15,7 +15,7 @@ export const EMPTY_COMC_MESSAGE: {
   },
   comcMessages: {
     message: {
-      uuid: "",
+      uuId: "",
       timestamp: "",
     },
     documentSourceGuid: "",

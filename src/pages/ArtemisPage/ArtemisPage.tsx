@@ -19,6 +19,10 @@ const ArtemisPage = () => {
     openModal("modalRequestDelete", {});
   };
 
+  // const openFileUploaderModal = () => {
+  //   openModal("modalFileUploader", { title: "Загрузите файлы" });
+  // };
+
   return (
     <StyledArtemisPage>
       <T font="Header/H1">Артемис</T>
@@ -33,6 +37,14 @@ const ArtemisPage = () => {
         >
           Удалить все запросы
         </Button>
+        {/*TODO закоментировал на время*/}
+        {/*<Button*/}
+        {/*  dimension="m"*/}
+        {/*  appearance="ghost"*/}
+        {/*  onClick={openFileUploaderModal}*/}
+        {/*>*/}
+        {/*  Загрузить json*/}
+        {/*</Button>*/}
       </ButtonGroupWrapper>
       <TableSection tableKey={tableKey} openRequestModal={openRequestModal} />
     </StyledArtemisPage>

@@ -1,8 +1,10 @@
 import { useModalContext } from "./ModalContext";
 import {
   IModalAddRequestConfig,
+  IModalFileUploaderConfig,
   IModalRequestDeleteConfig,
   ModalAddRequest,
+  ModalFileUploader,
   ModalRequestDelete,
 } from "@widgets/Modals";
 import { useEffect } from "react";
@@ -11,18 +13,24 @@ import { useLocation } from "react-router-dom";
 interface ModalConfig {
   modalRequestType: IModalAddRequestConfig;
   modalRequestDelete: IModalRequestDeleteConfig;
+  modalFileUploader: IModalFileUploaderConfig;
 }
 
 const modalConfig: ModalConfig = {
   modalRequestType: {
     component: ({ params }) => <ModalAddRequest {...params} />,
-    title: "Новый запрос  ",
+    title: "Новый запрос",
     customWidth: "70%",
   },
   modalRequestDelete: {
     component: ({ params }) => <ModalRequestDelete {...params} />,
     title: "",
     customWidth: "20%",
+  },
+  modalFileUploader: {
+    component: ({ params }) => <ModalFileUploader {...params} />,
+    title: "",
+    customWidth: "50%",
   },
 };
 
