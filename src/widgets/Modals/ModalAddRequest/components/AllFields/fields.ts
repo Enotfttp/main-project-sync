@@ -33,13 +33,13 @@ export const comcMessageFields = (
       title: "Message",
       required: true,
       includeField: {
-        uuid: {
+        uuId: {
           required: true,
           dimension: "m",
           type: "text",
-          name: `${name}.message.uuid`,
-          id: `${name}.message.uuid`,
-          label: "Универсальный идентификатор сообщения (uuid)",
+          name: `${name}.message.uuId`,
+          id: `${name}.message.uuId`,
+          label: "Универсальный идентификатор сообщения (uuId)",
         },
         timestamp: {
           required: true,

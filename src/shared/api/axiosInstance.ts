@@ -2,7 +2,7 @@ import Axios, { AxiosRequestConfig } from "axios";
 
 export const chooseServerUrl = () => {
   const currentPath = window.location.origin;
-
+  console.log("currentPath: ", currentPath);
   if (currentPath.includes("dev1")) {
     return "https://ms-comc-service-package-mock.comc-dev1.innodev.local";
   }

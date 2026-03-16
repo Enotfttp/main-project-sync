@@ -9,3 +9,5 @@ export { SelectFieldUI } from "./SelectField/SelectField";
 export { CheckboxFieldUI } from "./CheckboxField/CheckboxField";
 export { RangeWithInput } from "./RangeWithInput/RangeWithInput";
 export { Notification } from "./Notification/Notification";
+export { FileInput } from "./FileInput/FileInput";
+export { FileInputFieldUI } from "./FileInputField/FileInputField";

@@ -5,16 +5,14 @@
  * OpenAPI spec version: v0
  */
 
-import type { 
+import type { IncomingMessageDto } from "./types";
+import { axiosInstance } from "../../shared/api/axiosInstance";
+import type {
   DataTag,
   QueryFunction,
   QueryKey,
   UseQueryOptions,
- } from "@tanstack/react-query";
-
-import type { IncomingMessageDto } from "./types";
-
-import { axiosInstance } from "../../shared/api/axiosInstance";
+} from "@tanstack/react-query";
 
 /**
  * @summary Получение всех запросов, отправленных раннее

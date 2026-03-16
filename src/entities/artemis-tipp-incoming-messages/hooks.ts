@@ -5,24 +5,7 @@
  * OpenAPI spec version: v0
  */
 
-import { useMutation, useQuery } from "@tanstack/react-query";
-
-import type { 
-  DataTag,
-  DefinedInitialDataOptions,
-  DefinedUseQueryResult,
-  QueryClient,
-  QueryKey,
-  UndefinedInitialDataOptions,
-  UseMutationOptions,
-  UseMutationResult,
-  UseQueryOptions,
-  UseQueryResult,
- } from "@tanstack/react-query";
-
-import type { IncomingMessageDto } from "./types";
-
-import { 
+import {
   GetReceiveTippMessagesResponse,
   getGetReceiveTippMessagesResponseQueryOptions,
   PostTippRequest,
@@ -33,7 +16,21 @@ import {
   getGetReceiveTippMessageResponseQueryOptions,
   DeleteClearTippResponse,
   getDeleteClearTippResponseMutationOptions,
- } from "./api";
+} from "./api";
+import type { IncomingMessageDto } from "./types";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import type {
+  DataTag,
+  DefinedInitialDataOptions,
+  DefinedUseQueryResult,
+  QueryClient,
+  QueryKey,
+  UndefinedInitialDataOptions,
+  UseMutationOptions,
+  UseMutationResult,
+  UseQueryOptions,
+  UseQueryResult,
+} from "@tanstack/react-query";
 
 export function useGetReceiveTippMessagesResponse<
   TData = Awaited<ReturnType<typeof GetReceiveTippMessagesResponse>>,

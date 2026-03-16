@@ -79,7 +79,7 @@ export const generateMock = (
 
   const baseMessage: ComcRequestContentDto = {
     message: {
-      uuid: faker.string.uuid(),
+      uuId: faker.string.uuid(),
       timestamp: new Date().toISOString(),
     },
     documentSourceGuid: faker.string.uuid(),
