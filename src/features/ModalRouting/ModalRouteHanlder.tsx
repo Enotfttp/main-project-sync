@@ -37,7 +37,7 @@ const modalConfig: ModalConfig = {
   },
   modalDocument: {
     component: ({ params }) => <ModalDocument {...params} />,
-    title: "",
+    title: "Документ",
     customWidth: "50%",
   },
 };

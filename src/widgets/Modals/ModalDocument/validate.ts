@@ -68,6 +68,7 @@ const NUMBER_FIELDS: (keyof DocumentFullInfoDto)[] = [
   "attemptsCount",
 ];
 
+// TODO использовать, если понадобиться
 export const validate = (
   values: DocumentFormValues | undefined,
 ): DocumentFormErrors | undefined => {

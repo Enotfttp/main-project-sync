@@ -4,26 +4,46 @@ export const columnList: Column[] = [
   {
     name: "docmentSourceGuid",
     title: "docmentSourceGuid",
-    width: "25%",
+    width: "11.07%",
   },
   {
     name: "payerAccountCode",
-    title: "payerAccountCode",
-    width: "25%",
+    title: "Код счёта плательщика (payerAccountCode)",
+    width: "11.07%",
   },
   {
     name: "priority",
-    title: "priority",
-    width: "25%",
+    title: "Приоритет (priority)",
+    width: "11.07%",
   },
   {
     name: "eventType",
-    title: "eventType",
-    width: "25%",
+    title: "Тип события (eventType)",
+    width: "11.07%",
   },
   {
     name: "status",
-    title: "status",
-    width: "25%",
+    title: "Статус (status)",
+    width: "11.07%",
+  },
+  {
+    name: "orderStatus",
+    title: "Статус заказа (orderStatus)",
+    width: "11.07%",
+  },
+  {
+    name: "docType",
+    title: "Тип документа (docType)",
+    width: "11.07%",
+  },
+  {
+    name: "vkus",
+    title: "ВКУС (vkus)",
+    width: "11.07%",
+  },
+  {
+    name: "vkusPattern",
+    title: "Шаблон ВКУС (vkusPattern)",
+    width: "11.07%",
   },
 ];

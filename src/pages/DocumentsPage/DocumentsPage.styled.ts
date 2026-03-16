@@ -5,9 +5,3 @@ export const StyledDocumentsPage = styled.div`
   flex-direction: column;
   gap: 30px;
 `;
-
-export const ButtonGroupWrapper = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  gap: 20px !important;
-`;

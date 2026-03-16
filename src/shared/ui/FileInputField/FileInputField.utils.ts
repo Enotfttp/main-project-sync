@@ -22,6 +22,8 @@ export const createFileAttributes = (
     fileSize: file.size,
     status: "Uploaded",
     previewImageURL: imageURL,
-    onPreviewIconClick: imageURL ? () => window.open(imageURL, "_blank") : undefined,
+    onPreviewIconClick: imageURL
+      ? () => window.open(imageURL, "_blank")
+      : undefined,
   };
 };

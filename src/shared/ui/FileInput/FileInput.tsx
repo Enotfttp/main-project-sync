@@ -1,3 +1,5 @@
+import type { FileInputUIProps } from "./FileInput.types";
+import { useFileList } from "../FileInputField/useFileList";
 import {
   FileInput as AdmiralFileInput,
   FileItem,
@@ -5,8 +7,6 @@ import {
   halfWidthPositionMixin,
 } from "@admiral-ds/react-ui";
 import React, { useRef } from "react";
-import type { FileInputUIProps } from "./FileInput.types";
-import { useFileList } from "../FileInputField/useFileList";
 
 export const FileInput = ({
   dimension = "xl",
@@ -22,13 +22,19 @@ export const FileInput = ({
   ...restProps
 }: FileInputUIProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
-  const { fileList, attributesMap, status, extraText, removeFile, handleChange } =
-    useFileList({
-      controlledFiles,
-      maxFiles,
-      maxFilesErrorText,
-      onFilesChange,
-    });
+  const {
+    fileList,
+    attributesMap,
+    status,
+    extraText,
+    removeFile,
+    handleChange,
+  } = useFileList({
+    controlledFiles,
+    maxFiles,
+    maxFilesErrorText,
+    onFilesChange,
+  });
 
   const filesLayoutCssMixin =
     dimension === "xl" ? halfWidthPositionMixin : fullWidthPositionMixin;

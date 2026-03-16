@@ -15,7 +15,6 @@ export interface DocumentDatesDto {
 export type DocumentItemDtoEventType =
   (typeof DocumentItemDtoEventType)[keyof typeof DocumentItemDtoEventType];
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const DocumentItemDtoEventType = {
   PACKAGE_ACTIVATION: "PACKAGE_ACTIVATION",
   OPTION_ACTIVATION: "OPTION_ACTIVATION",
@@ -35,7 +34,6 @@ export const DocumentItemDtoEventType = {
 export type DocumentItemDtoStatus =
   (typeof DocumentItemDtoStatus)[keyof typeof DocumentItemDtoStatus];
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const DocumentItemDtoStatus = {
   CREATED: "CREATED",
   SENT: "SENT",
@@ -51,7 +49,6 @@ export const DocumentItemDtoStatus = {
 export type DocumentItemDtoOrderStatus =
   (typeof DocumentItemDtoOrderStatus)[keyof typeof DocumentItemDtoOrderStatus];
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const DocumentItemDtoOrderStatus = {
   CREATED: "CREATED",
   FORMED: "FORMED",
@@ -72,7 +69,6 @@ export const DocumentItemDtoOrderStatus = {
 export type DocumentItemDtoDocType =
   (typeof DocumentItemDtoDocType)[keyof typeof DocumentItemDtoDocType];
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const DocumentItemDtoDocType = {
   PT_COM: "PT_COM",
   PT_COMNDS: "PT_COMNDS",
@@ -112,7 +108,6 @@ export interface DocumentListDto {
 export type DocumentFullInfoDtoStatus =
   (typeof DocumentFullInfoDtoStatus)[keyof typeof DocumentFullInfoDtoStatus];
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const DocumentFullInfoDtoStatus = {
   CREATED: "CREATED",
   SENT: "SENT",
@@ -128,7 +123,6 @@ export const DocumentFullInfoDtoStatus = {
 export type DocumentFullInfoDtoOrderStatus =
   (typeof DocumentFullInfoDtoOrderStatus)[keyof typeof DocumentFullInfoDtoOrderStatus];
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const DocumentFullInfoDtoOrderStatus = {
   CREATED: "CREATED",
   FORMED: "FORMED",
@@ -149,7 +143,6 @@ export const DocumentFullInfoDtoOrderStatus = {
 export type DocumentFullInfoDtoDocType =
   (typeof DocumentFullInfoDtoDocType)[keyof typeof DocumentFullInfoDtoDocType];
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const DocumentFullInfoDtoDocType = {
   PT_COM: "PT_COM",
   PT_COMNDS: "PT_COMNDS",
@@ -161,7 +154,6 @@ export const DocumentFullInfoDtoDocType = {
 export type DocumentFullInfoDtoEventType =
   (typeof DocumentFullInfoDtoEventType)[keyof typeof DocumentFullInfoDtoEventType];
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const DocumentFullInfoDtoEventType = {
   PACKAGE_ACTIVATION: "PACKAGE_ACTIVATION",
   OPTION_ACTIVATION: "OPTION_ACTIVATION",
@@ -181,7 +173,6 @@ export const DocumentFullInfoDtoEventType = {
 export type DocumentFullInfoDtoProcessDocProcessCode =
   (typeof DocumentFullInfoDtoProcessDocProcessCode)[keyof typeof DocumentFullInfoDtoProcessDocProcessCode];
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const DocumentFullInfoDtoProcessDocProcessCode = {
   PKG_PAY_ADVANCE: "PKG_PAY_ADVANCE",
   PKG_INCOME: "PKG_INCOME",
@@ -249,11 +240,11 @@ export type PatchResetDocumentDatesParams = {
   documentDates: DocumentDatesDto;
 };
 
-export type { 
+export type {
   PatchResetDocumentDatesMutationResult,
   PatchResetDocumentDatesMutationError,
   GetDocumentsQueryResult,
   GetDocumentsQueryError,
   GetDocumentQueryResult,
   GetDocumentQueryError,
- } from "./api";
+} from "./api";

@@ -5,22 +5,20 @@
  * OpenAPI spec version: v0
  */
 
-import type { 
+import type {
+  DocumentFullInfoDto,
+  DocumentListDto,
+  PatchResetDocumentDatesParams,
+} from "./types";
+import { axiosInstance } from "../../shared/api/axiosInstance";
+import type {
   DataTag,
   MutationFunction,
   QueryFunction,
   QueryKey,
   UseMutationOptions,
   UseQueryOptions,
- } from "@tanstack/react-query";
-
-import type { 
-  DocumentFullInfoDto,
-  DocumentListDto,
-  PatchResetDocumentDatesParams,
- } from "./types";
-
-import { axiosInstance } from "../../shared/api/axiosInstance";
+} from "@tanstack/react-query";
 
 export const PatchResetDocumentDates = (
   params: PatchResetDocumentDatesParams,

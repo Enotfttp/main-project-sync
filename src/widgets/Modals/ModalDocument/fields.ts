@@ -236,9 +236,9 @@ export const getDocumentFullInfoFields = (): RenderField[] => [
   {
     id: `paramsPkgQueueCompleteDate`,
     name: `paramsPkgQueueCompleteDate`,
-    type: "text",
+    type: "date",
     label: "Дата завершения очереди (paramsPkgQueueCompleteDate)",
-    readOnly: true,
+    withTime: true,
   },
   {
     id: `paramsProductInstanceId`,
@@ -308,9 +308,7 @@ export const getDocumentFullInfoFields = (): RenderField[] => [
     name: `documentDate`,
     type: "date",
     label: "Дата документа (documentDate)",
-    withTime: true,
     fullWidth: true,
-    readOnly: true,
   },
   {
     id: `documentLabel`,
@@ -331,7 +329,6 @@ export const getDocumentFullInfoFields = (): RenderField[] => [
     name: `processEndDate`,
     type: "date",
     label: "Дата окончания процесса (processEndDate)",
-    withTime: true,
     fullWidth: true,
     readOnly: true,
   },
@@ -340,7 +337,6 @@ export const getDocumentFullInfoFields = (): RenderField[] => [
     name: `processAccDate`,
     type: "date",
     label: "Дата учёта процесса (processAccDate)",
-    withTime: true,
     fullWidth: true,
     readOnly: true,
   },
@@ -367,7 +363,6 @@ export const getDocumentFullInfoFields = (): RenderField[] => [
     label: "Доступно с (availableAt)",
     withTime: true,
     fullWidth: true,
-    readOnly: true,
   },
   {
     id: `createdAt`,

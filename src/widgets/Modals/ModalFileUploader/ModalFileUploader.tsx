@@ -1,16 +1,18 @@
-import { Button } from "@admiral-ds/react-ui";
-import { FileInput } from "@shared/ui";
-import { IModalFileUploaderParams } from "./ModalFileUploader.types";
-import { ButtonGroupWrapper, StyledModalFileUploader } from "./ModalFileUploader.styled";
 import { JsonEditor } from "./components/JsonEditor";
+import {
+  ButtonGroupWrapper,
+  StyledModalFileUploader,
+} from "./ModalFileUploader.styled";
 import {
   flattenValidationErrors,
   validateJsonIncomingMessage,
 } from "./utils/validateJsonIncomingMessage";
-import { useMemo, useState } from "react";
-import { usePostTippRequest } from "@entities/artemis-tipp-incoming-messages";
-import { useQueryClient } from "@tanstack/react-query";
+import { Button } from "@admiral-ds/react-ui";
 import { getGetReceiveMessagesRequestQueryKey } from "@entities/artemis-ticket-response-messages";
+import { usePostTippRequest } from "@entities/artemis-tipp-incoming-messages";
+import { FileInput } from "@shared/ui";
+import { useQueryClient } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
 
 const INITIAL_JSON = JSON.stringify(
   {
@@ -29,7 +31,7 @@ const readFileAsText = (file: File): Promise<string> =>
     reader.readAsText(file);
   });
 
-export const ModalFileUploader = ({}: IModalFileUploaderParams) => {
+export const ModalFileUploader = () => {
   const queryClient = useQueryClient();
 
   const [jsonText, setJsonText] = useState(INITIAL_JSON);
@@ -44,7 +46,6 @@ export const ModalFileUploader = ({}: IModalFileUploaderParams) => {
         }),
     },
   });
-
 
   const { editorParseError, editorValidationErrors } = useMemo(() => {
     const result = validateJsonIncomingMessage(jsonText);
@@ -80,14 +81,8 @@ export const ModalFileUploader = ({}: IModalFileUploaderParams) => {
     }
   };
 
-
   const handleSubmit = () => {
     mutateAsync({ data: JSON.parse(jsonText) });
-  };
-
-  const handleBackToUpload = () => {
-    setShowEditor(false);
-    setParseError(undefined);
   };
 
   return (
@@ -116,12 +111,16 @@ export const ModalFileUploader = ({}: IModalFileUploaderParams) => {
             error={editorParseError}
             validationErrors={editorValidationErrors}
           />
-        
+
           <ButtonGroupWrapper dimension="m">
-        <Button dimension="m" onClick={handleSubmit} disabled={editorValidationErrors.length > 0} >
-            Отправить запрос
-          </Button>
-        </ButtonGroupWrapper>
+            <Button
+              dimension="m"
+              onClick={handleSubmit}
+              disabled={editorValidationErrors.length > 0}
+            >
+              Отправить запрос
+            </Button>
+          </ButtonGroupWrapper>
         </>
       )}
     </StyledModalFileUploader>

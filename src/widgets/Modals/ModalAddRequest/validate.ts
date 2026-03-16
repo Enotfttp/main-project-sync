@@ -67,6 +67,7 @@ export const validate = (
 };
 
 const validateObject = (
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   fieldConfig: Record<string, any>,
   value: Record<string, unknown> | undefined,
   selectedEventType?: ComcRequestContentDtoEventType,

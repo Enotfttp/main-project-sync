@@ -1,46 +1,25 @@
 import { getDocumentFullInfoFields } from "./fields";
 import { StyledBtnBlock, StyledFieldsBlock } from "./ModalDocument.styled";
 import { IModalDocumentParams } from "./ModalDocument.types";
-import { validate } from "./validate";
-import { Button } from "@admiral-ds/react-ui";
+import { Button, Tooltip } from "@admiral-ds/react-ui";
 import {
   type DocumentFullInfoDto,
   getGetDocumentsQueryKey,
   useGetDocument,
   usePatchResetDocumentDates,
 } from "@entities/document";
-import { renderField } from "@features/Fields/RenderFields.tsx";
+import { renderField } from "@features/Fields/RenderFields";
 import { useModalManager } from "@features/ModalRouting/useModalManager";
 import { useQueryClient } from "@tanstack/react-query";
+import type { FormApi } from "final-form";
 import arrayMutators from "final-form-arrays";
 import React from "react";
 import { Form } from "react-final-form";
 
-const test = {
-  id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  documentSourceGuid: "b2c3d4e5-f6a7-8901-bcde-f12345678901",
-  payerAccountCode: "40702810000000001234",
-  priority: 100,
-  eventType: "PACKAGE_ACTIVATION",
-  status: "DELIVERED",
-  orderStatus: "ACCEPTED",
-  docType: "PT_COM",
-  vkus: "VKUS001",
-  vkusPattern: "PT_*",
-  nameTs: "Пакет комиссий Базовый",
-  amountFullCur: 15000.5,
-  amountCur: 15000.5,
-  vatDocumentVatRate: 20,
-  vatDocumentAmountNdsCur: 2500.08,
-  documentDate: "2025-03-01",
-  processEndDate: "2025-12-31",
-  processAccDate: "2025-03-15",
-  executionDateTime: "2025-03-10T14:30:00.000Z",
-  availableAt: "2025-03-10T12:00:00.000Z",
-  paramsPkgQueueCompleteDate: "2025-03-10T13:00:00.000Z",
-};
-
 export const ModalDocument = ({ id }: IModalDocumentParams) => {
+  const btnRef = React.useRef<HTMLButtonElement>(null);
+  const [visible, setVisible] = React.useState(false);
+
   const queryClient = useQueryClient();
   const { closeModal } = useModalManager();
 
@@ -55,9 +34,35 @@ export const ModalDocument = ({ id }: IModalDocumentParams) => {
   });
 
   const onSubmit = (values: DocumentFullInfoDto) => {
-    mutateAsync({ params: values }).finally(() => {
+    mutateAsync({
+      params: {
+        documentDates: {
+          documentId: id,
+          documentDate: values.documentDate,
+          availableAt: values.availableAt,
+          paramsPkgQueueCompleteDate: values.paramsPkgQueueCompleteDate,
+        },
+      },
+    }).finally(() => {
       closeModal();
     });
+  };
+
+  const handleSetTime = (form: FormApi<DocumentFullInfoDto>) => {
+    const currentDate = new Date();
+
+    form.change(
+      "documentDate",
+      currentDate
+        .toLocaleDateString("ru-RU", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        })
+        .replace(/\./g, "-"),
+    );
+    form.change("availableAt", currentDate.toISOString());
+    form.change("paramsPkgQueueCompleteDate", currentDate.toISOString());
   };
 
   return (
@@ -65,15 +70,8 @@ export const ModalDocument = ({ id }: IModalDocumentParams) => {
       initialValues={dataDocument}
       onSubmit={onSubmit}
       mutators={{ ...arrayMutators }}
-      validate={validate}
     >
-      {({
-        handleSubmit,
-        values = {},
-        invalid,
-        hasValidationErrors,
-        submitting,
-      }) => {
+      {({ handleSubmit, form }) => {
         return (
           <form onSubmit={handleSubmit}>
             <StyledFieldsBlock>
@@ -85,14 +83,26 @@ export const ModalDocument = ({ id }: IModalDocumentParams) => {
               <Button
                 dimension="s"
                 type="submit"
-                appearance="primary"
-                disabled={
-                  invalid ||
-                  hasValidationErrors ||
-                  submitting ||
-                  !Object.keys(values).length
-                }
+                appearance="secondary"
+                ref={btnRef}
+                onMouseLeave={() => setVisible(false)}
+                onMouseMove={() => setVisible(true)}
+                onClick={() => handleSetTime(form)}
               >
+                Поставить текущие даты
+              </Button>
+              {visible && (
+                <Tooltip
+                  dimension="m"
+                  targetElement={btnRef.current}
+                  renderContent={() =>
+                    `Ставить текущую дату на поля documentDate, availableAt, paramsPkgQueueCompleteDate`
+                  }
+                  style={{ minWidth: "200px", maxWidth: "300px" }}
+                  tooltipPosition="top"
+                />
+              )}
+              <Button dimension="s" type="submit" appearance="primary">
                 Отправить
               </Button>
             </StyledBtnBlock>

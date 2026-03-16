@@ -1,15 +1,14 @@
+import { compactStyles } from "./FileInputField.styled";
+import type { FileInputFieldUIProps } from "./FileInputField.types";
+import { useFileList } from "./useFileList";
 import {
   FileInputField,
   FileItem,
   fullWidthPositionMixin,
   halfWidthPositionMixin,
 } from "@admiral-ds/react-ui";
-import type { FileInputFieldProps } from "@admiral-ds/react-ui";
 import React, { useRef } from "react";
 import { Field } from "react-final-form";
-import type { FileInputFieldUIProps } from "./FileInputField.types";
-import { compactStyles } from "./FileInputField.styled";
-import { useFileList } from "./useFileList";
 
 const LABEL_CSS = {
   label: compactStyles,

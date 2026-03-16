@@ -1,9 +1,9 @@
+import { checkIncomingMessageTypes } from "./checkIncomingMessageTypes";
 import {
   ComcRequestContentDtoEventType,
   IncomingMessageDto,
 } from "@entities/artemis-tipp-incoming-messages";
 import { validate } from "@widgets/Modals/ModalAddRequest/validate";
-import { checkIncomingMessageTypes } from "./checkIncomingMessageTypes";
 
 export type ValidateJsonResult =
   | { success: true; data: IncomingMessageDto }
@@ -26,7 +26,8 @@ export const validateJsonIncomingMessage = (
   } catch (e) {
     return {
       success: false,
-      parseError: e instanceof SyntaxError ? "Невалидный JSON" : "Ошибка парсинга",
+      parseError:
+        e instanceof SyntaxError ? "Невалидный JSON" : "Ошибка парсинга",
     };
   }
 
@@ -36,8 +37,9 @@ export const validateJsonIncomingMessage = (
 
   const typeErrors = checkIncomingMessageTypes(parsed);
   const values = parsed as Partial<IncomingMessageDto>;
-  const selectedEventType =
-    values.comcMessages?.[0]?.eventType as ComcRequestContentDtoEventType | undefined;
+  const selectedEventType = values.comcMessages?.[0]?.eventType as
+    | ComcRequestContentDtoEventType
+    | undefined;
 
   const validationErrors = validate(values, selectedEventType);
   const hasValidationErrors = Object.keys(validationErrors).length > 0;

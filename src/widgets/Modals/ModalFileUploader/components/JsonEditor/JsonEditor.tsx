@@ -1,11 +1,11 @@
-import { T } from "@admiral-ds/react-ui";
-import React from "react";
 import {
   JsonEditorWrapper,
   JsonTextarea,
   ErrorBlock,
   ErrorList,
 } from "./JsonEditor.styled";
+import { T } from "@admiral-ds/react-ui";
+import React from "react";
 
 interface JsonEditorProps {
   value: string;
