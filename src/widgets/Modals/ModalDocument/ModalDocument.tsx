@@ -10,6 +10,7 @@ import {
 } from "@entities/document";
 import { renderField } from "@features/Fields/RenderFields";
 import { useModalManager } from "@features/ModalRouting/useModalManager";
+import { toLocalISOString } from "@shared/utils/utils.ts";
 import { useQueryClient } from "@tanstack/react-query";
 import type { FormApi } from "final-form";
 import arrayMutators from "final-form-arrays";
@@ -65,8 +66,8 @@ export const ModalDocument = ({ id }: IModalDocumentParams) => {
         year: "numeric",
       }),
     );
-    form.change("availableAt", currentDate.toISOString());
-    form.change("paramsPkgQueueCompleteDate", currentDate.toISOString());
+    form.change("availableAt", toLocalISOString(currentDate));
+    form.change("paramsPkgQueueCompleteDate", toLocalISOString(currentDate));
   };
 
   return (
