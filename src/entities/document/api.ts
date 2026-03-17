@@ -6,9 +6,9 @@
  */
 
 import type {
+  DocumentDatesDto,
   DocumentFullInfoDto,
   DocumentListDto,
-  PatchResetDocumentDatesParams,
 } from "./types";
 import { axiosInstance } from "../../shared/api/axiosInstance";
 import type {
@@ -20,13 +20,12 @@ import type {
   UseQueryOptions,
 } from "@tanstack/react-query";
 
-export const PatchResetDocumentDates = (
-  params: PatchResetDocumentDatesParams,
-) => {
+export const PatchResetDocumentDates = (documentDatesDto: DocumentDatesDto) => {
   return axiosInstance<void>({
     url: `/document/dates`,
     method: "PATCH",
-    params,
+    headers: { "Content-Type": "application/json" },
+    data: documentDatesDto,
   });
 };
 
@@ -37,13 +36,13 @@ export const getPatchResetDocumentDatesMutationOptions = <
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof PatchResetDocumentDates>>,
     TError,
-    { params: PatchResetDocumentDatesParams },
+    { data: DocumentDatesDto },
     TContext
   >;
 }): UseMutationOptions<
   Awaited<ReturnType<typeof PatchResetDocumentDates>>,
   TError,
-  { params: PatchResetDocumentDatesParams },
+  { data: DocumentDatesDto },
   TContext
 > => {
   const mutationKey = ["patchResetDocumentDates"];
@@ -57,11 +56,11 @@ export const getPatchResetDocumentDatesMutationOptions = <
 
   const mutationFn: MutationFunction<
     Awaited<ReturnType<typeof PatchResetDocumentDates>>,
-    { params: PatchResetDocumentDatesParams }
+    { data: DocumentDatesDto }
   > = (props) => {
-    const { params } = props ?? {};
+    const { data } = props ?? {};
 
-    return PatchResetDocumentDates(params);
+    return PatchResetDocumentDates(data);
   };
 
   return { mutationFn, ...mutationOptions };
@@ -148,6 +147,8 @@ export const getGetDocumentQueryOptions = <
 export type PatchResetDocumentDatesMutationResult = NonNullable<
   Awaited<ReturnType<typeof PatchResetDocumentDates>>
 >;
+
+export type PatchResetDocumentDatesMutationBody = DocumentDatesDto;
 
 export type PatchResetDocumentDatesMutationError = unknown;
 

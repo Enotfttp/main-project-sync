@@ -5,7 +5,6 @@ import {
 } from "@admiral-ds/react-ui";
 import { AppRouter } from "@app/index";
 import { ErrorBoundary } from "@app/providers/errorBoundary/ErrorBoundary";
-import { GlobalLoader } from "@features/GlobalLoader/GlobalLoader";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -31,7 +30,6 @@ createRoot(document.getElementById("root")!).render(
         <FontsVTBGroup />
         <QueryClientProvider client={queryClient}>
           <ErrorBoundary>
-            <GlobalLoader />
             <AppRouter />
           </ErrorBoundary>
         </QueryClientProvider>

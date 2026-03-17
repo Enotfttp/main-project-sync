@@ -34,14 +34,20 @@ export const ModalDocument = ({ id }: IModalDocumentParams) => {
   });
 
   const onSubmit = (values: DocumentFullInfoDto) => {
+    const rawDate = values?.documentDate;
+    let formattedDate = "";
+
+    if (rawDate) {
+      const [day, month, year] = rawDate.split(".");
+      formattedDate = `${year}-${month}-${day}`;
+    }
+
     mutateAsync({
-      params: {
-        documentDates: {
-          documentId: id,
-          documentDate: values.documentDate,
-          availableAt: values.availableAt,
-          paramsPkgQueueCompleteDate: values.paramsPkgQueueCompleteDate,
-        },
+      data: {
+        documentId: id,
+        documentDate: formattedDate,
+        availableAt: values.availableAt,
+        paramsPkgQueueCompleteDate: values.paramsPkgQueueCompleteDate,
       },
     }).finally(() => {
       closeModal();
@@ -53,13 +59,11 @@ export const ModalDocument = ({ id }: IModalDocumentParams) => {
 
     form.change(
       "documentDate",
-      currentDate
-        .toLocaleDateString("ru-RU", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric",
-        })
-        .replace(/\./g, "-"),
+      currentDate.toLocaleDateString("ru-RU", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      }),
     );
     form.change("availableAt", currentDate.toISOString());
     form.change("paramsPkgQueueCompleteDate", currentDate.toISOString());
@@ -82,7 +86,6 @@ export const ModalDocument = ({ id }: IModalDocumentParams) => {
             <StyledBtnBlock>
               <Button
                 dimension="s"
-                type="submit"
                 appearance="secondary"
                 ref={btnRef}
                 onMouseLeave={() => setVisible(false)}

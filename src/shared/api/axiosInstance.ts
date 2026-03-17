@@ -19,7 +19,7 @@ export const chooseServerUrl = () => {
     return "https://ms-comc-service-package-mock.comc-ift.innodev.local";
   }
 
-  return "https://ms-comc-service-package-mock.comc-dev1.innodev.local";
+  return "https://ms-comc-service-package-mock.comc-st01.innodev.local";
   // return "http://localhost:8090";
 };
 

@@ -8,12 +8,14 @@ import { useModalManager } from "@features/ModalRouting/useModalManager";
 import { TableSort } from "@shared/ui";
 import { additionalHover } from "@shared/utils/utils";
 import * as React from "react";
-import { FC, useMemo } from "react";
+import { FC, useCallback, useMemo } from "react";
 
 interface IProps {
   openRequestModal(id: string | number): void;
 }
+
 const TooltipRowAction = TooltipHoc(RowAction);
+const artemisQueryKey = getGetReceiveMessagesRequestQueryKey()[0];
 
 export const TableSection: FC<IProps> = ({ openRequestModal }) => {
   const { data: dataArtemis } = useGetReceiveTippMessagesResponse({
@@ -23,33 +25,39 @@ export const TableSection: FC<IProps> = ({ openRequestModal }) => {
   });
   const { openModal } = useModalManager();
 
-  const handleRowClick = (rowId: string | number) => {
-    openRequestModal(rowId);
-  };
+  const handleRowClick = useCallback(
+    (rowId: string | number) => {
+      openRequestModal(rowId);
+    },
+    [openRequestModal],
+  );
 
-  const openRequestDeleteModal = (id?: string) => {
-    openModal("modalRequestDelete", { params: { id: id! } });
-  };
+  const openRequestDeleteModal = useCallback(
+    (id?: string) => {
+      openModal("modalRequestDelete", { params: { id: id! } });
+    },
+    [openModal],
+  );
 
   const rowList = useMemo(() => {
     if (!dataArtemis) return [];
-    return dataArtemis?.map((message) => {
-      return {
-        id: message.messageId!,
-        ...message,
-        actionRender: () => (
-          <StyledBtnAction>
-            <TooltipRowAction
-              renderContent={() => `Удалить текущий запрос`}
-              onClick={() => openRequestDeleteModal(message.messageId)}
-            >
-              <SystemDeleteOutline />
-            </TooltipRowAction>
-          </StyledBtnAction>
-        ),
-      };
-    });
-  }, [dataArtemis]);
+    return dataArtemis.map((message) => ({
+      id: message.messageId!,
+      ...message,
+      actionRender: () => (
+        <StyledBtnAction>
+          <TooltipRowAction
+            renderContent={() => `Удалить текущий запрос`}
+            onClick={() => openRequestDeleteModal(message.messageId)}
+          >
+            <SystemDeleteOutline />
+          </TooltipRowAction>
+        </StyledBtnAction>
+      ),
+    }));
+  }, [dataArtemis, openRequestDeleteModal]);
+
+  const finalRowList = useMemo(() => additionalHover(rowList) || [], [rowList]);
 
   return (
     <TableSort
@@ -57,8 +65,8 @@ export const TableSection: FC<IProps> = ({ openRequestModal }) => {
       showDividerForLastColumn
       showBorders
       showLastRowUnderline
-      queryKey={getGetReceiveMessagesRequestQueryKey()[0]}
-      rowList={additionalHover(rowList) || []}
+      queryKey={artemisQueryKey}
+      rowList={finalRowList}
       onRowClick={handleRowClick}
       columnList={columnList}
       showRowsActions
