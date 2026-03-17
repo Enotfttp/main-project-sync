@@ -13,7 +13,7 @@ import {
   GetDocument,
   getGetDocumentQueryOptions,
 } from "./api";
-import type { PatchResetDocumentDatesParams } from "./types";
+import type { DocumentDatesDto } from "./types";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
   DataTag,
@@ -36,7 +36,7 @@ export const usePatchResetDocumentDates = <
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof PatchResetDocumentDates>>,
       TError,
-      { params: PatchResetDocumentDatesParams },
+      { data: DocumentDatesDto },
       TContext
     >;
   },
@@ -44,7 +44,7 @@ export const usePatchResetDocumentDates = <
 ): UseMutationResult<
   Awaited<ReturnType<typeof PatchResetDocumentDates>>,
   TError,
-  { params: PatchResetDocumentDatesParams },
+  { data: DocumentDatesDto },
   TContext
 > => {
   const mutationOptions = getPatchResetDocumentDatesMutationOptions(options);

@@ -236,12 +236,9 @@ export interface DocumentFullInfoDto {
   updatedAt?: string;
 }
 
-export type PatchResetDocumentDatesParams = {
-  documentDates: DocumentDatesDto;
-};
-
 export type {
   PatchResetDocumentDatesMutationResult,
+  PatchResetDocumentDatesMutationBody,
   PatchResetDocumentDatesMutationError,
   GetDocumentsQueryResult,
   GetDocumentsQueryError,

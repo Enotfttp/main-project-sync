@@ -58,14 +58,14 @@
       "patch": {
         "tags": ["document"],
         "operationId": "resetDocumentDates",
-        "parameters": [
-          {
-            "name": "documentDates",
-            "in": "query",
-            "required": true,
-            "schema": { "$ref": "#/components/schemas/DocumentDatesDto" }
-          }
-        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/DocumentDatesDto" }
+            }
+          },
+          "required": true
+        },
         "responses": { "200": { "description": "OK" } }
       }
     },

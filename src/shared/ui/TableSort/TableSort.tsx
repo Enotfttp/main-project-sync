@@ -207,7 +207,7 @@ export const TableSort = ({ queryKey, ...props }: TableSortProps) => {
     setCols([...props.columnList]);
   };
 
-  if (isFetching) {
+  if (isFetching && rows.length === 0) {
     return <Loader />;
   }
 
