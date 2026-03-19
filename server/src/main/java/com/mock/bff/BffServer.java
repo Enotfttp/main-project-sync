@@ -13,33 +13,31 @@ import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.cert.X509Certificate;
+import java.time.Duration;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * BFF: статика SPA + proxy /document и /artemis на мок по Host.
- * URL моков настраиваются через MOCK_BASE_URLS (через запятую, порядок: dev2, ift1, dev1, st01, st02).
- * Пример: MOCK_BASE_URLS=https://mock-dev1.svc,https://mock-dev2.svc,...
+ * URL мока строится из Host: https://ms-comc-service-package-mock.comc-{stand}.svc.cluster.local
+ * (stand = dev2, ift1, dev1, st01, st02 — извлекается из Host). Без MOCK_BASE_URLS.
  */
 public class BffServer {
 
     private static final String[] STANDS = {"dev2", "ift1", "dev1", "st01", "st02"};
-    // Порядок = STANDS: dev2, ift1, dev1, st01, st02
-    private static final String[] DEFAULT_MOCKS = {
-        "https://ms-comc-service-package-mock.comc-dev2.innodev.local",
-        "https://ms-comc-service-package-mock.comc-ift1.test.vtb.ru",
-        "https://ms-comc-service-package-mock.comc-dev1.innodev.local",
-        "https://ms-comc-service-package-mock.comc-st01.innodev.local",
-        "https://ms-comc-service-package-mock.comc-st02.innodev.local",
-    };
+    private static final String MOCK_BASE = "https://ms-comc-service-package-mock.comc-";
+    private static final String MOCK_SUFFIX = ".svc.cluster.local";
+    private static final Set<String> RESTRICTED_HEADERS = Set.of("connection", "content-length", "expect", "host", "upgrade");
 
-    private static String[] mocks() {
-        String env = System.getenv("MOCK_BASE_URLS");
-        if (env == null || env.isBlank()) return DEFAULT_MOCKS;
-        String[] urls = env.split(",");
-        if (urls.length != STANDS.length) {
-            System.err.println("[BFF] MOCK_BASE_URLS must have " + STANDS.length + " URLs, got " + urls.length + ". Using defaults.");
-            return DEFAULT_MOCKS;
-        }
-        return java.util.Arrays.stream(urls).map(String::trim).toArray(String[]::new);
+    /** Извлекает stand из Host и возвращает base URL мока в K8s. */
+    private static String mockBaseFromHost(String host) {
+        if (host == null || host.isBlank()) return MOCK_BASE + "dev2" + MOCK_SUFFIX;
+        String stand = java.util.Arrays.stream(STANDS)
+            .filter(host::contains)
+            .findFirst()
+            .orElse("dev2");
+        return MOCK_BASE + stand + MOCK_SUFFIX;
     }
 
     public static void main(String[] args) throws Exception {
@@ -56,7 +54,10 @@ public class BffServer {
             public X509Certificate[] getAcceptedIssuers() { return new X509Certificate[0]; }
         }}, new java.security.SecureRandom());
 
-        var client = HttpClient.newBuilder().sslContext(ssl).build();
+        var client = HttpClient.newBuilder()
+            .sslContext(ssl)
+            .connectTimeout(Duration.ofSeconds(5))
+            .build();
         int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
 
         var app = Javalin.create(cfg -> cfg.staticFiles.add(sc -> {
@@ -64,6 +65,21 @@ public class BffServer {
             sc.location = Location.EXTERNAL;
         }));
         app.get("/actuator/health", ctx -> ctx.contentType("application/json").result("{\"status\":\"UP\"}"));
+        app.get("/actuator/mock-check", ctx -> {
+            Map<String, String> result = new LinkedHashMap<>();
+            for (String stand : STANDS) {
+                String checkUrl = MOCK_BASE + stand + MOCK_SUFFIX + "/document";
+                try {
+                    var req = HttpRequest.newBuilder().uri(URI.create(checkUrl)).GET()
+                        .timeout(Duration.ofSeconds(5)).build();
+                    var resp = client.send(req, HttpResponse.BodyHandlers.ofString());
+                    result.put(stand, resp.statusCode() >= 200 && resp.statusCode() < 400 ? "ok" : "HTTP " + resp.statusCode());
+                } catch (Exception e) {
+                    result.put(stand, "error: " + e.getClass().getSimpleName() + " - " + e.getMessage());
+                }
+            }
+            ctx.contentType("application/json").json(result);
+        });
         app.get("/document", ctx -> proxySafe(ctx, client));
         app.get("/document/*", ctx -> proxySafe(ctx, client));
         app.post("/document", ctx -> proxySafe(ctx, client));
@@ -98,26 +114,29 @@ public class BffServer {
     }
 
     private static void proxySafe(io.javalin.http.Context ctx, HttpClient client) {
-        try { proxy(ctx, client); } catch (Exception e) { ctx.status(502).result("Proxy error: " + e.getMessage()); }
+        try { proxy(ctx, client); } catch (Exception e) {
+            e.printStackTrace(); // в логи пода
+            String msg = e.getMessage();
+            if (msg == null || msg.isBlank()) msg = e.getClass().getSimpleName();
+            ctx.status(502).result("Proxy error: " + msg);
+        }
+
     }
 
     private static void proxy(io.javalin.http.Context ctx, HttpClient client) throws Exception {
-        String[] mocks = mocks();
-        String host = ctx.header("Host");
-        String base = host == null ? mocks[0] : java.util.stream.IntStream.range(0, STANDS.length)
-            .filter(i -> host.contains(STANDS[i]))
-            .mapToObj(i -> mocks[i])
-            .findFirst()
-            .orElse(mocks[0]);
+        String host = ctx.header("X-Forwarded-Host");
+        if (host == null || host.isBlank()) host = ctx.header("Host");
+        String base = mockBaseFromHost(host);
 
         String uri = base + ctx.req().getRequestURI();
         var rb = HttpRequest.newBuilder().uri(URI.create(uri)).method(ctx.method().name(),
             ctx.body().isEmpty() ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(ctx.body()));
 
         ctx.headerMap().forEach((k, v) -> {
-            if (!k.equalsIgnoreCase("Host") && !k.equalsIgnoreCase("Connection")) rb.header(k, v);
+            if (RESTRICTED_HEADERS.contains(k.toLowerCase())) return;
+            if (v != null && !v.isBlank()) rb.header(k, v);
+
         });
-        rb.header("Host", URI.create(base).getHost());
 
         var resp = client.send(rb.build(), HttpResponse.BodyHandlers.ofString());
         resp.headers().map().forEach((k, v) -> v.forEach(val -> ctx.header(k, val)));
