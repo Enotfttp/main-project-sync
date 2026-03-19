@@ -1,6 +1,7 @@
 package com.mock.bff;
 
 import io.javalin.Javalin;
+import io.javalin.http.staticfiles.Location;
 
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManager;
@@ -48,28 +49,30 @@ public class BffServer {
 
         var app = Javalin.create(cfg -> cfg.staticFiles.add(sc -> {
                     sc.directory = root.toAbsolutePath().toString();
-                    sc.location = io.javalin.config.Location.EXTERNAL;
-                }))
-                .get("/actuator/health", ctx -> ctx.contentType("application/json").result("{\"status\":\"UP\"}"))
-                .addHandler(io.javalin.http.HandlerType.GET, "/document", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.GET, "/document/*", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.POST, "/document", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.POST, "/document/*", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.PUT, "/document", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.PUT, "/document/*", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.DELETE, "/document", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.DELETE, "/document/*", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.GET, "/artemis", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.GET, "/artemis/*", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.POST, "/artemis", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.POST, "/artemis/*", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.PUT, "/artemis", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.PUT, "/artemis/*", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.DELETE, "/artemis", ctx -> proxySafe(ctx, client))
-                .addHandler(io.javalin.http.HandlerType.DELETE, "/artemis/*", ctx -> proxySafe(ctx, client));
+                    sc.location = Location.EXTERNAL;
+        }));
+
+        app.get("/actuator/health", ctx -> ctx.contentType("application/json").result("{\"status\":\"UP\"}"));
+        app.get("/document", ctx -> proxySafe(ctx, client));
+        app.get("/document/*", ctx -> proxySafe(ctx, client));
+        app.post("/document", ctx -> proxySafe(ctx, client));
+        app.post("/document/*", ctx -> proxySafe(ctx, client));
+        app.put("/document", ctx -> proxySafe(ctx, client));
+        app.put("/document/*", ctx -> proxySafe(ctx, client));
+        app.delete("/document", ctx -> proxySafe(ctx, client));
+        app.delete("/document/*", ctx -> proxySafe(ctx, client));
+        app.get("/artemis", ctx -> proxySafe(ctx, client));
+        app.get("/artemis/*", ctx -> proxySafe(ctx, client));
+        app.post("/artemis", ctx -> proxySafe(ctx, client));
+        app.post("/artemis/*", ctx -> proxySafe(ctx, client));
+        app.put("/artemis", ctx -> proxySafe(ctx, client));
+        app.put("/artemis/*", ctx -> proxySafe(ctx, client));
+        app.delete("/artemis", ctx -> proxySafe(ctx, client));
+        app.delete("/artemis/*", ctx -> proxySafe(ctx, client));
+
 
         // SPA fallback
-        app.error(404, (ctx, t) -> {
+        app.error(404, ctx-> {
             if ("GET".equals(ctx.method().name()) && !ctx.path().startsWith("/document") && !ctx.path().startsWith("/artemis")) {
                 ctx.contentType("text/html").result(Files.readString(root.resolve("index.html")));
             } else {
