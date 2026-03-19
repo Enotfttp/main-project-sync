@@ -39,6 +39,8 @@
     "@tanstack/react-query": "5.74.3",
     "@tanstack/react-query-devtools": "5.74.3",
     "axios": "1.8.4",
+    "express": "5.2.1",
+    "http-proxy-middleware": "3.0.5",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-final-form": "7.0.0",

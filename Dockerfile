@@ -1,5 +1,6 @@
 FROM docker.repo-ci.sfera.inno.local/comc-docker/astra/ubi18-1.8.5-nginx:1.26.3
 COPY entrypoint.sh /opt/entrypoint.sh
+COPY nginx.conf /etc/nginx/congf.d/default.conf
 RUN mkdir -p /opt/app/src && \
     chmod 1777 /var/lib/nginx && \
     chmod +x /opt/entrypoint.sh && \

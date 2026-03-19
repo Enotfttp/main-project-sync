@@ -3,29 +3,19 @@ import path from "path";
 import { type ConfigEnv, defineConfig, type UserConfig } from "vite";
 import { createHtmlPlugin } from "vite-plugin-html";
 
-/** Цели прокси по стендам. Путь /api-{stand} пробрасывается на соответствующий мок. */
-const MOCK_PROXY_TARGETS: Record<string, string> = {
-  dev1: "https://ms-comc-service-package-mock.comc-dev1.innodev.local",
-  dev2: "https://ms-comc-service-package-mock.comc-dev2.innodev.local",
-  st01: "https://ms-comc-service-package-mock.comc-st01.innodev.local",
-  st02: "https://ms-comc-service-package-mock.comc-st02.innodev.local",
-  ift1: "https://ms-comc-service-package-mock.comc-ift1.test.vtb.ru",
+const MOCK_PATH =
+  "https://ms-comc-service-package-mock.comc-dev1.innodev.local";
+
+const proxyOptions = {
+  target: MOCK_PATH,
+  changeOrigin: true,
+  secure: false,
 };
 
-function buildProxyByStand(): Record<string, object> {
-  return Object.fromEntries(
-    Object.entries(MOCK_PROXY_TARGETS).map(([stand, target]) => [
-      `/api-${stand}`,
-      {
-        target,
-        changeOrigin: true,
-        secure: false,
-        rewrite: (path: string) =>
-          path.replace(new RegExp(`^/api-${stand}`), "") || "/",
-      },
-    ]),
-  );
-}
+const proxy = {
+  "/document": proxyOptions,
+  "/artemis": proxyOptions,
+};
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
@@ -45,7 +35,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
     base: "/",
     server: {
       host: true,
-      proxy: buildProxyByStand(),
+      proxy,
     },
     resolve: {
       alias: {
