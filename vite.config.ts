@@ -1,13 +1,34 @@
 import react from "@vitejs/plugin-react";
 import path from "path";
-import { type ConfigEnv, defineConfig, loadEnv, type UserConfig } from "vite";
+import { type ConfigEnv, defineConfig, type UserConfig } from "vite";
 import { createHtmlPlugin } from "vite-plugin-html";
+
+/** Цели прокси по стендам. Путь /api-{stand} пробрасывается на соответствующий мок. */
+const MOCK_PROXY_TARGETS: Record<string, string> = {
+  dev1: "https://ms-comc-service-package-mock.comc-dev1.innodev.local",
+  dev2: "https://ms-comc-service-package-mock.comc-dev2.innodev.local",
+  st01: "https://ms-comc-service-package-mock.comc-st01.innodev.local",
+  st02: "https://ms-comc-service-package-mock.comc-st02.innodev.local",
+  ift1: "https://ms-comc-service-package-mock.comc-ift1.test.vtb.ru",
+};
+
+function buildProxyByStand(): Record<string, object> {
+  return Object.fromEntries(
+    Object.entries(MOCK_PROXY_TARGETS).map(([stand, target]) => [
+      `/api-${stand}`,
+      {
+        target,
+        changeOrigin: true,
+        secure: false,
+        rewrite: (path: string) =>
+          path.replace(new RegExp(`^/api-${stand}`), "") || "/",
+      },
+    ]),
+  );
+}
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
-  const env = loadEnv(mode, process.cwd(), "");
-  const stand = env.VITE_APP_STAND || "development";
-
   return {
     plugins: [
       react(),
@@ -24,7 +45,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
     base: "/",
     server: {
       host: true,
-      port: 3000,
+      proxy: buildProxyByStand(),
     },
     resolve: {
       alias: {
@@ -52,10 +73,6 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
     preview: {
       port: 3001,
       host: false,
-    },
-    define: {
-      APP_ENV: JSON.stringify(env.APP_ENV),
-      APP_STAND: JSON.stringify(stand),
     },
   };
 });
