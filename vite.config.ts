@@ -1,13 +1,24 @@
 import react from "@vitejs/plugin-react";
 import path from "path";
-import { type ConfigEnv, defineConfig, loadEnv, type UserConfig } from "vite";
+import { type ConfigEnv, defineConfig, type UserConfig } from "vite";
 import { createHtmlPlugin } from "vite-plugin-html";
+
+const MOCK_PATH =
+  "https://ms-comc-service-package-mock.comc-dev1.innodev.local";
+
+const proxyOptions = {
+  target: MOCK_PATH,
+  changeOrigin: true,
+  secure: false,
+};
+
+const proxy = {
+  "/document": proxyOptions,
+  "/artemis": proxyOptions,
+};
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
-  const env = loadEnv(mode, process.cwd(), "");
-  const stand = env.VITE_APP_STAND || "development";
-
   return {
     plugins: [
       react(),
@@ -24,7 +35,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
     base: "/",
     server: {
       host: true,
-      port: 3000,
+      proxy,
     },
     resolve: {
       alias: {
@@ -52,10 +63,6 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
     preview: {
       port: 3001,
       host: false,
-    },
-    define: {
-      APP_ENV: JSON.stringify(env.APP_ENV),
-      APP_STAND: JSON.stringify(stand),
     },
   };
 });

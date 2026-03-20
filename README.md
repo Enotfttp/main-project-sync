@@ -23,3 +23,8 @@ npm run generate-api
 ```
 ORVAL_TAG="artemis/ticket-response-messages" npm run generate-api:tag
 ```
+
+Команда сборки bff
+```
+mvn -f server/pom.xml package -q -DskipTests
+```
