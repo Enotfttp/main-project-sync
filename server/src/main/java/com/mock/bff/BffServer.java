@@ -19,26 +19,22 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * BFF: статика SPA + proxy /document и /artemis на мок по Host.
- * URL мока строится из Host: https://ms-comc-service-package-mock.comc-{stand}.svc.cluster.local
- * (stand = dev2, ift1, dev1, st01, st02 — извлекается из Host). Без MOCK_BASE_URLS.
+ * BFF: статика SPA + proxy /document и /artemis на мок.
+ * По умолчанию: http://ms-comc-service-package-mock:8080 (тот же namespace).
+ * Переопределение: MOCK_BASE_URL.
  */
 public class BffServer {
 
-    private static final String[] STANDS = {"dev2", "ift1", "dev1", "st01", "st02"};
-    private static final String MOCK_BASE = "https://ms-comc-service-package-mock.comc-";
-    private static final String MOCK_SUFFIX = ".svc.cluster.local";
-    private static final Set<String> RESTRICTED_HEADERS = Set.of("connection", "content-length", "expect", "host", "upgrade");
+    private static final String DEFAULT_MOCK_BASE = "http://ms-comc-service-package-mock:8080";
 
-    /** Извлекает stand из Host и возвращает base URL мока в K8s. */
     private static String mockBaseFromHost(String host) {
-        if (host == null || host.isBlank()) return MOCK_BASE + "dev2" + MOCK_SUFFIX;
-        String stand = java.util.Arrays.stream(STANDS)
-            .filter(host::contains)
-            .findFirst()
-            .orElse("dev2");
-        return MOCK_BASE + stand + MOCK_SUFFIX;
+        String override = System.getenv("MOCK_BASE_URL");
+        if (override != null && !override.isBlank()) {
+            return override.replaceFirst("/$", "");
+        }
+        return DEFAULT_MOCK_BASE;
     }
+    private static final Set<String> RESTRICTED_HEADERS = Set.of("connection", "content-length", "expect", "host", "upgrade");
 
     public static void main(String[] args) throws Exception {
         Path root = Path.of(System.getenv().getOrDefault("STATIC_ROOT", "dist"));
@@ -66,19 +62,34 @@ public class BffServer {
         }));
         app.get("/actuator/health", ctx -> ctx.contentType("application/json").result("{\"status\":\"UP\"}"));
         app.get("/actuator/mock-check", ctx -> {
-            Map<String, String> result = new LinkedHashMap<>();
-            for (String stand : STANDS) {
-                String checkUrl = MOCK_BASE + stand + MOCK_SUFFIX + "/document";
+            String customUrl = ctx.queryParam("url");
+            if (customUrl != null && !customUrl.isBlank()) {
+                String testUrl = customUrl.contains("/document") ? customUrl : customUrl.replaceFirst("/$", "") + "/document";
                 try {
-                    var req = HttpRequest.newBuilder().uri(URI.create(checkUrl)).GET()
-                        .timeout(Duration.ofSeconds(5)).build();
+                    var req = HttpRequest.newBuilder().uri(URI.create(testUrl)).GET().timeout(Duration.ofSeconds(5)).build();
                     var resp = client.send(req, HttpResponse.BodyHandlers.ofString());
-                    result.put(stand, resp.statusCode() >= 200 && resp.statusCode() < 400 ? "ok" : "HTTP " + resp.statusCode());
+                    ctx.contentType("application/json").json(Map.of("url", testUrl, "status", "ok", "httpCode", resp.statusCode()));
                 } catch (Exception e) {
-                    result.put(stand, "error: " + e.getClass().getSimpleName() + " - " + e.getMessage());
+                    ctx.contentType("application/json").json(Map.of("url", testUrl, "status", "error", "message", (e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName())));
                 }
+                return;
             }
-            ctx.contentType("application/json").json(result);
+            String base = mockBaseFromHost(null);
+            String checkUrl = base.replaceFirst("/$", "") + "/document";
+            try {
+                var req = HttpRequest.newBuilder().uri(URI.create(checkUrl)).GET().timeout(Duration.ofSeconds(5)).build();
+                var resp = client.send(req, HttpResponse.BodyHandlers.ofString());
+                ctx.contentType("application/json").json(Map.of("url", checkUrl, "status", "ok", "httpCode", resp.statusCode()));
+            } catch (Exception e) {
+                ctx.contentType("application/json").json(Map.of("url", checkUrl, "status", "error", "message", (e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName())));
+            }
+        });
+        app.get("/actuator/mock-config", ctx -> {
+            String base = mockBaseFromHost(null);
+            ctx.contentType("application/json").json(Map.of(
+                "mockBase", base,
+                "MOCK_BASE_URL", System.getenv("MOCK_BASE_URL") != null ? System.getenv("MOCK_BASE_URL") : "(default)"
+            ));
         });
         app.get("/document", ctx -> proxySafe(ctx, client));
         app.get("/document/*", ctx -> proxySafe(ctx, client));
@@ -120,7 +131,6 @@ public class BffServer {
             if (msg == null || msg.isBlank()) msg = e.getClass().getSimpleName();
             ctx.status(502).result("Proxy error: " + msg);
         }
-
     }
 
     private static void proxy(io.javalin.http.Context ctx, HttpClient client) throws Exception {
@@ -135,8 +145,8 @@ public class BffServer {
         ctx.headerMap().forEach((k, v) -> {
             if (RESTRICTED_HEADERS.contains(k.toLowerCase())) return;
             if (v != null && !v.isBlank()) rb.header(k, v);
-
         });
+        // Host задаётся автоматически из URI, явная установка запрещена в Java HttpClient
 
         var resp = client.send(rb.build(), HttpResponse.BodyHandlers.ofString());
         resp.headers().map().forEach((k, v) -> v.forEach(val -> ctx.header(k, val)));
