@@ -4,7 +4,7 @@ import { type ConfigEnv, defineConfig, type UserConfig } from "vite";
 import { createHtmlPlugin } from "vite-plugin-html";
 
 const MOCK_PATH =
-  "https://ms-comc-service-package-mock.comc-dev1.innodev.local";
+  "https://ms-comc-service-package-mock.comc-st02.innodev.local";
 
 const proxyOptions = {
   target: MOCK_PATH,

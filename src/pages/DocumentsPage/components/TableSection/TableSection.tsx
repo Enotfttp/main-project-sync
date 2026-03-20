@@ -3,6 +3,7 @@ import type { DocumentListDto } from "@entities/document";
 import { getGetDocumentsQueryKey, useGetDocuments } from "@entities/document";
 import { useModalManager } from "@features/ModalRouting/useModalManager";
 import { TableSort } from "@shared/ui";
+import { StyledChip } from "@shared/ui/Search/Search.styled";
 import { additionalHover } from "@shared/utils/utils";
 import * as React from "react";
 import { FC, useCallback, useMemo } from "react";
@@ -10,7 +11,11 @@ import { FC, useCallback, useMemo } from "react";
 const selectItems = (data: DocumentListDto) => data?.items;
 const documentsQueryKey = getGetDocumentsQueryKey()[0];
 
-export const TableSection: FC = () => {
+interface IProps {
+  listValue: React.ComponentProps<typeof StyledChip>[];
+}
+
+export const TableSection: FC<IProps> = ({ listValue }) => {
   const { openModal } = useModalManager();
   const { data: dataDocuments } = useGetDocuments({
     query: {
@@ -28,9 +33,23 @@ export const TableSection: FC = () => {
     [openModal],
   );
 
+  const searchItems = useMemo(
+    () => listValue.map((el) => String(el.children).toLowerCase()),
+    [listValue],
+  );
+
   const rowList = useMemo(() => {
     if (!dataDocuments) return [];
-    const resultData = [...dataDocuments];
+    let resultData = [...dataDocuments];
+    if (listValue.length > 0) {
+      const filtered = dataDocuments.filter((doc) => {
+        if (!doc.documentSourceGuid) return false;
+        const guid = doc.documentSourceGuid.toLowerCase();
+        return searchItems.some((item) => guid.includes(item));
+      });
+      resultData = [...filtered];
+    }
+
     const groupArr = {};
     resultData.forEach((doc) => {
       if (!doc?.documentSourceGuid) return;
@@ -51,7 +70,7 @@ export const TableSection: FC = () => {
     });
 
     return resultData;
-  }, [dataDocuments]);
+  }, [dataDocuments, searchItems]);
 
   const finalRowList = useMemo(() => {
     return rowList ? additionalHover(rowList as never) : [];

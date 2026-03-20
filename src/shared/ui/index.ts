@@ -11,3 +11,4 @@ export { RangeWithInput } from "./RangeWithInput/RangeWithInput";
 export { Notification } from "./Notification/Notification";
 export { FileInput } from "./FileInput/FileInput";
 export { FileInputFieldUI } from "./FileInputField/FileInputField";
+export { Search } from "./Search/Search";
