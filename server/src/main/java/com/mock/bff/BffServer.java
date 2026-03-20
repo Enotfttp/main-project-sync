@@ -95,8 +95,8 @@ public class BffServer {
         app.get("/document/*", ctx -> proxySafe(ctx, client));
         app.post("/document", ctx -> proxySafe(ctx, client));
         app.post("/document/*", ctx -> proxySafe(ctx, client));
-        app.put("/document", ctx -> proxySafe(ctx, client));
-        app.put("/document/*", ctx -> proxySafe(ctx, client));
+        app.patch("/document", ctx -> proxySafe(ctx, client));
+        app.patch("/document/*", ctx -> proxySafe(ctx, client));
         app.delete("/document", ctx -> proxySafe(ctx, client));
         app.delete("/document/*", ctx -> proxySafe(ctx, client));
         app.get("/artemis", ctx -> proxySafe(ctx, client));
