@@ -14,7 +14,7 @@ import { useModalManager } from "@features/ModalRouting/useModalManager";
 import { FileInput, HorizontalTabsTemplate } from "@shared/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import * as React from "react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const tabs = [
   {
@@ -101,6 +101,10 @@ export const ModalFileUploader = () => {
     });
   };
 
+  useEffect(() => {
+    if (!jsonText) setShowEditor(false);
+  }, [jsonText]);
+
   const memoJsomEditor = useMemo(
     () => (
       <>
@@ -119,6 +123,22 @@ export const ModalFileUploader = () => {
           >
             Отправить запрос
           </Button>
+          <FileInput
+            isListView={false}
+            dimension="m"
+            accept=".json,.txt,application/json,text/plain"
+            maxFiles={1}
+            onFilesChange={handleFilesChange}
+            renderCustomFileInput={(options) => (
+              <Button
+                appearance="secondary"
+                dimension="m"
+                onClick={() => options.onQueryUpload()}
+              >
+                Загрузите другой файл (.json, .txt)
+              </Button>
+            )}
+          />
         </ButtonGroupWrapper>
       </>
     ),
