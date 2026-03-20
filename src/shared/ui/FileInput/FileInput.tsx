@@ -19,6 +19,7 @@ export const FileInput = ({
   onFilesChange,
   files: controlledFiles,
   disabled,
+  isListView = true,
   ...restProps
 }: FileInputUIProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -54,19 +55,20 @@ export const FileInput = ({
       extraText={extraText}
       {...restProps}
     >
-      {fileList.map((file) => {
-        const attrs = attributesMap.get(file);
-        if (!attrs) return null;
-        return (
-          <FileItem
-            key={attrs.fileId}
-            {...attrs}
-            onCloseIconClick={() => removeFile(file)}
-            dimension={dimension}
-            filesLayoutCssMixin={filesLayoutCssMixin}
-          />
-        );
-      })}
+      {isListView &&
+        fileList.map((file) => {
+          const attrs = attributesMap.get(file);
+          if (!attrs) return null;
+          return (
+            <FileItem
+              key={attrs.fileId}
+              {...attrs}
+              onCloseIconClick={() => removeFile(file)}
+              dimension={dimension}
+              filesLayoutCssMixin={filesLayoutCssMixin}
+            />
+          );
+        })}
     </AdmiralFileInput>
   );
 };

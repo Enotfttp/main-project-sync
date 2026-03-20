@@ -13,6 +13,7 @@ export interface FileInputUIProps
   accept?: string;
   /** Разрешить выбор нескольких файлов */
   multiple?: boolean;
+  isListView?: boolean;
   /** Максимальное количество файлов */
   maxFiles?: number;
   /** Текст при превышении maxFiles */
@@ -22,4 +23,5 @@ export interface FileInputUIProps
   /** Контролируемый режим */
   files?: File[];
   disabled?: boolean;
+  renderCustomFileInput?: (options) => React.JSX.Element;
 }
