@@ -5,3 +5,7 @@ export const StyledDocumentsPage = styled.div`
   flex-direction: column;
   gap: 30px;
 `;
+
+export const StyledSearchBlock = styled.div`
+  width: 50%;
+`;
