@@ -10,10 +10,22 @@ import {
 import { Button } from "@admiral-ds/react-ui";
 import { getGetReceiveMessagesRequestQueryKey } from "@entities/artemis-ticket-response-messages";
 import { usePostTippRequest } from "@entities/artemis-tipp-incoming-messages";
-import { FileInput } from "@shared/ui";
+import { useModalManager } from "@features/ModalRouting/useModalManager";
+import { FileInput, HorizontalTabsTemplate } from "@shared/ui";
 import { useQueryClient } from "@tanstack/react-query";
+import * as React from "react";
 import { useMemo, useState } from "react";
 
+const tabs = [
+  {
+    text: "Загрузить json",
+    tabId: "1",
+  },
+  {
+    text: "Json форматтер",
+    tabId: "2",
+  },
+];
 const INITIAL_JSON = JSON.stringify(
   {
     metadata: { uuid: "", timestamp: "", systemCode: "" },
@@ -33,7 +45,9 @@ const readFileAsText = (file: File): Promise<string> =>
 
 export const ModalFileUploader = () => {
   const queryClient = useQueryClient();
+  const { closeModal } = useModalManager();
 
+  const [tab, setTab] = useState(tabs[0].tabId);
   const [jsonText, setJsonText] = useState(INITIAL_JSON);
   const [showEditor, setShowEditor] = useState(false);
   const [parseError, setParseError] = useState<string | undefined>();
@@ -82,47 +96,63 @@ export const ModalFileUploader = () => {
   };
 
   const handleSubmit = () => {
-    mutateAsync({ data: JSON.parse(jsonText) });
+    mutateAsync({ data: JSON.parse(jsonText) }).finally(() => {
+      closeModal();
+    });
   };
+
+  const memoJsomEditor = useMemo(
+    () => (
+      <>
+        <JsonEditor
+          value={jsonText}
+          onChange={setJsonText}
+          error={editorParseError}
+          validationErrors={editorValidationErrors}
+        />
+
+        <ButtonGroupWrapper dimension="m">
+          <Button
+            dimension="m"
+            onClick={handleSubmit}
+            disabled={editorValidationErrors.length > 0}
+          >
+            Отправить запрос
+          </Button>
+        </ButtonGroupWrapper>
+      </>
+    ),
+    [jsonText, editorParseError, editorValidationErrors],
+  );
 
   return (
     <StyledModalFileUploader>
-      {!showEditor ? (
-        <>
-          <FileInput
-            dimension="xl"
-            width="100%"
-            title="Загрузите файл (.json, .txt)"
-            accept=".json,.txt,application/json,text/plain"
-            maxFiles={1}
-            onFilesChange={handleFilesChange}
-          />
-          {parseError && (
-            <span style={{ color: "var(--admiral-color-Error_Error60Main)" }}>
-              {parseError}
-            </span>
-          )}
-        </>
-      ) : (
-        <>
-          <JsonEditor
-            value={jsonText}
-            onChange={setJsonText}
-            error={editorParseError}
-            validationErrors={editorValidationErrors}
-          />
-
-          <ButtonGroupWrapper dimension="m">
-            <Button
-              dimension="m"
-              onClick={handleSubmit}
-              disabled={editorValidationErrors.length > 0}
-            >
-              Отправить запрос
-            </Button>
-          </ButtonGroupWrapper>
-        </>
-      )}
+      <HorizontalTabsTemplate
+        tabs={tabs}
+        onSelectTab={setTab}
+        defaultSelectedTabId={tab}
+      />
+      {tab === "1" &&
+        (!showEditor ? (
+          <>
+            <FileInput
+              dimension="xl"
+              width="100%"
+              title="Загрузите файл (.json, .txt)"
+              accept=".json,.txt,application/json,text/plain"
+              maxFiles={1}
+              onFilesChange={handleFilesChange}
+            />
+            {parseError && (
+              <span style={{ color: "var(--admiral-color-Error_Error60Main)" }}>
+                {parseError}
+              </span>
+            )}
+          </>
+        ) : (
+          memoJsomEditor
+        ))}
+      {tab === "2" && memoJsomEditor}
     </StyledModalFileUploader>
   );
 };

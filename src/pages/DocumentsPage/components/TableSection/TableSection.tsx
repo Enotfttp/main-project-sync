@@ -6,7 +6,7 @@ import { TableSort } from "@shared/ui";
 import { StyledChip } from "@shared/ui/Search/Search.styled";
 import { additionalHover } from "@shared/utils/utils";
 import * as React from "react";
-import { FC, useCallback, useMemo } from "react";
+import { FC, useCallback, useMemo, useRef } from "react";
 
 const selectItems = (data: DocumentListDto) => data?.items;
 const documentsQueryKey = getGetDocumentsQueryKey()[0];
@@ -17,6 +17,9 @@ interface IProps {
 
 export const TableSection: FC<IProps> = ({ listValue }) => {
   const { openModal } = useModalManager();
+
+  const refGroupId = useRef({});
+
   const { data: dataDocuments } = useGetDocuments({
     query: {
       refetchInterval: 5000,
@@ -26,6 +29,7 @@ export const TableSection: FC<IProps> = ({ listValue }) => {
 
   const handleRowClick = useCallback(
     (rowId: string | number) => {
+      if (refGroupId.current[rowId]) return;
       openModal("modalDocument", {
         params: { id: rowId ? String(rowId) : "new" },
       });
@@ -58,6 +62,8 @@ export const TableSection: FC<IProps> = ({ listValue }) => {
       }
       groupArr[doc.documentSourceGuid].push(doc.id);
     });
+
+    refGroupId.current = groupArr;
 
     Object.entries(groupArr).forEach(([key, val]) => {
       resultData.push({

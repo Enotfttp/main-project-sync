@@ -10,7 +10,7 @@ import {
 } from "@entities/document";
 import { renderField } from "@features/Fields/RenderFields";
 import { useModalManager } from "@features/ModalRouting/useModalManager";
-import { toLocalISOString } from "@shared/utils/utils.ts";
+import { toLocalISOString } from "@shared/utils/utils";
 import { useQueryClient } from "@tanstack/react-query";
 import type { FormApi } from "final-form";
 import arrayMutators from "final-form-arrays";
