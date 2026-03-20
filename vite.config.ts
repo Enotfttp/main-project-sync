@@ -3,20 +3,6 @@ import path from "path";
 import { type ConfigEnv, defineConfig, type UserConfig } from "vite";
 import { createHtmlPlugin } from "vite-plugin-html";
 
-const MOCK_PATH =
-  "https://ms-comc-service-package-mock.comc-st02.innodev.local";
-
-const proxyOptions = {
-  target: MOCK_PATH,
-  changeOrigin: true,
-  secure: false,
-};
-
-const proxy = {
-  "/document": proxyOptions,
-  "/artemis": proxyOptions,
-};
-
 // https://vite.dev/config/
 export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
   return {
@@ -35,7 +21,6 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
     base: "/",
     server: {
       host: true,
-      proxy,
     },
     resolve: {
       alias: {

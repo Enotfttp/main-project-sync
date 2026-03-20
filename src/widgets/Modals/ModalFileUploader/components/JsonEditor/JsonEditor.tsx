@@ -1,14 +1,14 @@
 import {
-  JsonEditorWrapper,
-  JsonTextarea,
   ErrorBlock,
   ErrorList,
+  JsonEditorWrapper,
+  JsonTextarea,
 } from "./JsonEditor.styled";
 import { T } from "@admiral-ds/react-ui";
 import React from "react";
 
 interface JsonEditorProps {
-  value: string;
+  value?: string;
   onChange: (value: string) => void;
   /** Ошибка синтаксиса JSON */
   error?: string;
@@ -18,7 +18,7 @@ interface JsonEditorProps {
 }
 
 export const JsonEditor = ({
-  value,
+  value = "",
   onChange,
   error,
   validationErrors = [],
