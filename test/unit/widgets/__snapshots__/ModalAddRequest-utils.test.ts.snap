@@ -1,0 +1,88 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ModalAddRequest utils > EMPTY_COMC_MESSAGE — структура по умолчанию 1`] = `
+{
+  "comcMessages": {
+    "accountNumber": "",
+    "documentDateTime": "",
+    "documentSourceGuid": "",
+    "eventType": undefined,
+    "message": {
+      "timestamp": "",
+      "uuid": "",
+    },
+    "newPackageData": {
+      "name": "",
+      "trfId": "",
+      "trfNumber": "",
+    },
+    "optionData": {
+      "name": "",
+      "trfId": "",
+      "trfNumber": "",
+    },
+    "optionEventDate": "",
+    "optionSubscriptionId": undefined,
+    "packageData": {
+      "name": "",
+      "trfId": "",
+      "trfNumber": "",
+    },
+    "packageEventDate": "",
+    "packageSubscriptionId": 0,
+    "payer": {
+      "accountBranchCode": "",
+      "accountCode": "",
+      "accountDepartmentCode": "",
+      "accountId": "",
+      "contractId": "",
+      "inn": "",
+      "kpp": "",
+      "mdmCode": "",
+      "name": "",
+      "recBank": {
+        "BIC": "",
+        "corrAccount": "",
+        "name": "",
+      },
+    },
+    "paymentSchedule": [
+      {
+        "additionalAmount": 0,
+        "amount": 0,
+        "endDate": "",
+        "id": "",
+        "startDate": "",
+      },
+    ],
+    "paymentSchedules": [
+      {
+        "id": "",
+        "processCode": "CANCEL",
+      },
+    ],
+    "processDoc": {
+      "processCode": "TOCART",
+      "processEndDate": "",
+      "processStartDate": "",
+    },
+    "processingBranchCode": "",
+    "processingDepartmentCode": "",
+    "utility": {
+      "amountFullCur": 0,
+      "currencyTariff": "RUB",
+      "priority": 1,
+    },
+    "vatDocumentType": {
+      "amountFullNds": 0,
+      "amountNdsCur": 0,
+      "vatRate": 0,
+    },
+  },
+  "metadata": {
+    "systemCode": "",
+    "timestamp": "",
+    "uuid": "",
+  },
+}
+`;

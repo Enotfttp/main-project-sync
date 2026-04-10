@@ -9,6 +9,15 @@ import prettier from "eslint-config-prettier";
 export default tseslint.config(
   { ignores: ["dist"] },
   {
+    files: ["test/**/*.{ts,tsx}"],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.vitest,
+      },
+    },
+  },
+  {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
     languageOptions: {

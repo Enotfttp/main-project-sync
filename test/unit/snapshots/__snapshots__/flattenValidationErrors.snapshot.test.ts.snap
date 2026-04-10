@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`flattenValidationErrors (snapshot) > вложенные ошибки 1`] = `
+[
+  "metadata.uuid: пусто",
+  "metadata.timestamp: пусто",
+  "comcMessages[0].documentSourceGuid: нужен guid",
+]
+`;

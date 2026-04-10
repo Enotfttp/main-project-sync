@@ -7,7 +7,7 @@ export type DocumentFormErrors = Partial<
   Record<keyof DocumentFullInfoDto, string | undefined>
 >;
 
-const ALL_FIELDS: (keyof DocumentFullInfoDto)[] = [
+export const ALL_FIELDS: (keyof DocumentFullInfoDto)[] = [
   "id",
   "status",
   "orderStatus",
@@ -59,7 +59,7 @@ const ALL_FIELDS: (keyof DocumentFullInfoDto)[] = [
   "updatedAt",
 ];
 
-const NUMBER_FIELDS: (keyof DocumentFullInfoDto)[] = [
+export const NUMBER_FIELDS: (keyof DocumentFullInfoDto)[] = [
   "amountFullCur",
   "amountCur",
   "vatDocumentVatRate",
