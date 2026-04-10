@@ -9,13 +9,6 @@ import {
 } from "@admiral-ds/react-ui";
 import * as React from "react";
 import { ThemeProvider } from "styled-components";
-import styled from "styled-components";
-
-const ScrollableContent = styled.div`
-  max-height: min(75vh, 700px);
-  overflow-y: auto;
-  overflow-x: hidden;
-`;
 
 interface IModal extends Omit<ModalProps, "children"> {
   isOpen: boolean;
@@ -49,9 +42,7 @@ export const Modal = ({
           <ModalTitle style={{ marginBottom: "20px" }} id="modal-title">
             <T font={titleFont}>{title}</T>
           </ModalTitle>
-          <ModalContent>
-            <ScrollableContent>{children.contentChildren}</ScrollableContent>
-          </ModalContent>
+          <ModalContent>{children.contentChildren}</ModalContent>
           {children?.btnChildren && (
             <ModalButtonPanel>{children.btnChildren}</ModalButtonPanel>
           )}
