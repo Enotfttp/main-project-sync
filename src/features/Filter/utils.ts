@@ -10,7 +10,7 @@ export const filterData = <T extends DataRecord>(
   filters: FilterValue,
 ): T[] => {
   return data.filter((item) => {
-    Object.entries(filters).every(([key, value]) => {
+    return Object.entries(filters).every(([key, value]) => {
       const itemValue = item[key];
 
       if (value === null || value === undefined) {
@@ -54,7 +54,7 @@ export const parseDateString = (dateStr: string): Date | null => {
   try {
     const [day, month, year] = dateStr.split(".").map(Number);
     if (day && month && year) {
-      return new Date(year, month, day);
+      return new Date(year, month - 1, day);
     }
   } catch {
     return null;

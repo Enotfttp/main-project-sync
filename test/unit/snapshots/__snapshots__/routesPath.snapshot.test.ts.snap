@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`routesPath (snapshot) > структура маршрутов стабильна 1`] = `
+{
+  "artemis": {
+    "label": "Артемис",
+    "root": "/artemisTipp",
+  },
+  "documents": {
+    "label": "Документы",
+    "root": "/documents",
+  },
+  "root": "/",
+}
+`;
