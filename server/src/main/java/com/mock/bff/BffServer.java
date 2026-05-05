@@ -34,7 +34,12 @@ public class BffServer {
         }
         return DEFAULT_MOCK_BASE;
     }
-    private static final Set<String> RESTRICTED_HEADERS = Set.of("connection", "content-length", "expect", "host", "upgrade");
+    private static final Set<String> REQUEST_RESTRICTED_HEADERS = Set.of(
+        "connection", "content-length", "expect", "host", "upgrade", "transfer-encoding"
+    );
+    private static final Set<String> RESPONSE_RESTRICTED_HEADERS = Set.of(
+        "connection", "content-length", "transfer-encoding", "upgrade", "keep-alive", "te", "trailer"
+    );
 
     public static void main(String[] args) throws Exception {
         Path root = Path.of(System.getenv().getOrDefault("STATIC_ROOT", "dist"));
@@ -143,13 +148,16 @@ public class BffServer {
             ctx.body().isEmpty() ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(ctx.body()));
 
         ctx.headerMap().forEach((k, v) -> {
-            if (RESTRICTED_HEADERS.contains(k.toLowerCase())) return;
+            if (REQUEST_RESTRICTED_HEADERS.contains(k.toLowerCase())) return;
             if (v != null && !v.isBlank()) rb.header(k, v);
         });
         // Host задаётся автоматически из URI, явная установка запрещена в Java HttpClient
 
         var resp = client.send(rb.build(), HttpResponse.BodyHandlers.ofString());
-        resp.headers().map().forEach((k, v) -> v.forEach(val -> ctx.header(k, val)));
+        resp.headers().map().forEach((k, v) -> {
+            if (RESPONSE_RESTRICTED_HEADERS.contains(k.toLowerCase())) return;
+            v.forEach(val -> ctx.header(k, val));
+        });
         ctx.status(resp.statusCode()).result(resp.body());
     }
 }
