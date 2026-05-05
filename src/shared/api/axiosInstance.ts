@@ -29,7 +29,7 @@ export const axiosInstance = <T>(config: AxiosRequestConfig): Promise<T> => {
 
   const promise = AXIOS_INSTANCE({
     ...config,
-    cancelToken: source.token,
+    ...(config.signal ? {} : { cancelToken: source.token }),
   }).then(({ data }) => data);
 
   promise["cancel"] = () => {
