@@ -1,6 +1,5 @@
 import { getDocumentFullInfoFields } from "./fields";
 import { StyledBtnBlock, StyledFieldsBlock } from "./ModalDocument.styled";
-import { IModalDocumentParams } from "./ModalDocument.types";
 import { Button, Tooltip } from "@admiral-ds/react-ui";
 import {
   type DocumentFullInfoDto,
@@ -12,6 +11,7 @@ import { renderField } from "@features/Fields/RenderFields";
 import { useModalManager } from "@features/ModalRouting/useModalManager";
 import { toLocalISOString } from "@shared/utils/utils";
 import { useQueryClient } from "@tanstack/react-query";
+import { IModalDocumentParams } from "@widgets/Modals";
 import type { FormApi } from "final-form";
 import arrayMutators from "final-form-arrays";
 import React from "react";
@@ -36,9 +36,9 @@ export const ModalDocument = ({ id }: IModalDocumentParams) => {
 
   const onSubmit = (values: DocumentFullInfoDto) => {
     const rawDate = values?.documentDate;
-    let formattedDate = "";
+    let formattedDate = rawDate;
 
-    if (rawDate) {
+    if (rawDate && rawDate?.includes(".")) {
       const [day, month, year] = rawDate.split(".");
       formattedDate = `${year}-${month}-${day}`;
     }

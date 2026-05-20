@@ -88,11 +88,23 @@ export const TableSection: FC<IProps> = ({ listValue }) => {
       showDividerForLastColumn
       showBorders
       showLastRowUnderline
+      virtualScroll={
+        rowList?.length
+          ? {
+              fixedRowHeight: 40,
+            }
+          : undefined
+      }
       queryKey={documentsQueryKey}
       rowList={finalRowList}
       onRowClick={handleRowClick}
       columnList={columnList}
       showRowsActions
+      style={{
+        height: rowList?.length ? "calc(100vh - 400px)" : "auto",
+        maxHeight: "calc(100vh - 400px)",
+        overflowX: "hidden",
+      }}
     />
   );
 };
