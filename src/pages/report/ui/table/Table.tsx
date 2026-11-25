@@ -6,7 +6,7 @@ import { MissingDocumentsTable } from "@pages/report/ui/missing-documents-row/Mi
 import { resolveChildPath } from "@shared/lib";
 import { TableSort, useServerSort } from "@shared/ui";
 import { FC, useCallback, useEffect, useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 interface IProps {
   onTotalElementsChange: (totalElements?: number) => void;
@@ -15,6 +15,9 @@ interface IProps {
 export const Table: FC<IProps> = ({ onTotalElementsChange }) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const [searchParams] = useSearchParams();
+  const dateFrom = searchParams.get("dateFrom");
+  const dateTo = searchParams.get("dateTo");
 
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const { page, sort, handlePaginationChange, handleSortChange } =
@@ -24,6 +27,8 @@ export const Table: FC<IProps> = ({ onTotalElementsChange }) => {
     pathname: pathname,
     page,
     sort,
+    ...(dateFrom ? { dateFrom: dateFrom as IsoDate } : {}),
+    ...(dateTo ? { dateTo: dateTo as IsoDate } : {}),
   });
 
   useEffect(() => {
@@ -33,7 +38,8 @@ export const Table: FC<IProps> = ({ onTotalElementsChange }) => {
   const rows = useMemo(
     () =>
       data?.content.map((item) => {
-        const id = item.documentId ?? `${item.requestId}:${item.scheduleSourceGuid}`;
+        const id =
+          item.documentId ?? `${item.requestId}:${item.scheduleSourceGuid}`;
         const missing = !item.documentId;
 
         return {
