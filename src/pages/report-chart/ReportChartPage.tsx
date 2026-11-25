@@ -1,12 +1,12 @@
-import { Button } from "@admiral-ds/react-ui";
-import { routesPath } from "@app/routes";
+import { List, PeriodModal } from "./ui";
+import { useModal } from "@features/modal";
 import { Container, Page, PageBack } from "@shared/ui";
-import { FC, useState } from "react";
+import { FC } from "react";
 import { useNavigate } from "react-router-dom";
 
 const ReportChartPage: FC = () => {
   const navigate = useNavigate();
-  const [reportPath, setReportPath] = useState();
+  const { id: link, open, close } = useModal();
 
   const handleConfirm = ({
     dateFrom,
@@ -15,28 +15,23 @@ const ReportChartPage: FC = () => {
     dateFrom: IsoDate;
     dateTo: IsoDate;
   }) => {
-    if (!reportPath) return;
     navigate({
-      pathname: reportPath,
+      pathname: link,
       search: new URLSearchParams({ dateFrom, dateTo }).toString(),
     });
   };
 
-  const handleClick1 = () => {
-    navigate(routesPath.report.createdOrAcceptedDocuments.root);
-  };
-
-  const handleClick2 = () => {
-    navigate(routesPath.report.cardIndexControl.root);
-  };
-
   return (
-    <Page>
-      <PageBack />
-      <Button onClick={handleClick1}>createdOrAcceptedDocuments</Button>
-      <Button onClick={handleClick2}>cardIndexControl</Button>
-      <Container>ReportChartPage</Container>
-    </Page>
+    <>
+      <Page>
+        <PageBack />
+        <Container>
+          ReportChartPage
+          <List openModal={open} />
+        </Container>
+      </Page>
+      {link && <PeriodModal onClose={close} onConfirm={handleConfirm} />}
+    </>
   );
 };
 
