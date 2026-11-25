@@ -39,28 +39,43 @@ class ReportsService {
   }
 
   async getReportsErrorComcRequests({
+    dateFrom,
+    dateTo,
     ...listParams
   }: TReportsRequest): Promise<TReportsPaginationResponse> {
-    const response = await axiosInstance.get(`/reports/error-comc-requests`, {
-      params: toListParams(listParams),
-    });
+    const response = await axiosInstance.post(
+      `/reports/error-comc-requests`,
+      { dateFrom, dateTo },
+      {
+        params: toListParams(listParams),
+      },
+    );
     return response.data;
   }
 
   async getReportsCardIndexControl({
+    dateFrom,
+    dateTo,
     ...listParams
   }: TReportsRequest): Promise<TReportsPaginationResponse> {
-    const response = await axiosInstance.get(`/reports/card-index-control`, {
-      params: toListParams(listParams),
-    });
+    const response = await axiosInstance.post(
+      `/reports/card-index-control`,
+      { dateFrom, dateTo },
+      {
+        params: toListParams(listParams),
+      },
+    );
     return response.data;
   }
 
   async getReportsValidationErrorDocuments({
+    dateFrom,
+    dateTo,
     ...listParams
   }: TReportsRequest): Promise<TReportsPaginationResponse> {
-    const response = await axiosInstance.get(
+    const response = await axiosInstance.post(
       `/reports/validation-error-documents`,
+      { dateFrom, dateTo },
       {
         params: toListParams(listParams),
       },
@@ -69,10 +84,13 @@ class ReportsService {
   }
 
   async getReportsCreatedOrAcceptedDocuments({
+    dateFrom,
+    dateTo,
     ...listParams
   }: TReportsRequest): Promise<TReportsPaginationResponse> {
-    const response = await axiosInstance.get(
+    const response = await axiosInstance.post(
       `/reports/created-or-accepted-documents`,
+      { dateFrom, dateTo },
       {
         params: toListParams(listParams),
       },

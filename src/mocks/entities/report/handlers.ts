@@ -12,6 +12,19 @@ import {
 } from "@mocks/lib";
 import { delay, http, HttpResponse } from "msw";
 
+type TReportPeriod = {
+  dateFrom?: IsoDate;
+  dateTo?: IsoDate;
+};
+
+const byDocumentPeriod = (items: IReportInfo[], filters?: TReportPeriod) =>
+  items.filter((item) => {
+    if (!item.documentDate) return true;
+    if (filters?.dateFrom && item.documentDate < filters.dateFrom) return false;
+    if (filters?.dateTo && item.documentDate < filters.dateTo) return false;
+    return true;
+  });
+
 export const handlers = [
   /** response */
   http.get(
@@ -65,12 +78,14 @@ export const handlers = [
   ),
 
   /** response */
-  http.get(apiPath("/reports/error-comc-requests"), async ({ request }) => {
+  http.post(apiPath("/reports/error-comc-requests"), async ({ request }) => {
     await delay();
-    const { filters, page, sort } = await readListRequest<object, IReportInfo>(
-      request,
-    );
-    const items = filterItems(reportDb.all(), filters);
+    const { filters, page, sort } = await readListRequest<
+      TReportPeriod,
+      IReportInfo
+    >(request);
+
+    const items = byDocumentPeriod(reportDb.all(), filters);
 
     return HttpResponse.json<TReportsPaginationResponse>(
       paginate(sortItems(items, sort), page),
@@ -78,12 +93,14 @@ export const handlers = [
   }),
 
   /** response */
-  http.get(apiPath("/reports/card-index-control"), async ({ request }) => {
+  http.post(apiPath("/reports/card-index-control"), async ({ request }) => {
     await delay();
-    const { filters, page, sort } = await readListRequest<object, IReportInfo>(
-      request,
-    );
-    const items = filterItems(reportDb.all(), filters);
+    const { filters, page, sort } = await readListRequest<
+      TReportPeriod,
+      IReportInfo
+    >(request);
+
+    const items = byDocumentPeriod(reportDb.all(), filters);
 
     return HttpResponse.json<TReportsPaginationResponse>(
       paginate(sortItems(items, sort), page),
@@ -91,15 +108,16 @@ export const handlers = [
   }),
 
   /** response */
-  http.get(
+  http.post(
     apiPath("/reports/validation-error-documents"),
     async ({ request }) => {
       await delay();
       const { filters, page, sort } = await readListRequest<
-        object,
+        TReportPeriod,
         IReportInfo
       >(request);
-      const items = filterItems(reportDb.all(), filters);
+
+      const items = byDocumentPeriod(reportDb.all(), filters);
 
       return HttpResponse.json<TReportsPaginationResponse>(
         paginate(sortItems(items, sort), page),
@@ -108,15 +126,16 @@ export const handlers = [
   ),
 
   /** response */
-  http.get(
+  http.post(
     apiPath("/reports/created-or-accepted-documents"),
     async ({ request }) => {
       await delay();
       const { filters, page, sort } = await readListRequest<
-        object,
+        TReportPeriod,
         IReportInfo
       >(request);
-      const items = filterItems(reportDb.all(), filters);
+
+      const items = byDocumentPeriod(reportDb.all(), filters);
 
       return HttpResponse.json<TReportsPaginationResponse>(
         paginate(sortItems(items, sort), page),

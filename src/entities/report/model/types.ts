@@ -28,4 +28,6 @@ export type TReportsPaginationResponse =
 
 export type TReportsRequest = TFilterPaginationRequest<object, IReportInfo> & {
   pathname: Location["pathname"];
+  dateFrom?: IsoDate;
+  dateTo?: IsoDate;
 };
