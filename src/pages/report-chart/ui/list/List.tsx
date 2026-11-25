@@ -1,7 +1,7 @@
 import { ReportTag } from "./List.styled";
+import { reportList } from "../../lib/list";
 import { SystemSmallArrowRightOutline } from "@admiral-ds/icons";
 import { Tags } from "@admiral-ds/react-ui";
-import { reportList } from "@pages/report-chart/lib/list.ts";
 import { FC } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -33,7 +33,11 @@ export const List: FC<IProps> = ({ openModal }) => {
       onClick={(event) => handleClickTag(event.currentTarget.id)}
     >
       {reportList.map((elem) => (
-        <ReportTag id={elem.id} statusIcon={<SystemSmallArrowRightOutline />}>
+        <ReportTag
+          id={elem.id}
+          statusIcon={<SystemSmallArrowRightOutline />}
+          key={elem.id}
+        >
           {elem.label}
         </ReportTag>
       ))}
