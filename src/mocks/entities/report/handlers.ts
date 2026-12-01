@@ -1,6 +1,12 @@
-import { reportDb } from "./factory";
+import {
+  createReportStatistics,
+  reportDb,
+  toReportStatisticsToday,
+} from "./factory";
 import {
   IReportInfo,
+  IReportStatistics,
+  IReportStatisticsToday,
   TReportsPaginationResponse,
 } from "@entities/report/model";
 import {
@@ -142,4 +148,20 @@ export const handlers = [
       );
     },
   ),
+
+  /** response */
+  http.get(apiPath("/reports/payment-schedule-statuses"), async () => {
+    await delay();
+    const statistics = createReportStatistics();
+
+    return HttpResponse.json<IReportStatistics>(statistics);
+  }),
+
+  /** response */
+  http.get(apiPath("/reports/payment-schedule-today"), async () => {
+    await delay();
+    const statistics = toReportStatisticsToday(createReportStatistics());
+
+    return HttpResponse.json<IReportStatisticsToday>(statistics);
+  }),
 ];

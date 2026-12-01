@@ -1,4 +1,9 @@
-import { TReportsPaginationResponse, TReportsRequest } from "../model";
+import {
+  IReportStatistics,
+  IReportStatisticsToday,
+  TReportsPaginationResponse,
+  TReportsRequest,
+} from "../model";
 import { reportsService } from "./api";
 import { routesPath } from "@app/routes";
 import { useQuery, UseQueryOptions } from "@tanstack/react-query";
@@ -64,6 +69,32 @@ const getReportsQueryOptions = (params: TReportsRequest) => {
     queryFn: () => queryFn(params),
   };
 };
+
+export const useGetReportStatistics = (
+  options?: Omit<
+    UseQueryOptions<IReportStatistics, Error>,
+    "queryKey" | "queryFn"
+  >,
+) =>
+  useQuery({
+    queryKey: ["reports", "payment-schedule-statuses"],
+    queryFn: () => reportsService.getReportStatistics(),
+    ...options,
+    throwOnError: true,
+  });
+
+export const useGetReportStatisticsToday = (
+  options?: Omit<
+    UseQueryOptions<IReportStatisticsToday, Error>,
+    "queryKey" | "queryFn"
+  >,
+) =>
+  useQuery({
+    queryKey: ["reports", "payment-schedule-today"],
+    queryFn: () => reportsService.getReportStatisticsToday(),
+    ...options,
+    throwOnError: true,
+  });
 
 export const useGetReports = (
   params: TReportsRequest,
