@@ -31,3 +31,12 @@ export type TReportsRequest = TFilterPaginationRequest<object, IReportInfo> & {
   dateFrom?: IsoDate;
   dateTo?: IsoDate;
 };
+
+
+export interface IReportStatistics {
+  countCreatedStutus?:number,
+  countProcessedStutus?:number,
+  countCompletedStutus?:number,
+  countCancelStutus?:number,
+  countErrorStutus?:number,
+}

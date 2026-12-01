@@ -1,6 +1,7 @@
 import { reportDb } from "./factory";
 import {
   IReportInfo,
+  IReportStatistics,
   TReportsPaginationResponse,
 } from "@entities/report/model";
 import {
@@ -24,6 +25,14 @@ const byDocumentPeriod = (items: IReportInfo[], filters?: TReportPeriod) =>
     if (filters?.dateTo && item.documentDate < filters.dateTo) return false;
     return true;
   });
+
+const statistics: IReportStatistics = {
+  countCreatedStutus: 80,
+  countProcessedStutus: 35,
+  countCompletedStutus: 45,
+  countCancelStutus: 60,
+  countErrorStutus: 65,
+};
 
 export const handlers = [
   /** response */
@@ -142,4 +151,16 @@ export const handlers = [
       );
     },
   ),
+
+  /** response */
+  http.get(apiPath("/reports/payment-schedule-statuses"), async () => {
+    await delay();
+    return HttpResponse.json<IReportStatistics>(statistics);
+  }),
+
+  /** response */
+  http.get(apiPath("/reports/payment-schedule-today"), async () => {
+    await delay();
+    return HttpResponse.json<IReportStatistics>(statistics);
+  }),
 ];

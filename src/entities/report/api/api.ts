@@ -1,4 +1,4 @@
-import { TReportsPaginationResponse, TReportsRequest } from "../model";
+import { TReportsPaginationResponse, TReportsRequest, IReportStatistics } from "../model";
 import { axiosInstance, toListParams } from "@shared/api";
 
 class ReportsService {
@@ -97,6 +97,21 @@ class ReportsService {
     );
     return response.data;
   }
+
+  async getReportStatistics(): Promise<IReportStatistics> {
+    const response = await axiosInstance.get(
+      `/reports/payment-schedule-statuses`
+    );
+    return response.data;
+  }
+
+  async getReportStatisticsToday(): Promise<IReportStatistics> {
+    const response = await axiosInstance.get(
+      `/reports/payment-schedule-today`
+    );
+    return response.data;
+  }
+
 }
 
 export const reportsService = new ReportsService();
