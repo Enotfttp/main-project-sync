@@ -2,6 +2,7 @@ import {
   DropdownProvider,
   FontsVTBGroup,
   LIGHT_THEME,
+  LightThemeCssVars,
 } from "@admiral-ds/react-ui";
 import { AppRouter, GlobalStyle } from "@app/index";
 import { enableMocking } from "@mocks/index";
@@ -37,6 +38,7 @@ enableMocking().then(() => {
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
       <ThemeProvider theme={LIGHT_THEME}>
+        <LightThemeCssVars />
         <GlobalStyle />
         <DropdownProvider>
           <FontsVTBGroup />
