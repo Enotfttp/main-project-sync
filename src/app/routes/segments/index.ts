@@ -6,3 +6,4 @@ export { SCHEDULE_INFO_PATH } from "./schedule-info";
 export { PERIOD_PATH } from "./period";
 export { HISTORY_PATH } from "./history";
 export { REQUEST_INFO_PATH } from "./request-info";
+export { REPORT_PATH } from "./report";

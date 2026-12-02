@@ -80,7 +80,7 @@ export const PackageDetails: FC<IProps> = ({ id, onClose }) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  const optionPath = resolveChildPath(pathname, "option", { id });
+  const optionPath = resolveChildPath(pathname, "option", { idPackage: id });
 
   const handleRedirect = () => {
     if (optionPath) navigate(optionPath);
