@@ -7,14 +7,10 @@ import { useGetRequest } from "@entities/request/api/hook";
 import { mapEventType, mapResultType } from "@entities/request/model";
 import { RequestStatusTag } from "@entities/request/ui";
 import { Modal } from "@features/modal";
-import { normalizedDate } from "@shared/lib";
+import { normalizedDate, resolveChildPath } from "@shared/lib";
 import { InfoRow, SectionInfo } from "@shared/ui";
 import { FC, useEffect, useState } from "react";
-import {
-  generatePath,
-  Link as RouterLink,
-  useNavigate,
-} from "react-router-dom";
+import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
 
 interface IProps {
   id: string;
@@ -26,6 +22,37 @@ const RequestInfo: FC<{ id: string; onOpenMessage: () => void }> = ({
   onOpenMessage,
 }) => {
   const { data } = useGetRequest(id as UUID);
+  const { pathname } = useLocation();
+
+  const handleScheduleInfoRedirect = (scheduleSourceGuid: UUID) => {
+    const scheduleInfoPath = resolveChildPath(pathname, "scheduleInfo", {
+      id,
+      idSchedule: scheduleSourceGuid,
+    });
+
+    if (scheduleInfoPath) return scheduleInfoPath;
+    return "";
+  };
+
+  const handlePackageInfoRedirect = (packageSubscriptionId: number) => {
+    const packageInfoPath = resolveChildPath(pathname, "packageInfo", {
+      id,
+      idPackage: String(packageSubscriptionId),
+    });
+
+    if (packageInfoPath) return packageInfoPath;
+    return "";
+  };
+
+  const handleOptionInfoRedirect = (optionSubscriptionId: number) => {
+    const optionInfoPath = resolveChildPath(pathname, "optionInfo", {
+      id,
+      idOption: String(optionSubscriptionId),
+    });
+
+    if (optionInfoPath) return optionInfoPath;
+    return "";
+  };
 
   return (
     <>
@@ -34,10 +61,7 @@ const RequestInfo: FC<{ id: string; onOpenMessage: () => void }> = ({
         <InfoRow label="Идентификатор графика оплат">
           <Link
             as={RouterLink}
-            to={generatePath(routesPath.request.detail.schedule.root, {
-              id,
-              idSchedule: data.scheduleSourceGuid,
-            })}
+            to={handleScheduleInfoRedirect(data.scheduleSourceGuid)}
             dimension="s"
             appearance="primary"
           >
@@ -47,10 +71,7 @@ const RequestInfo: FC<{ id: string; onOpenMessage: () => void }> = ({
         <InfoRow label="Идентификатор пакета услуг">
           <Link
             as={RouterLink}
-            to={generatePath(routesPath.request.detail.package.root, {
-              id,
-              idPackage: String(data.packageSubscriptionId),
-            })}
+            to={handlePackageInfoRedirect(data.packageSubscriptionId)}
             dimension="s"
             appearance="primary"
           >
@@ -61,10 +82,7 @@ const RequestInfo: FC<{ id: string; onOpenMessage: () => void }> = ({
           <InfoRow label="Идентификатор дополнительной опцииг">
             <Link
               as={RouterLink}
-              to={generatePath(routesPath.request.detail.option.root, {
-                id,
-                idOption: String(data.optionSubscriptionId),
-              })}
+              to={handleOptionInfoRedirect(data.optionSubscriptionId)}
               dimension="s"
               appearance="primary"
             >
@@ -115,11 +133,16 @@ const RequestInfo: FC<{ id: string; onOpenMessage: () => void }> = ({
 
 export const RequestDetails: FC<IProps> = ({ id, onClose }) => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const [isMessageOpen, setMessageOpen] = useState(false);
 
   const handleRedirect = () => {
-    navigate(generatePath(routesPath.request.detail.history.root, { id }));
+    const requestHistoryPath = resolveChildPath(pathname, "history", {
+      id,
+    });
+
+    if (requestHistoryPath) navigate(requestHistoryPath);
   };
 
   useEffect(() => {

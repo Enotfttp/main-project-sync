@@ -138,7 +138,7 @@ const findChildRoute = (route: TRouteNode, childKey: string) => {
   const direct = route.children[childKey];
   if (direct) return direct;
 
-  // Карточка — модалка, текущий адрес остаётся списком. Следующая страница лежит в detail.
+  // Карточка — модалка, текущий адрес остаётся списком. Следующая страница лежит в details.
   return route.children.detail?.children[childKey] ?? null;
 };
 export const resolvePageNavigation = (

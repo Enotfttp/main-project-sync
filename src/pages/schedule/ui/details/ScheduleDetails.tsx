@@ -11,14 +11,10 @@ import { useGetSchedule } from "@entities/schedule/api/hook";
 import { mapEventType, mapProcessCode } from "@entities/schedule/model";
 import { ScheduleStatusTag } from "@entities/schedule/ui";
 import { Modal } from "@features/modal";
-import { normalizedDate } from "@shared/lib";
+import { normalizedDate, resolveChildPath } from "@shared/lib";
 import { InfoRow, SectionInfo } from "@shared/ui";
 import { FC } from "react";
-import {
-  generatePath,
-  Link as RouterLink,
-  useNavigate,
-} from "react-router-dom";
+import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
 
 interface IProps {
   id: string;
@@ -27,8 +23,29 @@ interface IProps {
 
 const ScheduleInfo: FC<{ id: string }> = ({ id }) => {
   const { data } = useGetSchedule(id as UUID);
+  const { pathname } = useLocation();
 
   if (!data) return;
+
+  const handlePackageInfoRedirect = (packageSubscriptionId: number) => {
+    const packageInfoPath = resolveChildPath(pathname, "packageInfo", {
+      id,
+      idPackage: String(packageSubscriptionId),
+    });
+
+    if (packageInfoPath) return packageInfoPath;
+    return "";
+  };
+
+  const handleOptionInfoRedirect = (optionSubscriptionId: number) => {
+    const optionInfoPath = resolveChildPath(pathname, "optionInfo", {
+      id,
+      idOption: String(optionSubscriptionId),
+    });
+
+    if (optionInfoPath) return optionInfoPath;
+    return "";
+  };
 
   return (
     <>
@@ -65,10 +82,9 @@ const ScheduleInfo: FC<{ id: string }> = ({ id }) => {
         <InfoRow label="Идентификатор">
           <Link
             as={RouterLink}
-            to={generatePath(routesPath.schedule.detail.package.root, {
-              id,
-              idPackage: String(data.packageInfo.packageSubscriptionId),
-            })}
+            to={handlePackageInfoRedirect(
+              data.packageInfo.packageSubscriptionId,
+            )}
             dimension="s"
             appearance="primary"
           >
@@ -88,10 +104,9 @@ const ScheduleInfo: FC<{ id: string }> = ({ id }) => {
           <InfoRow label="Идентификатор">
             <Link
               as={RouterLink}
-              to={generatePath(routesPath.schedule.detail.option.root, {
-                id,
-                idOption: String(data.optionInfo.optionSubscriptionId),
-              })}
+              to={handleOptionInfoRedirect(
+                data.optionInfo.optionSubscriptionId,
+              )}
               dimension="s"
               appearance="primary"
             >
@@ -139,9 +154,14 @@ const ScheduleInfo: FC<{ id: string }> = ({ id }) => {
 
 export const ScheduleDetails: FC<IProps> = ({ id, onClose }) => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const handleRedirect = () => {
-    navigate(generatePath(routesPath.schedule.detail.period.root, { id }));
+    const periodPath = resolveChildPath(pathname, "period", {
+      id,
+    });
+
+    if (periodPath) navigate(periodPath);
   };
 
   return (

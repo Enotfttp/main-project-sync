@@ -11,7 +11,7 @@ export const routesPath = {
         root: "/requests/:id/history",
         label: "История по запросу №:id",
       },
-      schedule: {
+      scheduleInfo: {
         root: "/requests/:id/schedules/:idSchedule",
         label: "Информация по графику",
         period: {
@@ -34,7 +34,7 @@ export const routesPath = {
             },
           },
         },
-        package: {
+        packageInfo: {
           root: "/requests/:id/schedules/:idSchedule/package/:idPackage",
           label: "Информация по пакету",
           document: {
@@ -79,7 +79,7 @@ export const routesPath = {
             },
           },
         },
-        option: {
+        optionInfo: {
           root: "/requests/:id/schedules/:idSchedule/option/:idOption",
           label: "Информация по опции",
           document: {
@@ -100,7 +100,7 @@ export const routesPath = {
           },
         },
       },
-      package: {
+      packageInfo: {
         root: "/requests/:id/package/:idPackage",
         label: "Информация по пакету",
         option: {
@@ -144,7 +144,7 @@ export const routesPath = {
           },
         },
       },
-      option: {
+      optionInfo: {
         root: "/requests/:id/option/:idOption",
         label: "Информация по опции",
         document: {
@@ -172,7 +172,7 @@ export const routesPath = {
     detail: {
       root: "/schedules?id=:id",
       label: "Подробная информация по графику",
-      package: {
+      packageInfo: {
         root: "/schedules/:id/package/:idPackage",
         label: "Информация по пакету",
         option: {
@@ -212,7 +212,7 @@ export const routesPath = {
           },
         },
       },
-      option: {
+      optionInfo: {
         root: "/schedules/:id/option/:idOption",
         label: "Информация по опции",
         document: {
@@ -312,6 +312,8 @@ export const routesPath = {
         root: "/reports/notIncomedMonthsComissions/:idDocument",
         label: "Информация по документу",
       },
+      scheduleInfo: {},
+      requestInfo: {},
     },
     notIncomedAdvancedComissions: {
       root: "/reports/notIncomedAdvancedComissions",

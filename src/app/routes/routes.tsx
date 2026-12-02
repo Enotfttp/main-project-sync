@@ -37,55 +37,60 @@ const page = (
 });
 
 const PackageInfoPages = [
-  routesPath.request.detail.package.root,
-  routesPath.request.detail.schedule.package.root,
-  routesPath.schedule.detail.package.root,
+  routesPath.request.detail.packageInfo.root,
+  routesPath.request.detail.scheduleInfo.packageInfo.root,
+  routesPath.schedule.detail.packageInfo.root,
 ].map((path) => page(path, PackageInfoPage));
 
 const OptionInfoPages = [
-  routesPath.request.detail.option.root,
-  routesPath.request.detail.schedule.option.root,
-  routesPath.schedule.detail.option.root,
+  routesPath.request.detail.optionInfo.root,
+  routesPath.request.detail.scheduleInfo.optionInfo.root,
+  routesPath.schedule.detail.optionInfo.root,
 ].map((path) => page(path, OptionInfoPage));
 
 const OptionPages = [
-  routesPath.request.detail.package.option.root,
-  routesPath.request.detail.schedule.package.option.root,
-  routesPath.schedule.detail.package.option.root,
+  routesPath.request.detail.packageInfo.option.root,
+  routesPath.request.detail.scheduleInfo.packageInfo.option.root,
+  routesPath.schedule.detail.packageInfo.option.root,
   routesPath.package.detail.option.root,
 ].map((path) => page(path, OptionPage));
 
 const PeriodPages = [
-  routesPath.request.detail.schedule.period.root,
+  routesPath.request.detail.scheduleInfo.period.root,
   routesPath.schedule.detail.period.root,
 ].map((path) => page(path, PeriodPage));
 
 const DocumentPages = [
-  routesPath.request.detail.schedule.period.document.root,
-  routesPath.request.detail.schedule.package.document.root,
-  routesPath.request.detail.schedule.package.option.detail.document.root,
-  routesPath.request.detail.schedule.option.document.root,
-  routesPath.request.detail.package.option.detail.document.root,
-  routesPath.request.detail.package.document.root,
-  routesPath.request.detail.option.document.root,
+  routesPath.request.detail.scheduleInfo.period.document.root,
+  routesPath.request.detail.scheduleInfo.packageInfo.document.root,
+  routesPath.request.detail.scheduleInfo.packageInfo.option.detail.document
+    .root,
+  routesPath.request.detail.scheduleInfo.optionInfo.document.root,
+  routesPath.request.detail.packageInfo.option.detail.document.root,
+  routesPath.request.detail.packageInfo.document.root,
+  routesPath.request.detail.optionInfo.document.root,
   routesPath.schedule.detail.period.document.root,
-  routesPath.schedule.detail.package.option.document.root,
-  routesPath.schedule.detail.package.document.root,
-  routesPath.schedule.detail.option.document.root,
+  routesPath.schedule.detail.packageInfo.option.document.root,
+  routesPath.schedule.detail.packageInfo.document.root,
+  routesPath.schedule.detail.optionInfo.document.root,
   routesPath.package.detail.option.detail.document.root,
   routesPath.package.detail.document.root,
-  routesPath.request.detail.schedule.period.document.detail.documentUnion.root,
-  routesPath.request.detail.schedule.package.document.detail.documentUnion.root,
-  routesPath.request.detail.schedule.package.option.detail.document.detail
-    .documentUnion.root,
-  routesPath.request.detail.schedule.option.document.detail.documentUnion.root,
-  routesPath.request.detail.package.option.detail.document.detail.documentUnion
+  routesPath.request.detail.scheduleInfo.period.document.detail.documentUnion
     .root,
-  routesPath.request.detail.package.document.detail.documentUnion.root,
-  routesPath.request.detail.option.document.detail.documentUnion.root,
-  routesPath.schedule.detail.package.option.document.detail.documentUnion.root,
-  routesPath.schedule.detail.package.document.detail.documentUnion.root,
-  routesPath.schedule.detail.option.document.detail.documentUnion.root,
+  routesPath.request.detail.scheduleInfo.packageInfo.document.detail
+    .documentUnion.root,
+  routesPath.request.detail.scheduleInfo.packageInfo.option.detail.document
+    .detail.documentUnion.root,
+  routesPath.request.detail.scheduleInfo.optionInfo.document.detail
+    .documentUnion.root,
+  routesPath.request.detail.packageInfo.option.detail.document.detail
+    .documentUnion.root,
+  routesPath.request.detail.packageInfo.document.detail.documentUnion.root,
+  routesPath.request.detail.optionInfo.document.detail.documentUnion.root,
+  routesPath.schedule.detail.packageInfo.option.document.detail.documentUnion
+    .root,
+  routesPath.schedule.detail.packageInfo.document.detail.documentUnion.root,
+  routesPath.schedule.detail.optionInfo.document.detail.documentUnion.root,
   routesPath.schedule.detail.period.document.detail.documentUnion.root,
   routesPath.package.detail.option.detail.document.detail.documentUnion.root,
   routesPath.package.detail.document.detail.documentUnion.root,
@@ -145,7 +150,7 @@ export const routes: RouteObject[] = [
         element: withSuspense(SchedulePage),
       },
       {
-        path: routesPath.request.detail.schedule.root,
+        path: routesPath.request.detail.scheduleInfo.root,
         element: withSuspense(ScheduleInfoPage),
       },
       {

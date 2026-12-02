@@ -2,6 +2,9 @@ import { lazy } from "react";
 
 export const MainPage = lazy(() => import("@pages/main/MainPage"));
 export const RequestPage = lazy(() => import("@pages/request/RequestPage"));
+export const RequestInfoPage = lazy(
+  () => import("@pages/request-info/RequestInfoPage"),
+);
 export const RequestHistoryPage = lazy(
   () => import("@pages/request-history/RequestHistoryPage"),
 );

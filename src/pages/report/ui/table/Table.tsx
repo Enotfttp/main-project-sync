@@ -1,7 +1,7 @@
 import { columnList } from "../../lib/columns";
 import { useGetReports } from "@entities/report/api/hook";
 import { IReportInfo } from "@entities/report/model";
-import { renderMissingDocumentsDetails } from "@pages/report/ui/missing-documents-row/MissingDocumentsRow";
+import { MissingDocumentsDetails } from "@pages/report/ui/missing-documents-row/MissingDocumentsRow";
 import { MissingDocumentsTable } from "@pages/report/ui/missing-documents-row/MissingDocumentsRow.styled";
 import { resolveChildPath } from "@shared/lib";
 import { TableSort, useServerSort } from "@shared/ui";
@@ -47,7 +47,7 @@ export const Table: FC<IProps> = ({ onTotalElementsChange }) => {
           id,
           hover: !missing,
           expanded: Boolean(expandedIds[id]),
-          expandedRowRender: renderMissingDocumentsDetails,
+          expandedRowRender: MissingDocumentsDetails,
           ...(missing ? { className: "missing-documents" } : {}),
         };
       }) ?? [],

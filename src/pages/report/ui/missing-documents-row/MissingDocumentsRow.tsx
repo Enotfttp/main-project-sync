@@ -1,16 +1,36 @@
 import { Details, IdLink, Line } from "./MissingDocumentsRow.styled";
 import { T, TableRow } from "@admiral-ds/react-ui";
-import { routesPath } from "@app/routes";
 import { IReportInfo } from "@entities/report/model";
+import { resolveChildPath } from "@shared/lib";
 import { MouseEvent } from "react";
-import { generatePath, Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useLocation } from "react-router-dom";
 
 const stopRowClick = (event: MouseEvent<HTMLAnchorElement>) => {
   event.stopPropagation();
 };
 
-export const renderMissingDocumentsDetails = (row: TableRow) => {
+export const MissingDocumentsDetails = (row: TableRow) => {
   const { requestId, scheduleSourceGuid } = row as unknown as IReportInfo;
+  const { pathname } = useLocation();
+
+  const handleScheduleInfoRedirect = () => {
+    const scheduleInfoPath = resolveChildPath(pathname, "scheduleInfo", {
+      id: requestId,
+      idSchedule: scheduleSourceGuid,
+    });
+
+    if (scheduleInfoPath) return scheduleInfoPath;
+    return "";
+  };
+
+  const handleRequestHistoryRedirect = () => {
+    const requestHistoryPath = resolveChildPath(pathname, "history", {
+      id: requestId,
+    });
+
+    if (requestHistoryPath) return requestHistoryPath;
+    return "";
+  };
 
   return (
     <Details>
@@ -18,9 +38,7 @@ export const renderMissingDocumentsDetails = (row: TableRow) => {
         <T font="Body/Body 2 Long">Идентификатор запроса:</T>
         <IdLink
           as={RouterLink}
-          to={generatePath(routesPath.request.detail.history.root, {
-            id: requestId,
-          })}
+          to={handleRequestHistoryRedirect()}
           dimension="s"
           appearance="primary"
           onClick={stopRowClick}
@@ -32,10 +50,7 @@ export const renderMissingDocumentsDetails = (row: TableRow) => {
         <T font="Body/Body 2 Long">Идентификатор графика:</T>
         <IdLink
           as={RouterLink}
-          to={generatePath(routesPath.request.detail.schedule.root, {
-            id: requestId,
-            idSchedule: scheduleSourceGuid,
-          })}
+          to={handleScheduleInfoRedirect()}
           dimension="s"
           appearance="primary"
           onClick={stopRowClick}
