@@ -153,6 +153,10 @@ export const resolvePageNavigation = (
     parentParams.idDocument = parentParams.idDocumentUnion;
   }
 
+  if (!parentParams.id && parentParams.idHistory) {
+    parentParams.id = parentParams.idHistory;
+  }
+
   const to = compilePath(matched.route.parent.pattern, parentParams);
   if (!to) return null;
 

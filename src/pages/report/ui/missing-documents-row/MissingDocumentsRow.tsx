@@ -25,7 +25,7 @@ export const MissingDocumentsDetails = (row: TableRow) => {
 
   const handleRequestHistoryRedirect = () => {
     const requestHistoryPath = resolveChildPath(pathname, "history", {
-      id: requestId,
+      idHistory: requestId,
     });
 
     if (requestHistoryPath) return requestHistoryPath;

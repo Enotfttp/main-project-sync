@@ -21,7 +21,7 @@ export const RequestInfoPage: FC = () => {
 
   const handleRequestHistoryRedirect = () => {
     const requestHistoryPath = resolveChildPath(pathname, "history", {
-      id: idRequest,
+      idHistory: idRequest,
     });
 
     if (requestHistoryPath) return navigate(requestHistoryPath);

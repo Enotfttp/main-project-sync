@@ -70,7 +70,7 @@ const DocumentPages = [
   routesPath.request.detail.packageInfo.document.root,
   routesPath.request.detail.optionInfo.document.root,
   routesPath.schedule.detail.period.document.root,
-  routesPath.schedule.detail.packageInfo.option.document.root,
+  routesPath.schedule.detail.packageInfo.option.detail.document.root,
   routesPath.schedule.detail.packageInfo.document.root,
   routesPath.schedule.detail.optionInfo.document.root,
   routesPath.package.detail.option.detail.document.root,
@@ -87,8 +87,8 @@ const DocumentPages = [
     .documentUnion.root,
   routesPath.request.detail.packageInfo.document.detail.documentUnion.root,
   routesPath.request.detail.optionInfo.document.detail.documentUnion.root,
-  routesPath.schedule.detail.packageInfo.option.document.detail.documentUnion
-    .root,
+  routesPath.schedule.detail.packageInfo.option.detail.document.detail
+    .documentUnion.root,
   routesPath.schedule.detail.packageInfo.document.detail.documentUnion.root,
   routesPath.schedule.detail.optionInfo.document.detail.documentUnion.root,
   routesPath.schedule.detail.period.document.detail.documentUnion.root,

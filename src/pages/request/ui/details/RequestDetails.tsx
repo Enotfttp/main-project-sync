@@ -139,7 +139,7 @@ export const RequestDetails: FC<IProps> = ({ id, onClose }) => {
 
   const handleRedirect = () => {
     const requestHistoryPath = resolveChildPath(pathname, "history", {
-      id,
+      idHistory: id,
     });
 
     if (requestHistoryPath) navigate(requestHistoryPath);
