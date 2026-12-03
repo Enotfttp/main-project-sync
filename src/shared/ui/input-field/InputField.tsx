@@ -59,6 +59,7 @@ export const InputFieldUI = ({
               {...input}
               {...props}
               precision={precision}
+              decimal="."
               thousand=""
               displayPlusMinusIcons={false}
               minValue={toLimit(min) ?? 0}
