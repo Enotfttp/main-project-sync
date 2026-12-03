@@ -74,7 +74,7 @@ export const validateCountNum = (minCount: number, maxCount: number) => {
       return `Допустим ввод не менее ${minCount} символов`;
     }
 
-    if (length < maxCount) {
+    if (length > maxCount) {
       return `Допустим ввод не более ${maxCount} символов`;
     }
   };
