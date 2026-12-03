@@ -11,14 +11,14 @@ interface IProps {
 }
 
 export const Table: FC<IProps> = ({ onTotalElementsChange }) => {
-  const { id } = useParams();
+  const { idHistory } = useParams();
 
-  if (!id) throw new Error("Нет id запроса");
+  if (!idHistory) throw new Error("Нет id запроса");
 
   const { page, sort, handlePaginationChange, handleSortChange } =
     useServerSort<IRequestHistoryInfo>();
 
-  const { data } = useGetRequestHistory({ id, page, sort });
+  const { data } = useGetRequestHistory({ id: idHistory, page, sort });
 
   useEffect(() => {
     onTotalElementsChange(data?.totalElements);

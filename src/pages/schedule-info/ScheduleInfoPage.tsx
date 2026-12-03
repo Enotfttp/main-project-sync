@@ -1,6 +1,6 @@
 import { ScheduleInfo } from "./ui/ScheduleInfo";
 import { Button } from "@admiral-ds/react-ui";
-import { routesPath } from "@app/routes";
+import { resolveChildPath } from "@shared/lib";
 import { PageBack } from "@shared/ui";
 import {
   InfoPage,
@@ -8,21 +8,23 @@ import {
   InfoPageContainer,
 } from "@shared/ui/page/Page";
 import { FC } from "react";
-import { generatePath, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 export const ScheduleInfoPage: FC = () => {
   const { id, idSchedule } = useParams();
+  const { pathname } = useLocation();
   const navigate = useNavigate();
 
-  if (!idSchedule) throw new Error("Нет id графика");
+  if (!idSchedule || !id) throw new Error("Нет id");
 
   const handlePeriods = () => {
-    navigate(
-      generatePath(routesPath.request.detail.schedule.period.root, {
-        id,
-        idSchedule: idSchedule,
-      }),
-    );
+    const periodPath = resolveChildPath(pathname, "period", {
+      id,
+      idSchedule,
+    });
+
+    if (periodPath) return navigate(periodPath);
+    return "";
   };
 
   return (

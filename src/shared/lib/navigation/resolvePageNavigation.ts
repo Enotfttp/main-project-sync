@@ -138,7 +138,7 @@ const findChildRoute = (route: TRouteNode, childKey: string) => {
   const direct = route.children[childKey];
   if (direct) return direct;
 
-  // Карточка — модалка, текущий адрес остаётся списком. Следующая страница лежит в detail.
+  // Карточка — модалка, текущий адрес остаётся списком. Следующая страница лежит в details.
   return route.children.detail?.children[childKey] ?? null;
 };
 export const resolvePageNavigation = (
@@ -151,6 +151,10 @@ export const resolvePageNavigation = (
   // В пути объединения лежит текущий документ, а карточка-родитель ждёт :idDocument.
   if (!parentParams.idDocument && parentParams.idDocumentUnion) {
     parentParams.idDocument = parentParams.idDocumentUnion;
+  }
+
+  if (!parentParams.id && parentParams.idHistory) {
+    parentParams.id = parentParams.idHistory;
   }
 
   const to = compilePath(matched.route.parent.pattern, parentParams);

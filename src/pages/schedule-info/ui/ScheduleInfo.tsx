@@ -23,12 +23,23 @@ export const ScheduleInfo: FC<IProps> = ({ id }) => {
 
   if (!data) return;
 
-  const optionPath = resolveChildPath(pathname, "option", {
-    idOption: String(data.packageInfo.packageSubscriptionId),
-  });
-  const packagePath = resolveChildPath(pathname, "package", {
-    idPackage: String(data.packageInfo.packageSubscriptionId),
-  });
+  const handlePackageInfoRedirect = (packageSubscriptionId: number) => {
+    const packageInfoPath = resolveChildPath(pathname, "packageInfo", {
+      idPackage: String(packageSubscriptionId),
+    });
+
+    if (packageInfoPath) return packageInfoPath;
+    return "";
+  };
+
+  const handleOptionInfoRedirect = (optionSubscriptionId: number) => {
+    const optionInfoPath = resolveChildPath(pathname, "optionInfo", {
+      idOption: String(optionSubscriptionId),
+    });
+
+    if (optionInfoPath) return optionInfoPath;
+    return "";
+  };
 
   return (
     <>
@@ -62,11 +73,13 @@ export const ScheduleInfo: FC<IProps> = ({ id }) => {
         title="Информация по пакету услуг"
         icon={<ServiceHelpSolid />}
       >
-        {packagePath && (
+        {data.packageInfo?.packageSubscriptionId && (
           <InfoRow label="Идентификатор">
             <Link
               as={RouterLink}
-              to={packagePath}
+              to={handlePackageInfoRedirect(
+                data.packageInfo.packageSubscriptionId,
+              )}
               dimension="s"
               appearance="primary"
             >
@@ -82,11 +95,13 @@ export const ScheduleInfo: FC<IProps> = ({ id }) => {
         title="Информация по дополнительной опции"
         icon={<ServiceHelpSolid />}
       >
-        {optionPath && (
+        {data.optionInfo?.optionSubscriptionId && (
           <InfoRow label="Идентификатор">
             <Link
               as={RouterLink}
-              to={optionPath}
+              to={handleOptionInfoRedirect(
+                data.optionInfo.optionSubscriptionId,
+              )}
               dimension="s"
               appearance="primary"
             >
