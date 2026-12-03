@@ -1,10 +1,8 @@
 export const PackageStatus = {
   CREATED: "Создан",
-  ACCEPTED: "Принят",
-  REJECTED: "Отклонен",
-  PROCESSED: "В обработке",
-  COMPLETED: "Обработан",
-  ERROR: "В ошибке",
+  ACTIVE: "В процессе оплаты",
+  INACTIVE: "Оплата завершена",
+  DISABLED: "Отключён",
 } as const;
 
 export type TPackageStatus = keyof typeof PackageStatus;

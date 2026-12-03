@@ -5,11 +5,9 @@ import { FC } from "react";
 
 const packageStatusKind: Record<TPackageStatus, TagKind> = {
   CREATED: "neutral",
-  ACCEPTED: "warning",
-  REJECTED: "danger",
-  PROCESSED: "primary",
-  COMPLETED: "success",
-  ERROR: "danger",
+  ACTIVE: "primary",
+  INACTIVE: "success",
+  DISABLED: "warning",
 };
 
 interface PackageStatusTagProps {
