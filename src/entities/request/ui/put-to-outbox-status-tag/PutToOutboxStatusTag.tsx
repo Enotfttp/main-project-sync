@@ -7,8 +7,8 @@ const resultTypeKind: Record<TPutToOutboxStatus, TagKind> = {
   NEW: "neutral",
   IN_PROGRESS: "primary",
   DONE: "success",
-  ERROR: "warning",
-  NOT_SUPPORTED: "danger",
+  ERROR: "danger",
+  NOT_SUPPORTED: "warning",
 };
 
 interface IPutToOutboxStatusTagProps {
