@@ -44,7 +44,7 @@ export const validateReceiptDate = (value: TValue | undefined) => {
 
 export const validateAmount = (value: TValue | undefined) => {
   if (!value || typeof value !== "string") return;
-  const [first, second] = value.split(",");
+  const [first, second] = value.split(".");
 
   if (first && first.length > 8) {
     return "Заполните поле, согласно формату 18,2";
