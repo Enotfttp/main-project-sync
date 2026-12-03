@@ -25,7 +25,6 @@ export const ScheduleInfo: FC<IProps> = ({ id }) => {
 
   const handlePackageInfoRedirect = (packageSubscriptionId: number) => {
     const packageInfoPath = resolveChildPath(pathname, "packageInfo", {
-      id,
       idPackage: String(packageSubscriptionId),
     });
 
@@ -35,7 +34,6 @@ export const ScheduleInfo: FC<IProps> = ({ id }) => {
 
   const handleOptionInfoRedirect = (optionSubscriptionId: number) => {
     const optionInfoPath = resolveChildPath(pathname, "optionInfo", {
-      id,
       idOption: String(optionSubscriptionId),
     });
 
