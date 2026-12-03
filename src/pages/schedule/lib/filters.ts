@@ -1,4 +1,3 @@
-import { RequestStatus } from "@entities/request/model";
 import { IScheduleFilter, ScheduleStatus } from "@entities/schedule/model";
 import { IRenderField, TFilterValue } from "@features/dynamic-filters";
 import {
@@ -28,7 +27,7 @@ export const filters: IRenderField[] = [
     type: "select",
     label: "Статус графика",
     placeholder: "Введите статус графика...",
-    options: Object.entries(RequestStatus).map(([key, val]) => ({
+    options: Object.entries(ScheduleStatus).map(([key, val]) => ({
       value: key,
       label: val,
     })),
