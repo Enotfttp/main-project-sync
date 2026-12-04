@@ -2,7 +2,7 @@ import {
   StyledInputField,
   StyledNumberInputField,
 } from "./InputFieldUI.styled";
-import { maskUuid, UUID_LENGTH } from "./uuidMask";
+import { maskUuid } from "./uuidMask";
 import { InputFieldProps } from "@admiral-ds/react-ui";
 import { ChangeEvent } from "react";
 import { Field, FieldProps } from "react-final-form";
@@ -41,11 +41,6 @@ export const InputFieldUI = ({
         const handleChange = ({
           currentTarget: { value },
         }: ChangeEvent<HTMLInputElement>) => {
-          const limit = isUuid ? UUID_LENGTH : maxLength;
-
-          // Ограничиваем ввод, если указан maxLength (admiral-ds предупреждает, но не ограничивает)
-          if (value.length === limit + 1) return;
-
           input.onChange(value);
         };
 
@@ -65,7 +60,6 @@ export const InputFieldUI = ({
               minValue={toLimit(min) ?? 0}
               maxValue={toLimit(max)}
               step={toLimit(step)}
-              maxLength={maxLength}
               onChange={handleChange}
               status={status}
               extraText={extraText}
@@ -78,7 +72,6 @@ export const InputFieldUI = ({
             {...input}
             {...props}
             type={isUuid ? "text" : type}
-            maxLength={isUuid ? UUID_LENGTH : maxLength}
             handleInput={isUuid ? maskUuid : undefined}
             onChange={handleChange}
             status={status}
