@@ -119,7 +119,7 @@ export const paginate = <T>(
 ): ITableDataPaginationResponse<T> => {
   const size = pagination?.pageSize || DEFAULT_PAGE_SIZE;
   const totalPages = Math.max(1, Math.ceil(items.length / size));
-  const number = Math.min(Math.max(pagination?.page || 1, 1), totalPages);
+  const number = Math.min(Math.max(pagination?.page || 0, 0), totalPages);
   const start = (number - 1) * size;
 
   return {
