@@ -72,7 +72,7 @@ export const RequestInfo: FC<IProps> = ({ id, onOpenMessage }) => {
           </Link>
         </InfoRow>
         {data?.optionSubscriptionId && (
-          <InfoRow label="Идентификатор дополнительной опцииг">
+          <InfoRow label="Идентификатор дополнительной опции">
             <Link
               as={RouterLink}
               to={handleOptionInfoRedirect(data.optionSubscriptionId)}
