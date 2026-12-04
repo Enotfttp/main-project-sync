@@ -24,7 +24,7 @@ export const PaginationTable = ({
       onChange={({ page, pageSize }) => {
         if (handlePaginationChange) {
           handlePaginationChange({
-            page: page,
+            page: page - 1,
             pageSize: pageSize,
           });
         }
@@ -32,7 +32,7 @@ export const PaginationTable = ({
         setPage(page);
         setPageSize(pageSize);
       }}
-      page={curPage}
+      page={curPage + 1}
       pageSize={pageSize}
       totalItems={totalElements}
       pageSizes={pageSizes}
