@@ -12,9 +12,9 @@ export const RouterErrorBoundary = () => {
   const status = error?.status ?? 500;
 
   const handleClose = () => {
-    const hustoryIndex = window.history.state?.idx;
+    const historyIndex = window.history.state?.idx;
 
-    if (typeof hustoryIndex === "number" && hustoryIndex > 0) {
+    if (typeof historyIndex === "number" && historyIndex > 0) {
       navigate(-1);
       return;
     }

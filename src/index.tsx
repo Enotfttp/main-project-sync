@@ -5,9 +5,18 @@ import {
   LightThemeCssVars,
 } from "@admiral-ds/react-ui";
 import { AppRouter, GlobalStyle } from "@app/index";
+import {
+  NotificationRestApi,
+  notifyRestError,
+} from "@features/notification-rest-api";
 import { enableMocking } from "@mocks/index";
 import { Loader } from "@shared/ui";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  MutationCache,
+  QueryCache,
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import * as React from "react";
 import { StrictMode } from "react";
@@ -15,6 +24,16 @@ import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "styled-components";
 
 const queryClient = new QueryClient({
+  queryCache: new QueryCache({
+    onError: (error) => {
+      notifyRestError(error);
+    },
+  }),
+  mutationCache: new MutationCache({
+    onError: (error) => {
+      notifyRestError(error);
+    },
+  }),
   defaultOptions: {
     queries: {
       retry: 1,
@@ -43,6 +62,7 @@ enableMocking().then(() => {
         <DropdownProvider>
           <FontsVTBGroup />
           <QueryClientProvider client={queryClient}>
+            <NotificationRestApi />
             <AppRouter />
             <ReactQueryDevtools initialIsOpen />
             {import.meta.env.VITE_APP_STAND === "development" && (
