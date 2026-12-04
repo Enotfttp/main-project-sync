@@ -29,7 +29,7 @@ export type TRequestMock = TRequestInfo & {
   inn: string;
   details: IRequestInfoDetails;
   history: IRequestHistoryInfo;
-  content: string;
+  content: unknown;
   errorInfo?: TErrorInfo;
 };
 
@@ -52,7 +52,7 @@ export const createRequest = (): TRequestMock => {
   const createdAt = fakeFutureIsoDate(requestDate);
   const updatedAt = fakeFutureIsoDate(createdAt);
   const accountCode = schedule.details.accountCode;
-  const content = JSON.stringify(
+  const contentHistory = JSON.stringify(
     {
       requestId,
       eventType,
@@ -63,6 +63,14 @@ export const createRequest = (): TRequestMock => {
     null,
     2,
   );
+
+  const content = {
+    requestId,
+    eventType,
+    accountCode,
+    amount: fakeAmount(),
+    comment: faker.lorem.sentence(),
+  };
 
   const errorInfo =
     requestStatus === "ERROR"
@@ -103,7 +111,7 @@ export const createRequest = (): TRequestMock => {
       requestStatus,
       resultType,
       putToOutboxStatus: faker.helpers.arrayElement(putToOutboxStatuses),
-      content,
+      content: contentHistory,
       createdAt,
       updatedAt,
       ...errorInfo,

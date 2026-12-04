@@ -19,10 +19,6 @@ export interface IRequestFilter {
   inn?: string;
 }
 
-export interface IRequestContent {
-  content: string;
-}
-
 export type TRequestsPaginationResponse =
   ITableDataPaginationResponse<IRequestInfo>;
 

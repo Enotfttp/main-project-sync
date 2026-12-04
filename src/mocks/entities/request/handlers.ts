@@ -1,6 +1,5 @@
 import { requestDb, toRequestHistoryInfo, toRequestInfo } from "./factory";
 import {
-  IRequestContent,
   IRequestFilter,
   IRequestHistoryInfo,
   IRequestInfo,
@@ -47,10 +46,10 @@ export const handlers = [
     const item = requestDb.find(params.id);
     if (!item) return notFound();
 
-    return HttpResponse.json<IRequestContent>({ content: item.content });
+    return HttpResponse.json(item.content as object);
   }),
 
-  http.get(apiPath("/requests/:id/history"), async ({ request, params }) => {
+  http.get(apiPath("/requests/:id/history"), async ({ request }) => {
     await delay();
     const { filters, page, sort } = await readListRequest<
       IRequestFilter,
