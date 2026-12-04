@@ -13,7 +13,7 @@ interface IProps {
 const MessageContent: FC<{ id: string }> = ({ id }) => {
   const { data } = useGetRequestContent(id as UUID);
 
-  return <MessageText>{data.content}</MessageText>;
+  return <MessageText>{data}</MessageText>;
 };
 
 const MessageActions: FC<IProps> = ({ id, onClose }) => {
@@ -25,9 +25,9 @@ const MessageActions: FC<IProps> = ({ id, onClose }) => {
         type="button"
         appearance="primary"
         dimension="m"
-        disabled={!data.content}
+        disabled={!data}
         onClick={() => {
-          if (data.content) void navigator.clipboard.writeText(data.content);
+          if (data) void navigator.clipboard.writeText(data);
         }}
       >
         Скопировать

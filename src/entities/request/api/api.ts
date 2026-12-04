@@ -1,5 +1,4 @@
 import {
-  IRequestContent,
   IRequestFilter,
   IRequestInfo,
   IRequestInfoDetails,
@@ -33,9 +32,12 @@ class RequestService {
     return response.data;
   }
 
-  async getRequestContent(id?: UUID): Promise<IRequestContent> {
-    const response = await axiosInstance.get(`/requests/${id}/content`);
-    return response.data;
+  async getRequestContent(id?: UUID): Promise<string> {
+    const response = await axiosInstance.get(`/requests/${id}/content`, {
+      headers: { "Content-Type": "text/plain" },
+    });
+
+    return JSON.stringify(response.data, null, 2);
   }
 
   async getRequestHistory({
