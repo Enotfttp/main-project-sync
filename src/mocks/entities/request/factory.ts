@@ -74,7 +74,7 @@ export const createRequest = (): TRequestMock => {
 
   return {
     requestId,
-    date: requestDate,
+    requestDate: requestDate,
     eventType,
     requestStatus,
     resultType,
@@ -115,13 +115,13 @@ export const requestDb = createCollection("requestId", createRequest, 120);
 
 export const toRequestInfo = ({
   requestId,
-  date,
+  requestDate,
   eventType,
   requestStatus,
   resultType,
 }: TRequestMock): TRequestInfo => ({
   requestId,
-  date,
+  requestDate,
   eventType,
   requestStatus,
   resultType,

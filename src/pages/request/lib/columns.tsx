@@ -12,7 +12,7 @@ export const columnList: Column[] = [
     sortable: true,
   },
   {
-    name: "date",
+    name: "requestDate",
     title: "Дата поступления",
     width: "20%",
     sortable: true,

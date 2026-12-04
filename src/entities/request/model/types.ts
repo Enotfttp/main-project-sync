@@ -39,7 +39,7 @@ export type TRequestHistoryRequest =
 
 export interface IRequestInfo {
   requestId: UUID;
-  date: IsoDate;
+  requestDate: IsoDate;
   eventType: TEventType;
   requestStatus: TRequestStatus;
   resultType?: TResultType;
