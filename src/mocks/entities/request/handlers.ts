@@ -60,6 +60,7 @@ export const handlers = [
     const items = filterItems(requestDb.all(), filters).map(
       toRequestHistoryInfo,
     );
+    if (items.length !== 0) return notFound();
 
     return HttpResponse.json<TRequestHistoryPaginationResponse>(
       paginate(sortItems(items, sort), page),

@@ -33,7 +33,12 @@ export const getErrorMessage = (error: unknown): string => {
 };
 
 export const getErrorStatus = (error: unknown): number => {
-  const status = (error as ApiError | undefined)?.response?.status;
+  const response = (error as ApiError | undefined)?.response;
+  const status = response?.status;
 
-  return typeof status === "number" ? status : 500;
+  if (typeof status === "number") return status;
+
+  const errorCode = Number(response?.data?.errorCode);
+
+  return Number.isInteger(errorCode) ? errorCode : 500;
 };

@@ -1,13 +1,26 @@
 import styled, { keyframes } from "styled-components";
 
+export const NOTIFICATION_MOTION_MS = 300;
+
 const slideInAnimation = keyframes`
   from {
     transform: translateX(100%);
     opacity: 0;
   }
   to {
-    transform: translateY(0);
+    transform: translateX(0);
     opacity: 1;
+  }
+`;
+
+const slideOutAnimation = keyframes`
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
   }
 `;
 
@@ -23,11 +36,15 @@ export const StyledNotificationStack = styled.div`
   scroll-behavior: smooth;
   padding: 4px;
   scrollbar-width: thin;
-  & > div {
-    display: flex;
-    flex-direction: column;
-    animation: ${slideInAnimation} 0.3s ease-out forwards;
-    flex-shrink: 0;
-    margin: 10px 0;
-  }
+`;
+
+export const StyledNotificationMotion = styled.div<{ $leaving: boolean }>`
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  margin: 10px 0;
+  animation: ${({ $leaving }) =>
+      $leaving ? slideOutAnimation : slideInAnimation}
+    ${NOTIFICATION_MOTION_MS}ms ease-out forwards;
+  pointer-events: ${({ $leaving }) => ($leaving ? "none" : "auto")};
 `;
