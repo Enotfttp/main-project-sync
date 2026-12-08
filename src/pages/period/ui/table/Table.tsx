@@ -2,9 +2,14 @@ import { columnList } from "../../lib/columns";
 import { useGetSchedulePeriods } from "@entities/schedule/api/hook";
 import { IPeriodInfo } from "@entities/schedule/model";
 import { addIdAndHoverTableRowData, resolveChildPath } from "@shared/lib";
+import { TSort } from "@shared/types";
 import { TableSort, useServerSort } from "@shared/ui";
 import { FC, useCallback, useEffect, useMemo } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
+
+const DEFAULT_SORT: TSort<IPeriodInfo>[] = [
+  { field: "startDate", direction: "asc" },
+];
 
 interface IProps {
   onTotalElementsChange: (totalElements?: number) => void;
@@ -19,7 +24,7 @@ export const Table: FC<IProps> = ({ onTotalElementsChange }) => {
   if (!scheduleSourceGuid) throw new Error("Нет id графика");
 
   const { page, sort, handlePaginationChange, handleSortChange } =
-    useServerSort<IPeriodInfo>();
+    useServerSort<IPeriodInfo>(DEFAULT_SORT);
 
   const { data } = useGetSchedulePeriods({
     scheduleSourceGuid,

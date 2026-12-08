@@ -2,9 +2,14 @@ import { columnList } from "../../lib/columns";
 import { useGetDocuments } from "@entities/document/api/hook";
 import { IDocumentInfo } from "@entities/document/model";
 import { addIdAndHoverTableRowData } from "@shared/lib";
+import { TSort } from "@shared/types";
 import { TableSort, useServerSort } from "@shared/ui";
 import { FC, useCallback, useEffect, useMemo } from "react";
 import { useParams } from "react-router-dom";
+
+const DEFAULT_SORT: TSort<IDocumentInfo>[] = [
+  { field: "documentDate", direction: "desc" },
+];
 
 interface IProps {
   onRowClick: (id: string) => void;
@@ -18,7 +23,7 @@ export const Table: FC<IProps> = ({ onRowClick, onTotalElementsChange }) => {
     throw new Error("Нет id");
 
   const { page, sort, handlePaginationChange, handleSortChange } =
-    useServerSort<IDocumentInfo>();
+    useServerSort<IDocumentInfo>(DEFAULT_SORT);
 
   const { data } = useGetDocuments({
     periodId: idPeriod,
