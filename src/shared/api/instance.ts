@@ -29,7 +29,7 @@ export const chooseServerUrl = () => {
     }
   });
 
-  return API_BY_STAND.st02;
+  return res;
 };
 
 export const axiosInstance = axios.create({

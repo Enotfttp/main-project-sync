@@ -50,7 +50,7 @@ export const handlers = [
     return HttpResponse.json<IRequestContent>({ content: item.content });
   }),
 
-  http.get(apiPath("/requests/:id/history"), async ({ request, params }) => {
+  http.get(apiPath("/requests/:id/history"), async ({ request }) => {
     await delay();
     const { filters, page, sort } = await readListRequest<
       IRequestFilter,
