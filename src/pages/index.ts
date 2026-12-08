@@ -27,6 +27,9 @@ export const DocumentInfoPage = lazy(
   () => import("@pages/document-info/DocumentInfoPage"),
 );
 export const ReportPage = lazy(() => import("@pages/report/ReportPage"));
+export const ReportCardIndexControlPage = lazy(
+  () => import("@pages/report-card-index-control/ReportCardIndexControlPage"),
+);
 export const ReportChartPage = lazy(
   () => import("@pages/report-chart/ReportChartPage"),
 );

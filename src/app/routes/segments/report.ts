@@ -1,4 +1,7 @@
 import { documentInfoPath } from "./document";
+import { OPTION_INFO_PATH } from "./option-info";
+import { PACKAGE_INFO_PATH } from "./package-info";
+import { PERIOD_PATH } from "./period";
 import { REQUEST_INFO_PATH } from "./request-info";
 import { SCHEDULE_INFO_PATH } from "./schedule-info";
 
@@ -29,10 +32,17 @@ export const REPORT_PATH = {
     "errorComcRequests",
     'Запросы в статусе "Ошибка" с указанием причины',
   ),
-  cardIndexControl: reportPath(
-    "cardIndexControl",
-    "Контроль постановки в картотеку",
-  ),
+  cardIndexControl: {
+    root: "cardIndexControl",
+    label: "Контроль постановки в картотеку",
+    detail: {
+      root: "?id=:id",
+      label: "Подробная информация по графику",
+      packageInfo: PACKAGE_INFO_PATH,
+      optionInfo: OPTION_INFO_PATH,
+      period: PERIOD_PATH,
+    },
+  },
   validationErrorDocuments: reportPath(
     "validationErrorDocuments",
     'Документы в статусе "Ошибка валидации"',

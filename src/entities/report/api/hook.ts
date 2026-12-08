@@ -1,6 +1,8 @@
 import {
   IReportStatistics,
   IReportStatisticsToday,
+  TReportsCardIndexControlPaginationResponse,
+  TReportsCardIndexControlRequest,
   TReportsPaginationResponse,
   TReportsRequest,
 } from "../model";
@@ -22,9 +24,6 @@ const getReportsQueryOptions = (params: TReportsRequest) => {
   );
   const isErrorComcRequests = params?.pathname.includes(
     routesPath.report.errorComcRequests.root,
-  );
-  const isCardIndexControl = params?.pathname.includes(
-    routesPath.report.cardIndexControl.root,
   );
   const isValidationErrorDocuments = params?.pathname.includes(
     routesPath.report.validationErrorDocuments.root,
@@ -48,10 +47,6 @@ const getReportsQueryOptions = (params: TReportsRequest) => {
   if (isErrorComcRequests) {
     extQueryKey = "errorComcRequests";
     queryFn = reportsService.getReportsErrorComcRequests;
-  }
-  if (isCardIndexControl) {
-    extQueryKey = "cardIndexControl";
-    queryFn = reportsService.getReportsCardIndexControl;
   }
   if (isValidationErrorDocuments) {
     extQueryKey = "validationErrorDocuments";
@@ -105,6 +100,21 @@ export const useGetReports = (
 ) => {
   return useQuery({
     ...getReportsQueryOptions(params),
+    ...options,
+    throwOnError: true,
+  });
+};
+
+export const useGetCardIndexControlReports = (
+  params: TReportsCardIndexControlRequest,
+  options?: Omit<
+    UseQueryOptions<TReportsCardIndexControlPaginationResponse, Error>,
+    "queryKey" | "queryFn"
+  >,
+) => {
+  return useQuery({
+    queryKey: ["reports", "cardIndexControl", params],
+    queryFn: () => reportsService.getReportsCardIndexControl(params),
     ...options,
     throwOnError: true,
   });

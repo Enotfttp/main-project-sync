@@ -12,6 +12,7 @@ import {
   PackageInfoPage,
   PackagePage,
   PeriodPage,
+  ReportCardIndexControlPage,
   ReportChartPage,
   ReportPage,
   RequestHistoryPage,
@@ -67,7 +68,6 @@ const ReportPages = [
   routesPath.report.notIncomedAdvancedComissions.root,
   routesPath.report.notIncomedPackageChangeComissions.root,
   routesPath.report.errorComcRequests.root,
-  routesPath.report.cardIndexControl.root,
   routesPath.report.validationErrorDocuments.root,
   routesPath.report.createdOrAcceptedDocuments.root,
 ].map((path) => page(path, ReportPage));
@@ -111,6 +111,10 @@ export const routes: RouteObject[] = [
       {
         path: routesPath.report.root,
         element: withSuspense(ReportChartPage),
+      },
+      {
+        path: routesPath.report.cardIndexControl.root,
+        element: withSuspense(ReportCardIndexControlPage),
       },
     ],
   },
