@@ -4,6 +4,7 @@ import { useGetPackages } from "@entities/package/api/hook";
 import { IPackageInfo } from "@entities/package/model";
 import { hasFilledFilter, TFilterValue } from "@features/dynamic-filters";
 import { addIdAndHoverTableRowData } from "@shared/lib";
+import { TSort } from "@shared/types";
 import { TableSort, useServerSort } from "@shared/ui";
 import { FC, useCallback, useMemo } from "react";
 
@@ -13,6 +14,10 @@ import { FC, useCallback, useMemo } from "react";
  */
 const FRESH_TIME = 5_000;
 
+const DEFAULT_SORT: TSort<IPackageInfo>[] = [
+  { field: "activationDate", direction: "desc" },
+];
+
 interface IProps {
   tableKey: number;
   filters?: TFilterValue;
@@ -21,7 +26,7 @@ interface IProps {
 
 export const Table: FC<IProps> = ({ tableKey, filters, onRowClick }) => {
   const { page, sort, handlePaginationChange, handleSortChange } =
-    useServerSort<IPackageInfo>();
+    useServerSort<IPackageInfo>(DEFAULT_SORT);
   const hasFilters = hasFilledFilter(filters);
   const { data } = useGetPackages(
     {

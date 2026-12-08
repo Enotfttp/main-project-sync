@@ -4,9 +4,14 @@ import { IReportInfo } from "@entities/report/model";
 import { MissingDocumentsDetails } from "@pages/report/ui/missing-documents-row/MissingDocumentsRow";
 import { MissingDocumentsTable } from "@pages/report/ui/missing-documents-row/MissingDocumentsRow.styled";
 import { resolveChildPath } from "@shared/lib";
+import { TSort } from "@shared/types";
 import { TableSort, useServerSort } from "@shared/ui";
 import { FC, useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+
+const DEFAULT_SORT: TSort<IReportInfo>[] = [
+  { field: "documentDate", direction: "desc" },
+];
 
 interface IProps {
   onTotalElementsChange: (totalElements?: number) => void;
@@ -21,7 +26,7 @@ export const Table: FC<IProps> = ({ onTotalElementsChange }) => {
 
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const { page, sort, handlePaginationChange, handleSortChange } =
-    useServerSort<IReportInfo>();
+    useServerSort<IReportInfo>(DEFAULT_SORT);
 
   const { data } = useGetReports({
     pathname: pathname,
