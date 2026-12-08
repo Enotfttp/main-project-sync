@@ -1,12 +1,20 @@
 import { ErrorModal } from "./ErrorModal";
 import { getErrorStatus } from "@shared/api";
 import { QueryErrorResetBoundary } from "@tanstack/react-query";
-import { Component, ReactNode } from "react";
+import { Component, ReactNode, useLayoutEffect } from "react";
 
 interface Props {
   children: ReactNode;
   onClose: () => void;
 }
+
+const CloseOnNotFound = ({ onClose }: { onClose: () => void }) => {
+  useLayoutEffect(() => {
+    onClose();
+  }, [onClose]);
+
+  return null;
+};
 
 interface State {
   error: Error | null;
@@ -28,6 +36,10 @@ class Boundary extends Component<Props & { onReset: () => void }, State> {
     const { error } = this.state;
 
     if (!error) return this.props.children;
+
+    if (getErrorStatus(error) === 404) {
+      return <CloseOnNotFound onClose={this.props.onClose} />;
+    }
 
     return (
       <ErrorModal

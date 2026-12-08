@@ -1,16 +1,12 @@
 export interface ApiError {
   response?: {
     data?: {
-      error?: string;
-      message?: string;
-      code?: number;
+      errorCode?: string;
+      errorMessage?: string;
     };
     status?: number;
     statusText?: string;
   };
-  message?: string;
-  code?: string;
-  name?: string;
 }
 
 export interface ValidationError {
@@ -33,13 +29,16 @@ const DEFAULT_ERROR_MESSAGE = "Не удалось выполнить запро
 export const getErrorMessage = (error: unknown): string => {
   const { response } = (error ?? {}) as ApiError;
 
-  return (
-    response?.data?.message ?? response?.data?.error ?? DEFAULT_ERROR_MESSAGE
-  );
+  return response?.data?.errorMessage ?? DEFAULT_ERROR_MESSAGE;
 };
 
 export const getErrorStatus = (error: unknown): number => {
-  const status = (error as ApiError | undefined)?.response?.status;
+  const response = (error as ApiError | undefined)?.response;
+  const status = response?.status;
 
-  return typeof status === "number" ? status : 500;
+  if (typeof status === "number") return status;
+
+  const errorCode = Number(response?.data?.errorCode);
+
+  return Number.isInteger(errorCode) ? errorCode : 500;
 };

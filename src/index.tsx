@@ -5,26 +5,16 @@ import {
   LightThemeCssVars,
 } from "@admiral-ds/react-ui";
 import { AppRouter, GlobalStyle } from "@app/index";
+import { queryClient } from "@app/queryClient";
+import { NotificationRestApi } from "@features/notification-rest-api";
 import { enableMocking } from "@mocks/index";
 import { Loader } from "@shared/ui";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import * as React from "react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "styled-components";
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      retry: 1,
-      refetchOnWindowFocus: false,
-    },
-    mutations: {
-      retry: 1,
-    },
-  },
-});
 
 const ReactQueryDevtoolsProduction = React.lazy(() =>
   import("@tanstack/react-query-devtools/build/modern/production.js").then(
@@ -43,6 +33,7 @@ enableMocking().then(() => {
         <DropdownProvider>
           <FontsVTBGroup />
           <QueryClientProvider client={queryClient}>
+            <NotificationRestApi />
             <AppRouter />
             <ReactQueryDevtools initialIsOpen />
             {import.meta.env.VITE_APP_STAND === "development" && (
