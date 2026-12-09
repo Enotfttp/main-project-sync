@@ -1,12 +1,15 @@
 import {
   createReportStatistics,
   reportDb,
+  reportIndexControlDb,
   toReportStatisticsToday,
 } from "./factory";
 import {
+  IReportCardIndexControlInfo,
   IReportInfo,
   IReportStatistics,
   IReportStatisticsToday,
+  TReportsCardIndexControlPaginationResponse,
   TReportsPaginationResponse,
 } from "@entities/report/model";
 import {
@@ -27,7 +30,20 @@ const byDocumentPeriod = (items: IReportInfo[], filters?: TReportPeriod) =>
   items.filter((item) => {
     if (!item.documentDate) return true;
     if (filters?.dateFrom && item.documentDate < filters.dateFrom) return false;
-    if (filters?.dateTo && item.documentDate < filters.dateTo) return false;
+    if (filters?.dateTo && item.documentDate > filters.dateTo) return false;
+    return true;
+  });
+
+const calendarDay = (value: string) => value.slice(0, 10);
+
+const byScheduleDate = (
+  items: IReportCardIndexControlInfo[],
+  filters?: TReportPeriod,
+) =>
+  items.filter((item) => {
+    const day = calendarDay(item.date);
+    if (filters?.dateFrom && day < calendarDay(filters.dateFrom)) return false;
+    if (filters?.dateTo && day > calendarDay(filters.dateTo)) return false;
     return true;
   });
 
@@ -103,12 +119,12 @@ export const handlers = [
     await delay();
     const { filters, page, sort } = await readListRequest<
       TReportPeriod,
-      IReportInfo
+      IReportCardIndexControlInfo
     >(request);
 
-    const items = byDocumentPeriod(reportDb.all(), filters);
+    const items = byScheduleDate(reportIndexControlDb.all(), filters);
 
-    return HttpResponse.json<TReportsPaginationResponse>(
+    return HttpResponse.json<TReportsCardIndexControlPaginationResponse>(
       paginate(sortItems(items, sort), page),
     );
   }),

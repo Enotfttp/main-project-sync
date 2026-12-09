@@ -2,9 +2,12 @@ import { documentDb } from "../document/factory";
 import { requestDb } from "../request/factory";
 import { scheduleDb } from "../schedule/factory";
 import {
+  EventType,
+  IReportCardIndexControlInfo,
   IReportInfo,
   IReportStatistics,
   IReportStatisticsToday,
+  PeriodStatus,
 } from "@entities/report/model";
 import {
   createCollection,
@@ -13,6 +16,10 @@ import {
   fakeIsoDate,
   faker,
 } from "@mocks/lib";
+import { keysOf } from "@shared/lib";
+
+const periodStatus = keysOf(PeriodStatus);
+const eventTypes = keysOf(EventType);
 
 export const createReportItem = (): IReportInfo => {
   const sch = faker.helpers.arrayElement(scheduleDb.all());
@@ -41,6 +48,25 @@ export const createReportItem = (): IReportInfo => {
 };
 
 export const reportDb = createCollection("documentId", createReportItem, 50);
+
+export const createReportIndexControlItem = (): IReportCardIndexControlInfo => {
+  const sch = faker.helpers.arrayElement(scheduleDb.all());
+
+  return {
+    scheduleSourceGuid: sch.scheduleSourceGuid,
+    date: sch.date,
+    processEndDate: fakeIsoDate(),
+    eventType: faker.helpers.arrayElement(eventTypes),
+    scheduleStatus: sch.scheduleStatus,
+    periodStatus: faker.helpers.arrayElement(periodStatus),
+  };
+};
+
+export const reportIndexControlDb = createCollection(
+  "scheduleSourceGuid",
+  createReportIndexControlItem,
+  50,
+);
 
 export const createReportStatistics = (): IReportStatistics => {
   const startDate = fakeIsoDate();

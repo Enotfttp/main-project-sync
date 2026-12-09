@@ -2,12 +2,34 @@ import {
   TDocumentProcessCode,
   TDocumentStatus,
   TDocumentType,
+  TEventType,
   TOrderStatus,
+  TPeriodStatus,
+  TScheduleStatus,
 } from "./status";
 import {
   ITableDataPaginationResponse,
   TFilterPaginationRequest,
 } from "@shared/types";
+
+export interface IReportCardIndexControlInfo {
+  scheduleSourceGuid: UUID;
+  date: IsoDate;
+  processEndDate: IsoDate;
+  eventType: TEventType;
+  scheduleStatus: TScheduleStatus;
+  periodStatus: TPeriodStatus;
+}
+export type TReportsCardIndexControlPaginationResponse =
+  ITableDataPaginationResponse<IReportCardIndexControlInfo>;
+
+export type TReportsCardIndexControlRequest = TFilterPaginationRequest<
+  object,
+  IReportCardIndexControlInfo
+> & {
+  dateFrom?: IsoDate;
+  dateTo?: IsoDate;
+};
 
 export interface IReportInfo {
   documentId?: UUID;

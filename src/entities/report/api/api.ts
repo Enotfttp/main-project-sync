@@ -1,6 +1,8 @@
 import {
   IReportStatistics,
   IReportStatisticsToday,
+  TReportsCardIndexControlPaginationResponse,
+  TReportsCardIndexControlRequest,
   TReportsPaginationResponse,
   TReportsRequest,
 } from "../model";
@@ -62,7 +64,7 @@ class ReportsService {
     dateFrom,
     dateTo,
     ...listParams
-  }: TReportsRequest): Promise<TReportsPaginationResponse> {
+  }: TReportsCardIndexControlRequest): Promise<TReportsCardIndexControlPaginationResponse> {
     const response = await axiosInstance.post(
       `/reports/card-index-control`,
       { dateFrom, dateTo },
