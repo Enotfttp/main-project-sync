@@ -3,7 +3,7 @@
     "skipDefaultLibCheck": true,
     "target": "ESNext",
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
-    "types": ["jest", "node"],
+    "types": ["jest", "node", "@testing-library/jest-dom"],
     "allowJs": false,
     "skipLibCheck": true,
     "esModuleInterop": true,
@@ -29,6 +29,6 @@
       "@mocks/*": ["./src/mocks/*"]
     }
   },
-  "include": ["src"],
+  "include": ["src","jest.setup.ts"],
   "exclude": ["node_modules", "dist"]
 }
