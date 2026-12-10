@@ -86,17 +86,17 @@ describe("axiosInstance", () => {
   });
 
   it("имеет правильный заголовок Content-Type", () => {
-    expect(axiosInstance.defaults.headers.common["Content-Type"]).toBe(
+    expect(axiosInstance.defaults.headers["Content-Type"]).toBe(
       "application/json",
     );
   });
 
   it("имеет правильный заголовок X-System-Code", () => {
-    expect(axiosInstance.defaults.headers.common["X-System-Code"]).toBe("COMC");
+    expect(axiosInstance.defaults.headers["X-System-Code"]).toBe("COMC");
   });
 
   it("имеет заголовок X-Requested-Id как непустую строку UUID v7", () => {
-    const requestId = axiosInstance.defaults.headers.common["X-Requested-Id"];
+    const requestId = axiosInstance.defaults.headers["X-Requested-Id"];
     expect(requestId).toBeDefined();
     expect(requestId).not.toBe("");
     expect(typeof requestId).toBe("string");

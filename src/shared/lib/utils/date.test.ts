@@ -8,6 +8,7 @@ import {
   toDisplayDateValue,
   toIsoDateValue,
 } from "./date";
+import { jest } from "@jest/globals";
 
 describe("splitDateValue", () => {
   it("возвращает массив с одним элементом для неразделённого ввода", () => {

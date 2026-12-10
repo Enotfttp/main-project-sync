@@ -1,4 +1,4 @@
-import { routesPath } from "@app/routes";
+import { routesPath } from "@app/routes/routesPath";
 import { generatePath, matchPath, type Params } from "react-router-dom";
 
 export type TPageNavigation = {
