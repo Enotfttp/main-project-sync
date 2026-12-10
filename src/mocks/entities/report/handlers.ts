@@ -174,7 +174,7 @@ export const handlers = [
   }),
 
   /** response */
-  http.get(apiPath("/reports/payment-schedule-today"), async () => {
+  http.get(apiPath("/reports/payment-schedule-statuses-today"), async () => {
     await delay();
     const statistics = toReportStatisticsToday(createReportStatistics());
 
