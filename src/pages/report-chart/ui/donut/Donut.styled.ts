@@ -17,8 +17,7 @@ export const Layout = styled.section`
 export const Charts = styled.div`
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 10%;
 `;
 
 export const Title = styled(T)`

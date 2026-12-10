@@ -23,18 +23,12 @@ export const MissingDocumentsDetails = (row: TableRow) => {
     return "";
   };
 
-  const handleRequestHistoryRedirect = () => {
+  const handleRequestInfoRedirect = () => {
     const requestInfoPath = resolveChildPath(pathname, "requestInfo", {
       idRequest: requestId,
     });
     if (!requestInfoPath) return "";
-
-    const requestHistoryPath = resolveChildPath(requestInfoPath, "history", {
-      idHistory: requestId,
-    });
-
-    if (requestHistoryPath) return requestHistoryPath;
-    return "";
+    return requestInfoPath;
   };
 
   return (
@@ -43,7 +37,7 @@ export const MissingDocumentsDetails = (row: TableRow) => {
         <T font="Body/Body 2 Long">Идентификатор запроса:</T>
         <IdLink
           as={RouterLink}
-          to={handleRequestHistoryRedirect()}
+          to={handleRequestInfoRedirect()}
           dimension="s"
           appearance="primary"
           onClick={stopRowClick}

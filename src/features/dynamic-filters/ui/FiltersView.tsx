@@ -25,7 +25,7 @@ export const FiltersView: FC<IProps> = ({
   fields,
   handleClose,
   filtersValue,
-  totalElements,
+  totalElements = 0,
   handleOpenFilters,
 }) => (
   <StyledFiltersView>
@@ -63,11 +63,9 @@ export const FiltersView: FC<IProps> = ({
         })}
     </WrapperFilters>
     <StyledIconCount>
-      {totalElements && (
-        <T font="Body/Body 2 Short" color="Neutral/Neutral 50">
-          Найдено: {totalElements}
-        </T>
-      )}
+      <T font="Body/Body 2 Short" color="Neutral/Neutral 50">
+        Найдено: {totalElements}
+      </T>
       {!!fields?.length && (
         <IconButton
           onClick={handleOpenFilters}

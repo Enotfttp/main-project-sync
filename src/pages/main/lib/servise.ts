@@ -20,7 +20,6 @@ export const mainServiceGroups: IServiceGroupConfig[] = [
     id: "reports",
     title: "Отчёты",
     services: [
-      { id: "common-reports", label: "Общие" },
       {
         id: "ready-scenarios",
         label: "Готовые сценарии",
