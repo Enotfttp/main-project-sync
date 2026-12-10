@@ -113,7 +113,9 @@ class ReportsService {
   }
 
   async getReportStatisticsToday(): Promise<IReportStatisticsToday> {
-    const response = await axiosInstance.get(`/reports/payment-schedule-today`);
+    const response = await axiosInstance.get(
+      `/reports/payment-schedule-statuses-today`,
+    );
     return response.data;
   }
 }
