@@ -80,6 +80,11 @@ export default tseslint.config(
       ],
     },
   },
-  // Prettier config должен быть отдельным объектом
+  {
+    files: ["**/*.{test,spec}.{ts,tsx}", "jest.setup.ts"],
+    languageOptions: {
+      globals: { ...globals.jest },
+    },
+  },
   prettier,
 );
