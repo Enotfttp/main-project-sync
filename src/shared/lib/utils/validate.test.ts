@@ -5,6 +5,7 @@ import {
   validatePackageName,
   validateReceiptDate,
 } from "./validate";
+import { jest } from "@jest/globals";
 
 describe("required", () => {
   it('возвращает "Данное поле обязательное" для undefined, null, "", false, []', () => {

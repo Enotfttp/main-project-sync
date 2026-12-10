@@ -19,7 +19,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint:all": "npm run fix:imports && npm run eslint:fix && npm run format",
-    "test": "NODE_OPTIONS='--experimental-vm-modules' jest"
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js"
   },
   "lint-staged": {
     "**/*.{ts,tsx,js,jsx}": [
