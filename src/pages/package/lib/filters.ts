@@ -11,7 +11,7 @@ import {
   validateReceiptDate,
 } from "@shared/lib";
 
-const validateId = validateCountNum(36, 36);
+const validateId = validateCountNum(2, 36);
 
 export const filters: IRenderField[] = [
   {
@@ -21,6 +21,7 @@ export const filters: IRenderField[] = [
     label: "Номер пакета",
     placeholder: "Введите идентификатор графика...",
     validate: validateId,
+    precision: 0,
   },
   {
     id: "packageName",
