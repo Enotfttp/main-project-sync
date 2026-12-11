@@ -7,6 +7,7 @@ import {
   FilterVariant,
   IRenderField,
   TFilterValue,
+  TValue,
 } from "@features/dynamic-filters";
 import {
   DATE_RANGE_SEPARATOR,
@@ -20,6 +21,15 @@ import {
 const validateId = validateCountNum(36, 36);
 const validateInn = validateCountNum(12, 12);
 const validateCode = validateCountNum(20, 20);
+
+const validateDate = (
+  value: TValue | undefined,
+  values: Record<string, TValue>,
+) => {
+  if (!values?.requestId && !value) return "Укажите дату поступления";
+
+  return validateReceiptDate(value);
+};
 
 const standardFields: IRenderField[] = [
   {
@@ -58,7 +68,7 @@ const standardFields: IRenderField[] = [
     type: "date-range",
     label: "Дата поступления",
     placeholder: "Введите дату поступления...",
-    validate: validateReceiptDate,
+    validate: validateDate,
   },
 ];
 

@@ -1,6 +1,9 @@
+import { getVariantFields } from "../lib/getVariantFields";
 import { hasFilledFilter } from "../lib/hasFilledFilter";
-import { TFilterValue } from "../model/DynamicFilters.types";
+import { validate } from "../lib/validate";
+import { FilterVariant, TFilterValue } from "../model/DynamicFilters.types";
 import { useFiltersStore } from "../model/filtersStore";
+import { IRenderField } from "../model/RenderFields.types";
 import { resolvePageNavigation } from "@shared/lib";
 import { useCallback, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -8,7 +11,31 @@ import { useLocation, useNavigate } from "react-router-dom";
 export const filterSectionId = (pathname: string) =>
   pathname.split("/")[1] || null;
 
-export const useFilters = () => {
+const hasFilterErrors = (
+  values: TFilterValue | undefined,
+  fields?: IRenderField[],
+) => !!fields?.length && Object.keys(validate(values ?? {}, fields)).length > 0;
+
+const resolveFields = (
+  config: IRenderField[] | { variants: readonly FilterVariant[] } | undefined,
+  variant?: string,
+): IRenderField[] | undefined => {
+  if (!config) return undefined;
+  if (Array.isArray(config)) return config;
+  return getVariantFields(config.variants, variant);
+};
+
+const toQueryFilters = (
+  values: TFilterValue | undefined,
+  fields?: IRenderField[],
+) =>
+  hasFilledFilter(values) && !hasFilterErrors(values, fields)
+    ? values
+    : undefined;
+
+export const useFilters = (
+  config?: IRenderField[] | { variants: readonly FilterVariant[] },
+) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const pageId = filterSectionId(pathname);
@@ -16,6 +43,11 @@ export const useFilters = () => {
     pageId ? state.pages[pageId] : undefined,
   );
   const [tableKey, setTableKey] = useState(0);
+  const fields = resolveFields(config, page?.variant);
+  // Последний успешно применённый набор. Таблица читает его только при закрытой панели.
+  const [appliedFilters, setAppliedFilters] = useState<
+    TFilterValue | undefined
+  >(() => toQueryFilters(page?.filters, fields));
 
   const bumpTable = useCallback(() => {
     setTableKey((prev) => prev + 1);
@@ -25,26 +57,33 @@ export const useFilters = () => {
     (newFilters: TFilterValue, variant?: string) => {
       if (!pageId) return;
       useFiltersStore.getState().applyFilters(pageId, newFilters, variant);
+      setAppliedFilters(
+        toQueryFilters(newFilters, resolveFields(config, variant)),
+      );
       bumpTable();
     },
-    [bumpTable, pageId],
+    [bumpTable, config, pageId],
   );
 
   const handleCloseFilters = useCallback(() => {
     if (!pageId) return;
 
     const filters = useFiltersStore.getState().pages[pageId]?.filters;
+    const canShowTable =
+      hasFilledFilter(filters) && !hasFilterErrors(filters, fields);
 
-    if (!hasFilledFilter(filters)) {
-      const back = resolvePageNavigation(pathname);
-      if (back) {
-        navigate(back.to);
-        return;
+    // Пустой набор — уходим со страницы. Невалидный (например, удалили дату) —
+    // панель остаётся открытой, без отката удалённых полей.
+    if (!canShowTable) {
+      if (!hasFilledFilter(filters)) {
+        const back = resolvePageNavigation(pathname);
+        if (back) navigate(back.to);
       }
+      return;
     }
 
     useFiltersStore.getState().setShowFilters(pageId, false);
-  }, [navigate, pageId, pathname]);
+  }, [fields, navigate, pageId, pathname]);
 
   const handleOpenFilters = useCallback(() => {
     if (!pageId) return;
@@ -54,22 +93,38 @@ export const useFilters = () => {
   const handleResetFilters = useCallback(() => {
     if (!pageId) return;
     useFiltersStore.getState().resetFilters(pageId);
+    setAppliedFilters(undefined);
     bumpTable();
   }, [bumpTable, pageId]);
 
   const handleRemoveField = useCallback(
     (id: string) => {
       if (!pageId) return;
+
       useFiltersStore.getState().removeField(pageId, id);
+      setAppliedFilters(undefined);
+
+      const nextFilters = useFiltersStore.getState().pages[pageId]?.filters;
+      if (
+        hasFilledFilter(nextFilters) &&
+        hasFilterErrors(nextFilters, fields)
+      ) {
+        useFiltersStore.getState().setShowFilters(pageId, true);
+      }
+
       bumpTable();
     },
-    [bumpTable, pageId],
+    [bumpTable, fields, pageId],
   );
+
+  const isShowFilters = page?.isShowFilters ?? true;
 
   return {
     filters: page?.filters,
+    // Пока открыта форма, таблицу не кормим — иначе снова уйдём в запрос.
+    queryFilters: isShowFilters ? undefined : appliedFilters,
     tableKey,
-    isShowFilters: page?.isShowFilters ?? true,
+    isShowFilters,
     variant: page?.variant,
     handleApplyFilters,
     handleResetFilters,

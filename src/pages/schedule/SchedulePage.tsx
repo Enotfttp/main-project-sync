@@ -12,12 +12,13 @@ const SchedulePage: FC = () => {
     tableKey,
     variant,
     isShowFilters,
+    queryFilters,
     handleResetFilters,
     handleApplyFilters,
     handleRemoveField,
     handleCloseFilters,
     handleOpenFilters,
-  } = useFilters();
+  } = useFilters(filters);
   const { id, open, close } = useModal();
 
   const handleTotalElementsChange = useCallback(
@@ -47,7 +48,7 @@ const SchedulePage: FC = () => {
           />
           <Table
             tableKey={tableKey}
-            filters={filtersValue}
+            filters={queryFilters}
             onRowClick={open}
             onTotalElementsChange={handleTotalElementsChange}
           />

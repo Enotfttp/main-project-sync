@@ -16,12 +16,13 @@ const RequestPage: FC = () => {
     tableKey,
     variant,
     isShowFilters,
+    queryFilters,
     handleResetFilters,
     handleApplyFilters,
     handleRemoveField,
     handleCloseFilters,
     handleOpenFilters,
-  } = useFilters();
+  } = useFilters({ variants: filterVariants });
   const { id, open, close } = useModal();
 
   const handleTotalElementsChange = useCallback(
@@ -51,7 +52,7 @@ const RequestPage: FC = () => {
           />
           <Table
             tableKey={tableKey}
-            filters={filtersValue}
+            filters={queryFilters}
             onRowClick={open}
             onTotalElementsChange={handleTotalElementsChange}
           />

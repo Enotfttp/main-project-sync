@@ -58,8 +58,8 @@ export const Table: FC<IProps> = ({
   );
 
   useEffect(() => {
-    onTotalElementsChange(data?.totalElements);
-  }, [data?.totalElements, onTotalElementsChange]);
+    onTotalElementsChange(hasFilters ? data?.totalElements : undefined);
+  }, [data?.totalElements, hasFilters, onTotalElementsChange]);
 
   return (
     <TableSort

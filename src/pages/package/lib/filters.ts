@@ -1,5 +1,5 @@
 import { IPackageFilter, PackageStatus } from "@entities/package/model";
-import { IRenderField, TFilterValue } from "@features/dynamic-filters";
+import { IRenderField, TFilterValue, TValue } from "@features/dynamic-filters";
 import {
   DATE_RANGE_SEPARATOR,
   enumKey,
@@ -12,6 +12,16 @@ import {
 } from "@shared/lib";
 
 const validateId = validateCountNum(2, 36);
+
+const validateDate = (
+  value: TValue | undefined,
+  values: Record<string, TValue>,
+) => {
+  if (!values?.packageSubscriptionId && !value)
+    return "Укажите дату поступления";
+
+  return validateReceiptDate(value);
+};
 
 export const filters: IRenderField[] = [
   {
@@ -48,7 +58,7 @@ export const filters: IRenderField[] = [
     type: "date-range",
     label: "Дата поступления",
     placeholder: "Введите дату поступления...",
-    validate: validateReceiptDate,
+    validate: validateDate,
   },
   {
     id: "deactivationDate",
