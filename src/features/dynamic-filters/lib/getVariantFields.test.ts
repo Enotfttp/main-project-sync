@@ -1,11 +1,12 @@
 import { getVariantFields } from "./getVariantFields";
+import { FilterVariant } from "../model/DynamicFilters.types";
 
 describe("getVariantFields", () => {
-  const first = {
+  const first: FilterVariant = {
     label: "Первый",
     fields: [{ id: "a", name: "a", type: "text", label: "A" }],
   };
-  const second = {
+  const second: FilterVariant = {
     label: "Второй",
     fields: [{ id: "b", name: "b", type: "text", label: "B" }],
   };

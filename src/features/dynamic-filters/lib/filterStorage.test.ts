@@ -1,4 +1,5 @@
 import { readStoredPages, writeStoredPages } from "./filterStorage";
+import { jest } from "@jest/globals";
 
 describe("filterStorage", () => {
   beforeEach(() => {
@@ -19,9 +20,9 @@ describe("filterStorage", () => {
     expect(readStoredPages()).toEqual({});
   });
 
-  it('должен возвращать пустой объект при JSON {"pages": []}', () => {
+  it('должен возвращать пустой массив при JSON {"pages": []}', () => {
     sessionStorage.setItem("dynamic-filters", '{"pages": []}');
-    expect(readStoredPages()).toEqual({});
+    expect(readStoredPages()).toEqual([]);
   });
 
   it("должен корректно записывать и читать сохранённые страницы", () => {

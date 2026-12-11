@@ -1,5 +1,6 @@
 // src/features/dynamic-filters/lib/hasFilledFilter.test.ts
 import { hasFilledFilter, isFilledFilterValue } from "./hasFilledFilter";
+import { TValue } from "../model/RenderFields.types";
 
 describe("isFilledFilterValue", () => {
   it("должен возвращать false для undefined", () => {
@@ -51,7 +52,7 @@ describe("isFilledFilterValue", () => {
   });
 
   it("должен возвращать false для массива с null", () => {
-    expect(isFilledFilterValue([null])).toBe(false);
+    expect(isFilledFilterValue([null] as unknown as TValue)).toBe(false);
   });
 
   it("должен возвращать true для массива с непустой строкой", () => {
@@ -59,11 +60,15 @@ describe("isFilledFilterValue", () => {
   });
 
   it("должен возвращать false для диапазона с обеими null", () => {
-    expect(isFilledFilterValue({ min: null, max: null })).toBe(false);
+    expect(
+      isFilledFilterValue({ min: null, max: null } as unknown as TValue),
+    ).toBe(false);
   });
 
   it("должен возвращать true для диапазона с установленным min", () => {
-    expect(isFilledFilterValue({ min: 0, max: null })).toBe(true);
+    expect(
+      isFilledFilterValue({ min: 0, max: null } as unknown as TValue),
+    ).toBe(true);
   });
 });
 
