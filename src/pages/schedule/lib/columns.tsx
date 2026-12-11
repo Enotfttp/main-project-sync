@@ -56,7 +56,7 @@ export const columnList: Column[] = [
   {
     name: "priority",
     title: "Приоритет",
-    width: "12%",
+    width: "10%",
     sortable: true,
   },
   {

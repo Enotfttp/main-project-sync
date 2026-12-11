@@ -9,7 +9,7 @@ export const PaginationTable = ({
 }: Partial<PaginationOneProps> & {
   handlePaginationChange?(pagination: TPaginationTable): void;
 }) => {
-  const pageSizes = props.pageSizes ?? [DEFAULT_PAGE_SIZE, 50, 100, 200];
+  const pageSizes = props.pageSizes ?? [DEFAULT_PAGE_SIZE, 50, 100];
   const [pageSize, setPageSize] = React.useState(
     props.pageSize ?? pageSizes[0],
   );
