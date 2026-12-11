@@ -6,7 +6,7 @@ import { hasFilledFilter, TFilterValue } from "@features/dynamic-filters";
 import { addIdAndHoverTableRowData } from "@shared/lib";
 import { TSort } from "@shared/types";
 import { TableSort, useServerSort } from "@shared/ui";
-import { FC, useCallback, useMemo } from "react";
+import { FC, useCallback, useEffect, useMemo } from "react";
 
 /**
  * Список уже загружается при применении фильтров, поэтому ответ какое-то время
@@ -22,9 +22,15 @@ interface IProps {
   tableKey: number;
   filters?: TFilterValue;
   onRowClick: (id: string) => void;
+  onTotalElementsChange: (totalElements?: number) => void;
 }
 
-export const Table: FC<IProps> = ({ tableKey, filters, onRowClick }) => {
+export const Table: FC<IProps> = ({
+  tableKey,
+  filters,
+  onRowClick,
+  onTotalElementsChange,
+}) => {
   const { page, sort, handlePaginationChange, handleSortChange } =
     useServerSort<IScheduleInfo>(DEFAULT_SORT);
   const hasFilters = hasFilledFilter(filters);
@@ -50,6 +56,10 @@ export const Table: FC<IProps> = ({ tableKey, filters, onRowClick }) => {
     },
     [onRowClick],
   );
+
+  useEffect(() => {
+    onTotalElementsChange(data?.totalElements);
+  }, [data?.totalElements, onTotalElementsChange]);
 
   return (
     <TableSort

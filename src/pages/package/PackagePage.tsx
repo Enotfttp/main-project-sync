@@ -3,9 +3,11 @@ import { Filter, PackageDetails, Table } from "./ui";
 import { FiltersView, useFilters } from "@features/dynamic-filters";
 import { useModal } from "@features/modal";
 import { Container, Page, PageBack } from "@shared/ui";
-import { FC } from "react";
+import { FC, useCallback, useState } from "react";
 
 const PackagePage: FC = () => {
+  const [totalElements, setTotalElements] = useState<number>();
+
   const {
     filters: filtersValue,
     tableKey,
@@ -18,6 +20,11 @@ const PackagePage: FC = () => {
     handleOpenFilters,
   } = useFilters();
   const { id, open, close } = useModal();
+
+  const handleTotalElementsChange = useCallback(
+    (total?: number) => setTotalElements(total),
+    [],
+  );
 
   return (
     <>
@@ -33,12 +40,18 @@ const PackagePage: FC = () => {
         <PageBack />
         <Container>
           <FiltersView
+            totalElements={totalElements}
             filtersValue={filtersValue}
             handleClose={handleRemoveField}
             fields={filters}
             handleOpenFilters={handleOpenFilters}
           />
-          <Table tableKey={tableKey} filters={filtersValue} onRowClick={open} />
+          <Table
+            tableKey={tableKey}
+            filters={filtersValue}
+            onRowClick={open}
+            onTotalElementsChange={handleTotalElementsChange}
+          />
         </Container>
       </Page>
       {id && <PackageDetails id={id} onClose={close} />}

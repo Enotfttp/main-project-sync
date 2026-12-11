@@ -3,9 +3,10 @@ import { Filter, ScheduleDetails, Table } from "./ui";
 import { FiltersView, useFilters } from "@features/dynamic-filters";
 import { useModal } from "@features/modal";
 import { Container, Page, PageBack } from "@shared/ui";
-import { FC } from "react";
+import { FC, useCallback, useState } from "react";
 
 const SchedulePage: FC = () => {
+  const [totalElements, setTotalElements] = useState<number>();
   const {
     filters: filtersValue,
     tableKey,
@@ -18,6 +19,11 @@ const SchedulePage: FC = () => {
     handleOpenFilters,
   } = useFilters();
   const { id, open, close } = useModal();
+
+  const handleTotalElementsChange = useCallback(
+    (total?: number) => setTotalElements(total),
+    [],
+  );
 
   return (
     <>
@@ -37,8 +43,14 @@ const SchedulePage: FC = () => {
             handleClose={handleRemoveField}
             fields={filters}
             handleOpenFilters={handleOpenFilters}
+            totalElements={totalElements}
           />
-          <Table tableKey={tableKey} filters={filtersValue} onRowClick={open} />
+          <Table
+            tableKey={tableKey}
+            filters={filtersValue}
+            onRowClick={open}
+            onTotalElementsChange={handleTotalElementsChange}
+          />
         </Container>
       </Page>
       {id && <ScheduleDetails id={id} onClose={close} />}
