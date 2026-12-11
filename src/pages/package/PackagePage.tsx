@@ -13,6 +13,7 @@ const PackagePage: FC = () => {
     tableKey,
     variant,
     isShowFilters,
+    queryFilters,
     handleResetFilters,
     handleApplyFilters,
     handleRemoveField,
@@ -48,7 +49,7 @@ const PackagePage: FC = () => {
           />
           <Table
             tableKey={tableKey}
-            filters={filtersValue}
+            filters={queryFilters}
             onRowClick={open}
             onTotalElementsChange={handleTotalElementsChange}
           />
