@@ -36,9 +36,9 @@ export const validateReceiptDate = (value: TValue | undefined) => {
   if (to < from) return PERIOD_ORDER_ERROR;
 
   const today = startOfToday();
-  const minDate = addCalendarMonths(today, -3);
+  const minDate = addCalendarMonths(to, -3);
 
-  if (from < minDate || to < minDate) return THREE_MONTHS_ERROR;
+  if (from < minDate) return THREE_MONTHS_ERROR;
   if (to > today) return CURRENT_DAY_ERROR;
 };
 

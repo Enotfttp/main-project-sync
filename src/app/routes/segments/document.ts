@@ -24,4 +24,5 @@ export const documentPath = (
 export const documentInfoPath = (root: string) => ({
   root,
   label: "Информация по документу",
+  documentUnion,
 });
