@@ -1,12 +1,8 @@
-
 #!/usr/bin/env sh
-#. "$(dirname -- "$0")/_/husky.sh"
-
-echo "🔧 Fixing imports..."
-node scripts/fix-imports.js --staged
+set -e
 
 echo "📝 Running lint-staged..."
-#npx lint-staged
+npx lint-staged
 
-# Добавляем исправленные файлы обратно в коммит
-#git add -A
+echo "🧪 Running tests..."
+npm test -- --watchAll=false

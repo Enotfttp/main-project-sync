@@ -1,4 +1,4 @@
-import { InputFieldProps } from "@admiral-ds/react-ui";
+import type { InputFieldProps } from "@admiral-ds/react-ui";
 
 export const UUID_LENGTH = 36;
 
@@ -37,7 +37,7 @@ const cursorAt = (value: string, hexCount: number) => {
   return value.length;
 };
 
-export const maskUuid: InputFieldProps["handleInput"] = (data) => {
+export const maskUuid: NonNullable<InputFieldProps["handleInput"]> = (data) => {
   if (!data) return {};
 
   const raw = data.value ?? "";
