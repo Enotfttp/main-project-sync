@@ -10,13 +10,9 @@ class DocumentService {
     periodId,
     ...listParams
   }: TDocumentsRequest): Promise<TDocumentsPaginationResponse> {
-    const response = await axiosInstance.post(
-      `/documents`,
-      {},
-      {
-        params: { periodId, ...toListParams(listParams) },
-      },
-    );
+    const response = await axiosInstance.get(`/documents`, {
+      params: { periodId, ...toListParams(listParams) },
+    });
     return response.data;
   }
 
@@ -24,13 +20,9 @@ class DocumentService {
     packageSubscriptionId,
     ...listParams
   }: TDocumentsRequest): Promise<TDocumentsPaginationResponse> {
-    const response = await axiosInstance.post(
-      `/documents`,
-      {},
-      {
-        params: { packageSubscriptionId, ...toListParams(listParams) },
-      },
-    );
+    const response = await axiosInstance.get(`/documents`, {
+      params: { packageSubscriptionId, ...toListParams(listParams) },
+    });
     return response.data;
   }
 
@@ -38,13 +30,9 @@ class DocumentService {
     optionSubscriptionId,
     ...listParams
   }: TDocumentsRequest): Promise<TDocumentsPaginationResponse> {
-    const response = await axiosInstance.post(
-      `/documents`,
-      {},
-      {
-        params: { optionSubscriptionId, ...toListParams(listParams) },
-      },
-    );
+    const response = await axiosInstance.get(`/documents`, {
+      params: { optionSubscriptionId, ...toListParams(listParams) },
+    });
     return response.data;
   }
 
@@ -52,13 +40,9 @@ class DocumentService {
     mergedDocumentId,
     ...listParams
   }: TDocumentsRequest): Promise<TDocumentsPaginationResponse> {
-    const response = await axiosInstance.post(
-      `/documents`,
-      {},
-      {
-        params: { mergedDocumentId, ...toListParams(listParams) },
-      },
-    );
+    const response = await axiosInstance.get(`/documents`, {
+      params: { mergedDocumentId, ...toListParams(listParams) },
+    });
     return response.data;
   }
 
