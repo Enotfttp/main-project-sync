@@ -18,7 +18,7 @@ const ownerKeys = [
 ] as const;
 
 export const handlers = [
-  http.post(apiPath("/documents"), async ({ request }) => {
+  http.get(apiPath("/documents"), async ({ request }) => {
     await delay();
     const searchParams = new URL(request.url).searchParams;
     const mergedDocumentId = searchParams.get("mergedDocumentId");
