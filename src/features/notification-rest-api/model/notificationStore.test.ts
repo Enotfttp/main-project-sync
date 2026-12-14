@@ -1,9 +1,15 @@
-// Тесты для хранилища уведомлений (notificationStore): проверяют базовые операции добавления, удаления и очистки
 import { useNotificationStore } from "./notificationStore";
+import { notifyRestError, notifyRestSuccess } from "../lib/api";
 import {
-  notifyRestError,
-  notifyRestSuccess,
-} from "@features/notification-rest-api";
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  jest,
+} from "@jest/globals";
+
+// Тесты для хранилища уведомлений (notificationStore): проверяют базовые операции добавления, удаления и очистки
 
 describe("notificationStore", () => {
   beforeEach(() => {
@@ -30,8 +36,8 @@ describe("notificationStore", () => {
     expect(first).toBeDefined();
     expect(second).toBeDefined();
     expect(first).not.toEqual(second); // Уникальность id
-    expect(state.notifications[0].createdAt).toBeTypeOf("number");
-    expect(state.notifications[1].createdAt).toBeTypeOf("number");
+    expect(typeof state.notifications[0].createdAt).toBe("number");
+    expect(typeof state.notifications[1].createdAt).toBe("number");
   });
 
   it("remove удаляет только указанный элемент", () => {
@@ -77,15 +83,46 @@ describe("notificationStore", () => {
     const state = useNotificationStore.getState();
     expect(state.notifications.length).toBe(0);
   });
+
+  it("без randomUUID id собирается из времени и случайного числа", () => {
+    const randomUUID = globalThis.crypto.randomUUID;
+    Object.defineProperty(globalThis.crypto, "randomUUID", {
+      configurable: true,
+      value: undefined,
+    });
+    const random = Math.random;
+    Math.random = () => 0.5;
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date("2026-06-15T00:00:00.000Z"));
+
+    const id = useNotificationStore.getState().push({
+      status: "info",
+      title: "Запасной id",
+      body: "Текст",
+    });
+
+    expect(id).toBe("1781481600000_0.5");
+
+    Math.random = random;
+    Object.defineProperty(globalThis.crypto, "randomUUID", {
+      configurable: true,
+      value: randomUUID,
+    });
+    jest.useRealTimers();
+  });
 });
 
 // Тесты для API-функций уведомлений (api.ts): проверяют логику формирования и дедупликации уведомлений
 describe("api", () => {
+  let clock = new Date("2026-06-15T00:00:00.000Z").getTime();
+
   beforeEach(() => {
-    // Очистка хранилища и настройка фейкового таймера для тестирования задержек
+    // Очистка хранилища и настройка фейкового таймера для тестирования задержек.
+    // Каждый тест начинается позже окна в 2 секунды, иначе повтор той же ошибки глотается.
     useNotificationStore.getState().clear();
+    clock += 3000;
     jest.useFakeTimers();
-    jest.setSystemTime(new Date("2026-06-15T00:00:00.000Z")); // Фиксированная дата для стабильности
+    jest.setSystemTime(clock);
   });
 
   afterEach(() => {

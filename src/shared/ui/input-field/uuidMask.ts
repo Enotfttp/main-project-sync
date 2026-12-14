@@ -1,4 +1,4 @@
-import { InputFieldProps } from "@admiral-ds/react-ui";
+import type { InputFieldProps } from "@admiral-ds/react-ui";
 
 export const UUID_LENGTH = 36;
 
