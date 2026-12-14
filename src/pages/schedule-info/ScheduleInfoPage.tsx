@@ -19,8 +19,7 @@ export const ScheduleInfoPage: FC = () => {
 
   const handlePeriods = () => {
     const periodPath = resolveChildPath(pathname, "period", {
-      id,
-      idSchedule,
+      id: idSchedule,
     });
 
     if (periodPath) return navigate(periodPath);
