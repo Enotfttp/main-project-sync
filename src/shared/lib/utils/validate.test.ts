@@ -78,21 +78,40 @@ describe("validateCountNum", () => {
   });
 });
 
-// Тестирует функцию validatePackageName на запрет определённых символов (например, кириллица)
 describe("validatePackageName", () => {
-  // Проверяет, что пустые, пробельные, латинские или спецсимволы не вызывают ошибки
-  it("возвращает undefined для некорректных или пустых значений", () => {
+  it("пропускает пустое значение, русские буквы, цифры и разрешённые символы", () => {
     expect(validatePackageName(undefined)).toBeUndefined();
     expect(validatePackageName("")).toBeUndefined();
     expect(validatePackageName("   ")).toBeUndefined();
-    expect(validatePackageName("Package")).toBeUndefined();
-    expect(validatePackageName("Пакет!")).toBeUndefined();
+    expect(validatePackageName("Пакет")).toBeUndefined();
+    expect(validatePackageName("Пакет тест")).toBeUndefined();
+    expect(validatePackageName("Ёлка")).toBeUndefined();
+    expect(validatePackageName('Пакет-1_(тест)./"\\')).toBeUndefined();
+    expect(validatePackageName("а".repeat(255))).toBeUndefined();
   });
 
-  // Проверяет, что строки, содержащие только кириллицу или кириллицу с дефисом, запрещены
-  it('возвращает "Недопустимый формат данных" для значений, соответствующих регулярному выражению', () => {
-    expect(validatePackageName("Пакет")).toBe("Недопустимый формат данных");
-    expect(validatePackageName("Пакет-1")).toBe("Недопустимый формат данных");
+  it("ограничивает длину 255 символами", () => {
+    expect(validatePackageName("а".repeat(256))).toBe(
+      "Допустим ввод не более 255 символов",
+    );
+    expect(validatePackageName(`${"а".repeat(255)}A`)).toBe(
+      "Допустим ввод не более 255 символов",
+    );
+  });
+
+  it("запрещает буквы не из русского алфавита", () => {
+    expect(validatePackageName("Package")).toBe(
+      "Для ввода доступны только буквы Кириллица в верхнем и нижнем регистре",
+    );
+    expect(validatePackageName("ПакетA!")).toBe(
+      "Для ввода доступны только буквы Кириллица в верхнем и нижнем регистре",
+    );
+  });
+
+  it("запрещает символы вне разрешённого набора", () => {
+    expect(validatePackageName("Пакет!")).toBe(
+      'Для ввода доступны только символы () "" . / \\ - _',
+    );
   });
 });
 

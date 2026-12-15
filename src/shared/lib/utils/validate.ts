@@ -11,10 +11,6 @@ const CURRENT_DAY_ERROR = "Для вывода доступны данные н�
 const PERIOD_ORDER_ERROR = "Окончание периода не может быть раньше его начала";
 const REQUIRED_FIELD = "Данное поле обязательное";
 
-const regExpPackageName = new RegExp(
-  /^(?=.{1,255}$)[а-яёА-ЯЁ0-9()""./\\_\\-]+$/i,
-);
-
 export const required = <T>(value?: T) => {
   if (typeof value !== "number" && !value) {
     return REQUIRED_FIELD;
@@ -56,12 +52,16 @@ export const validateAmount = (value: TValue | undefined) => {
 
 export const validatePackageName = (value: TValue | undefined) => {
   if (!value || typeof value !== "string") return;
+  if (value.length > 255) return "Допустим ввод не более 255 символов";
 
-  const trimValue = value.trim();
+  const name = value.trim();
+  if (!name || /^[А-Яа-яЁё0-9() "./\\_-]+$/.test(name)) return;
 
-  if (trimValue.match(regExpPackageName)) {
-    return "Недопустимый формат данных";
+  if (/\p{L}/u.test(name.replace(/[А-Яа-яЁё]/g, ""))) {
+    return "Для ввода доступны только буквы Кириллица в верхнем и нижнем регистре";
   }
+
+  return 'Для ввода доступны только символы () "" . / \\ - _';
 };
 
 export const validateCountNum = (minCount: number, maxCount: number) => {
