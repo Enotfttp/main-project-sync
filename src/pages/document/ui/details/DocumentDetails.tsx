@@ -84,7 +84,7 @@ const DocumentInfo: FC<{ id: UUID }> = ({ id }) => {
       <SectionInfo title="Данные плательщика" icon={<ServiceInfoSolid />}>
         <InfoRow label="Наименование клиента">{payerInfo?.name}</InfoRow>
         <InfoRow label="Идентификатор счёта">{payerInfo.accountId}</InfoRow>
-        <InfoRow label="Номер счёта ССК">{payerInfo.accountId}</InfoRow>
+        <InfoRow label="Номер счёта ССК">{payerInfo.accountCode}</InfoRow>
         <InfoRow label="Валюта счёта ССК">{payerInfo?.currencyAccount}</InfoRow>
         <InfoRow label="Код филиала счёта">
           {payerInfo.accountBranchCode}
