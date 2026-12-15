@@ -97,7 +97,7 @@ export const PeriodModal = ({ onClose, onConfirm }: IProps) => {
                 dimension="m"
                 onClick={() => revealAndSubmit(form)}
               >
-                Показать
+                Получить отчёт
               </Button>
               <Button
                 type="button"
