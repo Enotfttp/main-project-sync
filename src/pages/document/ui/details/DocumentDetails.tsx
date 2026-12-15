@@ -197,7 +197,7 @@ const DocumentInfo: FC<{ id: UUID }> = ({ id }) => {
 
       {additionalCodeInfo && (
         <SectionInfo
-          title="Доплнительные параметры"
+          title="Дополнительные параметры"
           icon={<ServicePlusCircleSolid />}
         >
           <InfoRow label="Идентификатор счёта 47423 ">
