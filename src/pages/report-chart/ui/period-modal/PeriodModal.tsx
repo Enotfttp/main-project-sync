@@ -6,8 +6,9 @@ import {
   validateReceiptDate,
 } from "@shared/lib";
 import { DateFieldUI } from "@shared/ui";
-import { type MutableRefObject, useEffect, useMemo, useRef } from "react";
-import { Form, type FormRenderProps, useForm } from "react-final-form";
+import type { Mutator } from "final-form";
+import { useEffect, useMemo } from "react";
+import { Form, useForm } from "react-final-form";
 
 const EMPTY_PERIOD_DATE = "Пожалуйста укажите дату для выборки данных";
 
@@ -25,11 +26,12 @@ const periodError = (value?: string | null) => {
   return validateReceiptDate(value);
 };
 
-const ClearErrorOnEdit = ({
-  revealError,
-}: {
-  revealError: MutableRefObject<boolean>;
-}) => {
+const hidePeriodError: Mutator<TPeriodForm> = (_args, state) => {
+  const field = state.fields.period;
+  if (field) field.touched = false;
+};
+
+const HideErrorOnEdit = () => {
   const form = useForm<TPeriodForm>();
 
   useEffect(() => {
@@ -40,27 +42,19 @@ const ClearErrorOnEdit = ({
         if (values.period === period) return;
 
         period = values.period;
-        if (!revealError.current) return;
+        if (!form.getFieldState("period")?.touched) return;
 
-        revealError.current = false;
-        form.mutators.revalidate();
+        form.mutators.hidePeriodError();
       },
       { values: true },
     );
-  }, [form, revealError]);
+  }, [form]);
 
   return null;
 };
 
 export const PeriodModal = ({ onClose, onConfirm }: IProps) => {
-  const revealError = useRef(false);
-  const mutators = useMemo(() => ({ revalidate: () => undefined }), []);
-
-  const revealAndSubmit = (form: FormRenderProps<TPeriodForm>["form"]) => {
-    revealError.current = true;
-    form.mutators.revalidate();
-    form.submit();
-  };
+  const mutators = useMemo(() => ({ hidePeriodError }), []);
 
   return (
     <Form<TPeriodForm>
@@ -77,13 +71,11 @@ export const PeriodModal = ({ onClose, onConfirm }: IProps) => {
         });
       }}
       validate={(values) => {
-        if (!revealError.current) return {};
-
         const period = periodError(values.period);
         return period ? { period } : {};
       }}
     >
-      {({ form }) => (
+      {({ handleSubmit, form }) => (
         <Modal
           isOpen
           onClose={onClose}
@@ -95,7 +87,7 @@ export const PeriodModal = ({ onClose, onConfirm }: IProps) => {
                 type="button"
                 appearance="primary"
                 dimension="m"
-                onClick={() => revealAndSubmit(form)}
+                onClick={() => form.submit()}
               >
                 Получить отчёт
               </Button>
@@ -111,18 +103,14 @@ export const PeriodModal = ({ onClose, onConfirm }: IProps) => {
           }
         >
           <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              revealAndSubmit(form);
-            }}
+            onSubmit={handleSubmit}
             onInputCapture={() => {
-              if (!revealError.current) return;
+              if (!form.getFieldState("period")?.touched) return;
 
-              revealError.current = false;
-              form.mutators.revalidate();
+              form.mutators.hidePeriodError();
             }}
           >
-            <ClearErrorOnEdit revealError={revealError} />
+            <HideErrorOnEdit />
             <DateFieldUI
               name="period"
               label="Даты выборки документов"
