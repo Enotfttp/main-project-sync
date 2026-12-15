@@ -19,7 +19,7 @@ import {
 } from "@shared/lib";
 
 const validateId = validateCountNum(36, 36);
-const validateInn = validateCountNum(12, 12);
+const validateInn = validateCountNum(10, 12);
 const validateCode = validateCountNum(20, 20);
 
 const validateDate = (
