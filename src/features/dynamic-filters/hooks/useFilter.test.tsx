@@ -3,6 +3,7 @@ import { useSyncFiltersWithRoute } from "./useSyncFiltersWithRoute";
 import { useModal } from "../../modal/hooks/useModal";
 import { useFiltersStore } from "../model/filtersStore";
 import { IRenderField } from "../model/RenderFields.types";
+import { filterVariants } from "@pages/request/lib/filters";
 import { act, renderHook } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 
@@ -233,6 +234,32 @@ describe("useFilters", () => {
 
     expect(result.current.variant).toBe("По коду");
     expect(result.current.queryFilters).toEqual({ code: "1" });
+  });
+
+  it("закрытие сразу после «Общий» не требует дату стандартного варианта", () => {
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <MemoryRouter initialEntries={["/requests"]}>{children}</MemoryRouter>
+    );
+    const { result } = renderHook(
+      () => useFilters({ variants: filterVariants }),
+      {
+        wrapper,
+      },
+    );
+
+    act(() => {
+      result.current.handleApplyFilters(
+        { accountCode: "12345678901234567890" },
+        "Общий",
+      );
+      result.current.handleCloseFilters();
+    });
+
+    expect(result.current.isShowFilters).toBe(false);
+    expect(result.current.variant).toBe("Общий");
+    expect(result.current.queryFilters).toEqual({
+      accountCode: "12345678901234567890",
+    });
   });
 
   it("закрытая страница с уже сохранённым фильтром сразу отдаёт его в queryFilters", () => {

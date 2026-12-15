@@ -68,9 +68,13 @@ export const useFilters = (
   const handleCloseFilters = useCallback(() => {
     if (!pageId) return;
 
-    const filters = useFiltersStore.getState().pages[pageId]?.filters;
+    const page = useFiltersStore.getState().pages[pageId];
+    const filters = page?.filters;
+    // applyFilters уже записал новый вариант, а рендер с его полями ещё не прошёл.
+    // Иначе закрытие сверяет значения с прошлым вариантом и отменяет первый клик.
+    const currentFields = resolveFields(config, page?.variant);
     const canShowTable =
-      hasFilledFilter(filters) && !hasFilterErrors(filters, fields);
+      hasFilledFilter(filters) && !hasFilterErrors(filters, currentFields);
 
     // Пустой набор — уходим со страницы. Невалидный (например, удалили дату) —
     // панель остаётся открытой, без отката удалённых полей.
@@ -83,7 +87,7 @@ export const useFilters = (
     }
 
     useFiltersStore.getState().setShowFilters(pageId, false);
-  }, [fields, navigate, pageId, pathname]);
+  }, [config, navigate, pageId, pathname]);
 
   const handleOpenFilters = useCallback(() => {
     if (!pageId) return;
@@ -104,17 +108,19 @@ export const useFilters = (
       useFiltersStore.getState().removeField(pageId, id);
       setAppliedFilters(undefined);
 
-      const nextFilters = useFiltersStore.getState().pages[pageId]?.filters;
+      const page = useFiltersStore.getState().pages[pageId];
+      const nextFilters = page?.filters;
+      const currentFields = resolveFields(config, page?.variant);
       if (
         hasFilledFilter(nextFilters) &&
-        hasFilterErrors(nextFilters, fields)
+        hasFilterErrors(nextFilters, currentFields)
       ) {
         useFiltersStore.getState().setShowFilters(pageId, true);
       }
 
       bumpTable();
     },
-    [bumpTable, fields, pageId],
+    [bumpTable, config, pageId],
   );
 
   const isShowFilters = page?.isShowFilters ?? true;
