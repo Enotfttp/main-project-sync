@@ -209,7 +209,7 @@ export const DocumentInfo: FC<IProps> = ({ id }) => {
             {additionalCodeInfo?.parentDocId}
           </InfoRow>
           <InfoRow label="Срок исполнения распоряжения в очереди">
-            {additionalCodeInfo?.pkgQueueCompleteDate}
+            {normalizedDate(additionalCodeInfo?.pkgQueueCompleteDate)}
           </InfoRow>
         </SectionInfo>
       )}

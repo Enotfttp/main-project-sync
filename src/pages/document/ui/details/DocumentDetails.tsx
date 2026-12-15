@@ -213,7 +213,7 @@ const DocumentInfo: FC<{ id: UUID }> = ({ id }) => {
             {additionalCodeInfo?.parentDocId}
           </InfoRow>
           <InfoRow label="Срок исполнения распоряжения в очереди">
-            {additionalCodeInfo?.pkgQueueCompleteDate}
+            {normalizedDate(additionalCodeInfo?.pkgQueueCompleteDate)}
           </InfoRow>
         </SectionInfo>
       )}

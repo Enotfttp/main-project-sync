@@ -124,7 +124,7 @@ interface IAdditionalCodeInfo {
   accrueAccountCode?: UUID;
   productInstanceId?: UUID;
   parentDocId?: string;
-  pkgQueueCompleteDate?: string;
+  pkgQueueCompleteDate?: IsoDate;
 }
 
 interface ITechnicalInfo {
