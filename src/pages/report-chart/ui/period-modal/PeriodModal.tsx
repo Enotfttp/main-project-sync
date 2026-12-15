@@ -125,7 +125,7 @@ export const PeriodModal = ({ onClose, onConfirm }: IProps) => {
             <ClearErrorOnEdit revealError={revealError} />
             <DateFieldUI
               name="period"
-              label="Период документов"
+              label="Даты выборки документов"
               type="date-range"
               dimension="m"
             />
