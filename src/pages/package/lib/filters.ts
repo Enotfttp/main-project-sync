@@ -1,5 +1,10 @@
 import { IPackageFilter, PackageStatus } from "@entities/package/model";
-import { IRenderField, TFilterValue, TValue } from "@features/dynamic-filters";
+import {
+  hasFilledFilter,
+  isFilledFilterValue,
+} from "@features/dynamic-filters/lib/hasFilledFilter";
+import { TFilterValue } from "@features/dynamic-filters/model/DynamicFilters.types";
+import { IRenderField } from "@features/dynamic-filters/model/RenderFields.types";
 import {
   DATE_RANGE_SEPARATOR,
   enumKey,
@@ -13,14 +18,35 @@ import {
 
 const validateId = validateCountNum(2, 19);
 
-const validateDate = (
-  value: TValue | undefined,
-  values: Record<string, TValue>,
-) => {
-  if (!values?.packageSubscriptionId && !value)
-    return "Укажите дату поступления";
+const EMPTY_FILTER_ERROR = "Укажите фильтры для поиска";
+const PACKAGE_DATE_ERROR = "Укажите дату поступления или отключения пакета";
+const ACTIVATION_DATE_ERROR = "Укажите дату поступления";
 
-  return validateReceiptDate(value);
+const FILTERS_WITHOUT_PACKAGE_DATE = new Set([
+  "packageSubscriptionId",
+  "activationDate",
+  "deactivationDate",
+]);
+
+export const validatePackageFilter = (values: TFilterValue) => {
+  if (!hasFilledFilter(values)) return EMPTY_FILTER_ERROR;
+
+  const otherFilterFilled = Object.entries(values).some(
+    ([name, value]) =>
+      !FILTERS_WITHOUT_PACKAGE_DATE.has(name) && isFilledFilterValue(value),
+  );
+  const hasPackageDate =
+    isFilledFilterValue(values.activationDate) ||
+    isFilledFilterValue(values.deactivationDate);
+
+  if (otherFilterFilled && !hasPackageDate) return PACKAGE_DATE_ERROR;
+
+  if (
+    !isFilledFilterValue(values.activationDate) &&
+    !isFilledFilterValue(values.packageSubscriptionId)
+  ) {
+    return ACTIVATION_DATE_ERROR;
+  }
 };
 
 export const filters: IRenderField[] = [
@@ -58,7 +84,7 @@ export const filters: IRenderField[] = [
     type: "date-range",
     label: "Дата поступления",
     placeholder: "Введите дату поступления...",
-    validate: validateDate,
+    validate: validateReceiptDate,
   },
   {
     id: "deactivationDate",

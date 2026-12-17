@@ -1,7 +1,11 @@
 import { getVariantFields } from "../lib/getVariantFields";
 import { hasFilledFilter } from "../lib/hasFilledFilter";
 import { validate } from "../lib/validate";
-import { FilterVariant, TFilterValue } from "../model/DynamicFilters.types";
+import {
+  FilterValidator,
+  FilterVariant,
+  TFilterValue,
+} from "../model/DynamicFilters.types";
 import { useFiltersStore } from "../model/filtersStore";
 import { IRenderField } from "../model/RenderFields.types";
 import { resolvePageNavigation } from "@shared/lib";
@@ -14,7 +18,13 @@ export const filterSectionId = (pathname: string) =>
 const hasFilterErrors = (
   values: TFilterValue | undefined,
   fields?: IRenderField[],
-) => !!fields?.length && Object.keys(validate(values ?? {}, fields)).length > 0;
+  validateFilter?: FilterValidator,
+) => {
+  const filled = values ?? {};
+  const fieldErrors = fields?.length ? validate(filled, fields) : {};
+
+  return Object.keys(fieldErrors).length > 0 || !!validateFilter?.(filled);
+};
 
 const resolveFields = (
   config: IRenderField[] | { variants: readonly FilterVariant[] } | undefined,
@@ -28,13 +38,15 @@ const resolveFields = (
 const toQueryFilters = (
   values: TFilterValue | undefined,
   fields?: IRenderField[],
+  validateFilter?: FilterValidator,
 ) =>
-  hasFilledFilter(values) && !hasFilterErrors(values, fields)
+  hasFilledFilter(values) && !hasFilterErrors(values, fields, validateFilter)
     ? values
     : undefined;
 
 export const useFilters = (
   config?: IRenderField[] | { variants: readonly FilterVariant[] },
+  validateFilter?: FilterValidator,
 ) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -47,7 +59,7 @@ export const useFilters = (
   // Последний успешно применённый набор. Таблица читает его только при закрытой панели.
   const [appliedFilters, setAppliedFilters] = useState<
     TFilterValue | undefined
-  >(() => toQueryFilters(page?.filters, fields));
+  >(() => toQueryFilters(page?.filters, fields, validateFilter));
 
   const bumpTable = useCallback(() => {
     setTableKey((prev) => prev + 1);
@@ -58,11 +70,15 @@ export const useFilters = (
       if (!pageId) return;
       useFiltersStore.getState().applyFilters(pageId, newFilters, variant);
       setAppliedFilters(
-        toQueryFilters(newFilters, resolveFields(config, variant)),
+        toQueryFilters(
+          newFilters,
+          resolveFields(config, variant),
+          validateFilter,
+        ),
       );
       bumpTable();
     },
-    [bumpTable, config, pageId],
+    [bumpTable, config, pageId, validateFilter],
   );
 
   const handleCloseFilters = useCallback(() => {
@@ -74,7 +90,8 @@ export const useFilters = (
     // Иначе закрытие сверяет значения с прошлым вариантом и отменяет первый клик.
     const currentFields = resolveFields(config, page?.variant);
     const canShowTable =
-      hasFilledFilter(filters) && !hasFilterErrors(filters, currentFields);
+      hasFilledFilter(filters) &&
+      !hasFilterErrors(filters, currentFields, validateFilter);
 
     // Пустой набор — уходим со страницы. Невалидный (например, удалили дату) —
     // панель остаётся открытой, без отката удалённых полей.
@@ -87,7 +104,7 @@ export const useFilters = (
     }
 
     useFiltersStore.getState().setShowFilters(pageId, false);
-  }, [config, navigate, pageId, pathname]);
+  }, [config, navigate, pageId, pathname, validateFilter]);
 
   const handleOpenFilters = useCallback(() => {
     if (!pageId) return;
@@ -113,14 +130,14 @@ export const useFilters = (
       const currentFields = resolveFields(config, page?.variant);
       if (
         hasFilledFilter(nextFilters) &&
-        hasFilterErrors(nextFilters, currentFields)
+        hasFilterErrors(nextFilters, currentFields, validateFilter)
       ) {
         useFiltersStore.getState().setShowFilters(pageId, true);
       }
 
       bumpTable();
     },
-    [bumpTable, config, pageId],
+    [bumpTable, config, pageId, validateFilter],
   );
 
   const isShowFilters = page?.isShowFilters ?? true;

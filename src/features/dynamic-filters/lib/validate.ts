@@ -3,7 +3,7 @@ import { IRenderField } from "../model/RenderFields.types";
 import { required } from "@shared/lib";
 
 export const validate = (values: TFilterValue, fields: IRenderField[]) => {
-  const errors: Partial<IRenderField> = {};
+  const errors: Record<string, string> = {};
 
   fields.forEach((field) => {
     const value = values[field.name];

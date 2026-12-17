@@ -1,4 +1,4 @@
-import { filters } from "./lib/filters";
+import { filters, validatePackageFilter } from "./lib/filters";
 import { Filter, PackageDetails, Table } from "./ui";
 import { FiltersView, useFilters } from "@features/dynamic-filters";
 import { useModal } from "@features/modal";
@@ -19,7 +19,7 @@ const PackagePage: FC = () => {
     handleRemoveField,
     handleCloseFilters,
     handleOpenFilters,
-  } = useFilters();
+  } = useFilters(filters, validatePackageFilter);
   const { id, open, close } = useModal();
 
   const handleTotalElementsChange = useCallback(
