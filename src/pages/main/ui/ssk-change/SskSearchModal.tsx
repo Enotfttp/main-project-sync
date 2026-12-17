@@ -1,5 +1,5 @@
 import { SskFormModal } from "./SskFormModal";
-import { ACCOUNT_CODE_LENGTH, digitsOnly, validateSskSearch } from "./validate";
+import { validateSskSearch } from "./validate";
 import { useFindCorrectionalScenario } from "@entities/correctional-scenario/api/hook";
 import { ICorrectionalScenario } from "@entities/correctional-scenario/model/types";
 import { InputFieldUI } from "@shared/ui";
@@ -32,8 +32,6 @@ export const SskSearchModal: FC<ISskSearchModalProps> = ({
         name="accountCode"
         label="Номер счёта ССК"
         placeholder="Введите номер счёта"
-        maxLength={ACCOUNT_CODE_LENGTH}
-        parse={digitsOnly}
         dimension="m"
         displayCharacterCounter={false}
         autoComplete="off"
