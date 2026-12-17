@@ -10,7 +10,7 @@ import type { Mutator } from "final-form";
 import { useEffect, useMemo } from "react";
 import { Form, useForm } from "react-final-form";
 
-const EMPTY_PERIOD_DATE = "Пожалуйста укажите дату для выборки данных";
+const EMPTY_PERIOD_DATE = "Пожалуйста, укажите дату для выборки данных";
 
 type TPeriodForm = {
   period?: string | null;

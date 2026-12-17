@@ -16,10 +16,8 @@ const statusOf = (attempt: number): TCorrectionRequestStatus =>
 export const handlers = [
   http.post(apiPath("/operations/accounts"), async ({ request }) => {
     await delay();
-    const body = await readJson<{ filters?: ICorrectionalScenarioFilter }>(
-      request,
-    );
-    const accountCode = body?.filters?.accountCode?.trim();
+    const body = await readJson<ICorrectionalScenarioFilter>(request);
+    const accountCode = body?.accountCode?.trim();
 
     if (!accountCode) return badRequest("Номер счёта ССК обязателен");
 

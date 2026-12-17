@@ -11,5 +11,6 @@ export const FieldControl = styled.div`
 `;
 
 export const SubmitError = styled.div`
+  float: right;
   margin-top: 16px;
 `;

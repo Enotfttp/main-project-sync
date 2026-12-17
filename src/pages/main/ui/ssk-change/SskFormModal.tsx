@@ -13,8 +13,9 @@ interface ISskFormModalProps<T> {
   initialValues: T;
   validate: (values: T) => object;
   onSubmit: (values: T) => Promise<void>;
-  onClose: () => void;
+  onClose: (values: T) => void;
   children: ReactNode;
+  validateFormFunc?: (values: T) => string | undefined;
 }
 
 export const SskFormModal = <T extends object>({
@@ -23,6 +24,7 @@ export const SskFormModal = <T extends object>({
   submitText,
   initialValues,
   validate,
+  validateFormFunc,
   onSubmit,
   onClose,
   children,
@@ -31,6 +33,13 @@ export const SskFormModal = <T extends object>({
     initialValues={initialValues}
     validate={validate}
     onSubmit={async (values) => {
+      if (validateFormFunc) {
+        const error = validateFormFunc(values);
+        if (error) {
+          return { [FORM_ERROR]: error };
+        }
+      }
+
       try {
         await onSubmit(values);
       } catch (error) {
@@ -38,10 +47,17 @@ export const SskFormModal = <T extends object>({
       }
     }}
   >
-    {({ handleSubmit, submitting, hasValidationErrors, submitError, form }) => (
+    {({
+      handleSubmit,
+      submitting,
+      submitError,
+      form,
+      values,
+      modifiedSinceLastSubmit,
+    }) => (
       <Modal
         isOpen
-        onClose={onClose}
+        onClose={() => onClose(values)}
         dimension={dimension}
         title={title}
         closeOnOutsideClick={!submitting}
@@ -53,7 +69,6 @@ export const SskFormModal = <T extends object>({
               appearance="primary"
               dimension="m"
               loading={submitting}
-              disabled={hasValidationErrors || submitting}
               onClick={() => form.submit()}
             >
               {submitText}
@@ -62,7 +77,7 @@ export const SskFormModal = <T extends object>({
               type="button"
               appearance="secondary"
               dimension="m"
-              onClick={onClose}
+              onClick={() => onClose(values)}
               disabled={submitting}
             >
               Отмена
@@ -72,7 +87,7 @@ export const SskFormModal = <T extends object>({
       >
         <form onSubmit={handleSubmit}>
           {children}
-          {submitError && (
+          {submitError && !modifiedSinceLastSubmit && (
             <SubmitError>
               <T font="Body/Body 2 Short" color="Error/Error 60 Main">
                 {submitError}

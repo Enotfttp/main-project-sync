@@ -1,8 +1,7 @@
 import { IAccountInfo } from "@entities/correctional-scenario/model/types";
-import { required } from "@shared/lib";
-import { isUuid } from "@shared/ui";
+import { validateCountNum } from "@shared/lib";
 
-export const ACCOUNT_CODE_LENGTH = 20;
+const REQUIRED_NUMBER = "Для ввода доступны только цифры";
 
 export type TSskUpdateForm = Pick<
   IAccountInfo,
@@ -12,20 +11,29 @@ export type TSskUpdateForm = Pick<
   | "accrueAccountCode"
 >;
 
-export const digitsOnly = (value = "") =>
-  value.replace(/\D/g, "").slice(0, ACCOUNT_CODE_LENGTH);
+const validateFunc = validateCountNum(20, 20);
+const validateId = validateCountNum(36, 36);
 
-const accountId = (value?: string) =>
-  required(value) ||
-  (isUuid(value ?? "") ? undefined : "Недопустимый формат идентификатора");
+const accountId = (value?: string) => {
+  if (!value) return;
+  return validateId(value);
+};
 
-export const validateSskSearch = (values: { accountCode?: string }) => ({
-  accountCode: required(values.accountCode),
-});
+const validateAccountCode = (code?: string) => {
+  if (!code) return;
+  if (!/^\d+$/.test(code)) {
+    return REQUIRED_NUMBER;
+  }
+  return validateFunc(code);
+};
+
+export const validateSskSearch = (values: { accountCode?: string }) => {
+  return { accountCode: validateAccountCode(values?.accountCode) };
+};
 
 export const validateSskUpdate = (values: TSskUpdateForm) => ({
   iterimAccountId: accountId(values.iterimAccountId),
-  iterimAccountCode: required(values.iterimAccountCode),
+  iterimAccountCode: validateAccountCode(values.iterimAccountCode),
   accrueAccountId: accountId(values.accrueAccountId),
-  accrueAccountCode: required(values.accrueAccountCode),
+  accrueAccountCode: validateAccountCode(values.accrueAccountCode),
 });

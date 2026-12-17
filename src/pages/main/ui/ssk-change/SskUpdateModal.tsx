@@ -1,11 +1,6 @@
 import { FieldControl } from "./SskChange.styled";
 import { SskFormModal } from "./SskFormModal";
-import {
-  ACCOUNT_CODE_LENGTH,
-  digitsOnly,
-  TSskUpdateForm,
-  validateSskUpdate,
-} from "./validate";
+import { TSskUpdateForm, validateSskUpdate } from "./validate";
 import {
   DocumentsAccountDetailSolid,
   ServiceInfoSolid,
@@ -16,6 +11,7 @@ import {
   ICorrectionalScenario,
   TCorrectionRequestStatus,
 } from "@entities/correctional-scenario/model/types";
+import { SSKRequestModal } from "@pages/main/ui/ssk-change/SSKRequestModal";
 import { normalizedDate } from "@shared/lib";
 import {
   InfoRow,
@@ -89,6 +85,31 @@ export const SskUpdateModal: FC<ISskUpdateModalProps> = ({
   const { mutateAsync } = useUpdateCorrectionalScenario();
   const valuesRef = useRef(INITIAL_VALUES);
   const [phase, setPhase] = useState<TStatusPhase>();
+  const [isOpen, setOpen] = useState(false);
+
+  const validateFormFunc = (values: TSskUpdateForm) => {
+    const newAccrueAccountCode = values?.accrueAccountCode;
+    const newIterimAccountCode = values?.iterimAccountCode;
+
+    if (!newAccrueAccountCode && !newIterimAccountCode) {
+      return "Введите новый номер счёта";
+    }
+    if (
+      (newAccrueAccountCode &&
+        newAccrueAccountCode === scenario.accrueAccountCode) ||
+      (newIterimAccountCode &&
+        newIterimAccountCode === scenario.iterimAccountCode)
+    ) {
+      return "Новый номер счёта совпадает с прежним";
+    }
+  };
+
+  const handleCloseModal = (values: TSskUpdateForm) => {
+    const hasValue = Object.values(values).some((val) => !!val);
+
+    if (hasValue) setOpen(true);
+    else onClose();
+  };
 
   const run = async (values: TSskUpdateForm) => {
     valuesRef.current = values;
@@ -110,7 +131,8 @@ export const SskUpdateModal: FC<ISskUpdateModalProps> = ({
         submitText="Обновить"
         initialValues={INITIAL_VALUES}
         validate={validateSskUpdate}
-        onClose={onClose}
+        validateFormFunc={validateFormFunc}
+        onClose={handleCloseModal}
         onSubmit={run}
       >
         <SectionInfo title="Основная информация" icon={<ServiceInfoSolid />}>
@@ -136,12 +158,7 @@ export const SskUpdateModal: FC<ISskUpdateModalProps> = ({
             </InfoRow>
             <InfoRow label="Старый номер">{scenario[codeName]}</InfoRow>
             <InfoRow label="Новый номер">
-              <AccountInput
-                name={codeName}
-                placeholder="Введите новый номер"
-                maxLength={ACCOUNT_CODE_LENGTH}
-                parse={digitsOnly}
-              />
+              <AccountInput name={codeName} placeholder="Введите новый номер" />
             </InfoRow>
           </SectionInfo>
         ))}
@@ -152,6 +169,12 @@ export const SskUpdateModal: FC<ISskUpdateModalProps> = ({
           text={STATUS_TEXT[phase]}
           onClose={phase === "success" ? onClose : () => setPhase(undefined)}
           onRetry={() => run(valuesRef.current)}
+        />
+      )}
+      {isOpen && (
+        <SSKRequestModal
+          handleReturn={() => setOpen(false)}
+          handleClose={onClose}
         />
       )}
     </>

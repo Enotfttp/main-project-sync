@@ -19,7 +19,7 @@ class CorrectionalScenarioService {
     filters?: ICorrectionalScenarioFilter,
   ): Promise<ICorrectionalScenario> {
     const response = await axiosInstance.post("/operations/accounts", {
-      filters,
+      ...filters,
     });
     return response.data;
   }
