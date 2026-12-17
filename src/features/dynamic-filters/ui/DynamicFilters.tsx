@@ -24,6 +24,7 @@ import {
   T,
 } from "@admiral-ds/react-ui";
 import { getErrorMessage } from "@shared/api";
+import { FORM_ERROR } from "final-form";
 import { FC, useMemo, useState } from "react";
 import { Form } from "react-final-form";
 
@@ -37,7 +38,7 @@ const getInitialValues = (
     return acc;
   }, {});
 
-const EMPTY_FILTER_ERROR = "Заполните хотя бы одно значение фильтра";
+const EMPTY_FILTER_ERROR = "Укажите фильтры для поиска";
 
 const getVariantIndex = (
   variants: readonly { label: string }[] | undefined,
@@ -57,6 +58,7 @@ export const DynamicFilters: FC<FilterConfig> = ({
   isShowFilters = true,
   filtersValue,
   variant,
+  validateFilter,
   ...props
 }) => {
   const variants = "variants" in props ? props.variants : undefined;
@@ -123,85 +125,104 @@ export const DynamicFilters: FC<FilterConfig> = ({
           key={`${activeVariant?.label ?? "fields"}-${formKey}`}
           initialValues={initialValues}
           onSubmit={onSubmit}
-          validate={(values) => validate(values, fields)}
+          validate={(values) => {
+            const errors = hasFilledFilter(values)
+              ? {
+                  ...validate(values, fields),
+                }
+              : {};
+            const filterError = validateFilter?.(values);
+            if (filterError) errors[FORM_ERROR] = filterError;
+
+            return errors;
+          }}
         >
-          {({ handleSubmit, submitting }) => (
-            <form onSubmit={handleSubmit}>
-              <StyledFilter>
-                <StyledFilterHeader>
-                  <StyledFilterTitle>
-                    <T font="Header/H6">Фильтры</T>
-                    {variants && variants.length > 1 && (
-                      <ContentSwitcher dimension="s" appearance="primary">
-                        {variants.map((item, index) => (
-                          <ContentSwitcherItem
-                            key={item.label}
-                            type="button"
-                            active={index === selectedIndex}
-                            onClick={() => handleVariantChange(index)}
-                          >
-                            {item.label}
-                          </ContentSwitcherItem>
-                        ))}
-                      </ContentSwitcher>
-                    )}
-                  </StyledFilterTitle>
+          {({ handleSubmit, submitting, values, error, submitFailed }) => {
+            const validationError = submitFailed ? error : undefined;
 
-                  <IconButton
-                    dimension="s"
-                    type="button"
-                    onClick={() => onCancel?.()}
-                  >
-                    <ServiceCloseOutline />
-                  </IconButton>
-                </StyledFilterHeader>
-                <StyledFilterBody>
-                  {fields.map((field) => (
-                    <StyledFilterField key={field.id}>
-                      {renderField(field)}
-                    </StyledFilterField>
-                  ))}
-                </StyledFilterBody>
+            const message = !hasFilledFilter(values)
+              ? applyError || (submitFailed ? EMPTY_FILTER_ERROR : null)
+              : applyError === EMPTY_FILTER_ERROR
+                ? validationError
+                : applyError || validationError;
+            return (
+              <form onSubmit={handleSubmit}>
+                <StyledFilter>
+                  <StyledFilterHeader>
+                    <StyledFilterTitle>
+                      <T font="Header/H6">Фильтры</T>
+                      {variants && variants.length > 1 && (
+                        <ContentSwitcher dimension="s" appearance="primary">
+                          {variants.map((item, index) => (
+                            <ContentSwitcherItem
+                              key={item.label}
+                              type="button"
+                              active={index === selectedIndex}
+                              onClick={() => handleVariantChange(index)}
+                            >
+                              {item.label}
+                            </ContentSwitcherItem>
+                          ))}
+                        </ContentSwitcher>
+                      )}
+                    </StyledFilterTitle>
 
-                {applyError && (
-                  <StyledFilterError>
-                    <T font="Body/Body 2 Short" color="Error/Error 60 Main">
-                      {applyError}
-                    </T>
-                  </StyledFilterError>
-                )}
-
-                <StyledFilterActions>
-                  <Button
-                    dimension="s"
-                    onClick={handleReset}
-                    appearance="secondary"
-                    type="button"
-                  >
-                    Сбросить фильтр
-                  </Button>
-                  <StyledFilterActionsGroup>
-                    <Button
+                    <IconButton
                       dimension="s"
-                      appearance="secondary"
                       type="button"
                       onClick={() => onCancel?.()}
                     >
-                      Отмена
-                    </Button>
+                      <ServiceCloseOutline />
+                    </IconButton>
+                  </StyledFilterHeader>
+                  <StyledFilterBody>
+                    {fields.map((field) => (
+                      <StyledFilterField key={field.id}>
+                        {renderField(field)}
+                      </StyledFilterField>
+                    ))}
+                  </StyledFilterBody>
+
+                  {message && (
+                    <StyledFilterError>
+                      <T font="Body/Body 2 Short" color="Error/Error 60 Main">
+                        {message}
+                      </T>
+                    </StyledFilterError>
+                  )}
+
+                  <StyledFilterActions>
                     <Button
-                      loading={submitting}
                       dimension="s"
-                      type="submit"
-                      appearance="primary"
+                      onClick={handleReset}
+                      appearance="secondary"
+                      type="button"
                     >
-                      Применить
+                      Сбросить фильтр
                     </Button>
-                  </StyledFilterActionsGroup>
-                </StyledFilterActions>
-              </StyledFilter>
-            </form>
-          )}
+                    <StyledFilterActionsGroup>
+                      <Button
+                        dimension="s"
+                        appearance="secondary"
+                        type="button"
+                        onClick={() => onCancel?.()}
+                      >
+                        Отмена
+                      </Button>
+                      <Button
+                        loading={submitting}
+                        dimension="s"
+                        type="submit"
+                        appearance="primary"
+                      >
+                        Применить
+                      </Button>
+                    </StyledFilterActionsGroup>
+                  </StyledFilterActions>
+                </StyledFilter>
+              </form>
+            );
+          }}
         </Form>
       </StyledAdditionalBlock>
     </StyledBgBlock>

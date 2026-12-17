@@ -1,4 +1,4 @@
-import { filters } from "./lib/filters";
+import { filters, validateScheduleFilter } from "./lib/filters";
 import { Filter, ScheduleDetails, Table } from "./ui";
 import { FiltersView, useFilters } from "@features/dynamic-filters";
 import { useModal } from "@features/modal";
@@ -18,7 +18,7 @@ const SchedulePage: FC = () => {
     handleRemoveField,
     handleCloseFilters,
     handleOpenFilters,
-  } = useFilters(filters);
+  } = useFilters(filters, validateScheduleFilter);
   const { id, open, close } = useModal();
 
   const handleTotalElementsChange = useCallback(

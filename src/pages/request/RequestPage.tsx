@@ -1,4 +1,4 @@
-import { filterVariants } from "./lib/filters";
+import { filterVariants, validateRequestFilter } from "./lib/filters";
 import { Filter, RequestDetails, Table } from "./ui";
 import {
   FiltersView,
@@ -22,7 +22,7 @@ const RequestPage: FC = () => {
     handleRemoveField,
     handleCloseFilters,
     handleOpenFilters,
-  } = useFilters({ variants: filterVariants });
+  } = useFilters({ variants: filterVariants }, validateRequestFilter);
   const { id, open, close } = useModal();
 
   const handleTotalElementsChange = useCallback(

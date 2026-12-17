@@ -1,5 +1,7 @@
 import { IPackageFilter, PackageStatus } from "@entities/package/model";
-import { IRenderField, TFilterValue, TValue } from "@features/dynamic-filters";
+import { isFilledFilterValue } from "@features/dynamic-filters/lib/hasFilledFilter";
+import { TFilterValue } from "@features/dynamic-filters/model/DynamicFilters.types";
+import { IRenderField } from "@features/dynamic-filters/model/RenderFields.types";
 import {
   DATE_RANGE_SEPARATOR,
   enumKey,
@@ -13,14 +15,21 @@ import {
 
 const validateId = validateCountNum(2, 19);
 
-const validateDate = (
-  value: TValue | undefined,
-  values: Record<string, TValue>,
-) => {
-  if (!values?.packageSubscriptionId && !value)
-    return "Укажите дату поступления";
+const REQUIRED_FILTER_ERROR =
+  "Укажите номер пакета, дату поступления или дату отключения";
 
-  return validateReceiptDate(value);
+const REQUIRED_PACKAGE_FILTERS = [
+  "packageSubscriptionId",
+  "activationDate",
+  "deactivationDate",
+] as const;
+
+export const validatePackageFilter = (values: TFilterValue) => {
+  const hasRequiredFilter = REQUIRED_PACKAGE_FILTERS.some((name) =>
+    isFilledFilterValue(values[name]),
+  );
+
+  if (!hasRequiredFilter) return REQUIRED_FILTER_ERROR;
 };
 
 export const filters: IRenderField[] = [
@@ -58,7 +67,7 @@ export const filters: IRenderField[] = [
     type: "date-range",
     label: "Дата поступления",
     placeholder: "Введите дату поступления...",
-    validate: validateDate,
+    validate: validateReceiptDate,
   },
   {
     id: "deactivationDate",
