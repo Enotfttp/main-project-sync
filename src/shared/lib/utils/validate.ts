@@ -37,7 +37,7 @@ export const validateAmount = (value: TValue | undefined) => {
   if (!value || typeof value !== "string") return;
   const [first, second] = value.split(".");
 
-  if (first && first.length > 8) {
+  if (first && first.length > 18) {
     return "Заполните поле, согласно формату 18,2";
   }
   if (second && second.length > 2) {
