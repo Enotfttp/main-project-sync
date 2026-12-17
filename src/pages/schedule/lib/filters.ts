@@ -1,5 +1,6 @@
 import { IScheduleFilter, ScheduleStatus } from "@entities/schedule/model";
-import { IRenderField, TFilterValue, TValue } from "@features/dynamic-filters";
+import { IRenderField, TFilterValue } from "@features/dynamic-filters";
+import { isFilledFilterValue } from "@features/dynamic-filters/lib/hasFilledFilter";
 import {
   DATE_RANGE_SEPARATOR,
   enumKey,
@@ -12,13 +13,16 @@ import {
 
 const validateId = validateCountNum(36, 36);
 
-const validateDate = (
-  value: TValue | undefined,
-  values: Record<string, TValue>,
-) => {
-  if (!values?.scheduleSourceGuid && !value) return "Укажите дату поступления";
+const REQUIRED_FILTER_ERROR = "Укажите дату поступления";
 
-  return validateReceiptDate(value);
+const REQUIRED_SCHEDULE_FILTERS = ["scheduleSourceGuid", "date"] as const;
+
+export const validateScheduleFilter = (values: TFilterValue) => {
+  const hasRequiredFilter = REQUIRED_SCHEDULE_FILTERS.some((name) =>
+    isFilledFilterValue(values[name]),
+  );
+
+  if (!hasRequiredFilter) return REQUIRED_FILTER_ERROR;
 };
 
 export const filters: IRenderField[] = [
@@ -47,7 +51,7 @@ export const filters: IRenderField[] = [
     type: "date-range",
     label: "Дата поступления",
     placeholder: "Введите дату поступления...",
-    validate: validateDate,
+    validate: validateReceiptDate,
   },
   {
     id: "amountFullCur",

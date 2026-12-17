@@ -1,4 +1,8 @@
-import { filters, toScheduleFilter } from "../../lib/filters";
+import {
+  filters,
+  toScheduleFilter,
+  validateScheduleFilter,
+} from "../../lib/filters";
 import { useFetchSchedules } from "@entities/schedule/api/hook";
 import { DynamicFilters, TFilterValue } from "@features/dynamic-filters";
 import React from "react";
@@ -43,6 +47,7 @@ export const Filter: React.FC<FilterSectionProps> = ({
       onCancel={onClose}
       onReset={onResetFilters}
       onApply={handleApply}
+      validateFilter={validateScheduleFilter}
     />
   );
 };

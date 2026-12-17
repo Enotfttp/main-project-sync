@@ -1,4 +1,8 @@
-import { filterVariants, toRequestFilter } from "../../lib/filters";
+import {
+  filterVariants,
+  toRequestFilter,
+  validateRequestFilter,
+} from "../../lib/filters";
 import { useFetchRequests } from "@entities/request/api/hook";
 import { DynamicFilters, TFilterValue } from "@features/dynamic-filters";
 import React from "react";
@@ -43,6 +47,7 @@ export const Filter: React.FC<FilterSectionProps> = ({
       onCancel={onClose}
       onReset={onResetFilters}
       onApply={handleApply}
+      validateFilter={validateRequestFilter}
     />
   );
 };
