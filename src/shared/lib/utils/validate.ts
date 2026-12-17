@@ -1,10 +1,5 @@
 import { TValue } from "@features/dynamic-filters";
-import {
-  addCalendarMonths,
-  DATE_RANGE_SEPARATOR,
-  parseIsoDate,
-  startOfToday,
-} from "@shared/lib";
+import { DATE_RANGE_SEPARATOR, parseIsoDate, startOfToday } from "@shared/lib";
 
 const THREE_MONTHS_ERROR = "Для вывода доступны данные за три месяца";
 const CURRENT_DAY_ERROR = "Для вывода доступны данные не позднее текущего дня";
@@ -32,10 +27,10 @@ export const validateReceiptDate = (value: TValue | undefined) => {
   if (to < from) return PERIOD_ORDER_ERROR;
 
   const today = startOfToday();
-  const minDate = addCalendarMonths(today, -3);
+  const minDate = new Date(today.getFullYear(), today.getMonth() - 3, 1);
 
+  if (to > today || from > today) return CURRENT_DAY_ERROR;
   if (from < minDate || to < minDate) return THREE_MONTHS_ERROR;
-  if (to > today) return CURRENT_DAY_ERROR;
 };
 
 export const validateAmount = (value: TValue | undefined) => {

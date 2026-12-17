@@ -19,7 +19,7 @@ const PackagePage: FC = () => {
     handleRemoveField,
     handleCloseFilters,
     handleOpenFilters,
-  } = useFilters();
+  } = useFilters(filters);
   const { id, open, close } = useModal();
 
   const handleTotalElementsChange = useCallback(
