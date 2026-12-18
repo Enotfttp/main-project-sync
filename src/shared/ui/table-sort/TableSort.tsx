@@ -6,6 +6,7 @@ import {
   TTableSort,
 } from "../../types";
 import { PaginationTable } from "./components/PaginationTable";
+import { withOverflowTooltip } from "./withOverflowTooltip";
 import {
   Column,
   PaginationOneProps,
@@ -99,10 +100,12 @@ export const TableSort = ({
 
   const cols = React.useMemo(
     () =>
-      withSort(props.columnList, sort).map((column) =>
-        widths[column.name]
-          ? { ...column, width: widths[column.name] }
-          : column,
+      withOverflowTooltip(
+        withSort(props.columnList, sort).map((column) =>
+          widths[column.name]
+            ? { ...column, width: widths[column.name] }
+            : column,
+        ),
       ),
     [props.columnList, sort, widths],
   );
